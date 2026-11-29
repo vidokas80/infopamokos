@@ -29,8 +29,11 @@
 .ng-svg text{font-family:var(--f-display);fill:var(--ink)}
 .ng-svg .mut{fill:var(--muted)}
 .ng-svg .halo,.n-flash{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
-/* žaidimai – tokio pat pločio kaip teksto stulpelis, schemos neišsitempia plačiame ekrane */
-.ng{max-width:72ch}
+/* Visas puslapis – vieno pločio (~900 px): antraštės paveikslėlis, tekstas ir žaidimai sulygiuoti.
+   Eilutė ~100 simbolių – dar patogu skaityti. Schemos neišsitempia plačiame ekrane. */
+.wrap{max-width:900px}
+section.lesson > :not(.parts){max-width:none}
+.ng{max-width:none}
 #lab-svg{max-width:520px;margin:0 auto}
 #hs-svg{max-width:480px;margin:0 auto}
 #nb-svg{max-width:560px;margin:0 auto}
@@ -117,8 +120,8 @@
 .pts-pill b{color:var(--accent);font-size:.95rem}
 .pts-pill.up{animation:ptsup .6s ease}
 @keyframes ptsup{50%{transform:scale(1.15)}}
-@media (max-width:600px){.pts-long{display:none}}
-@media (min-width:1000px){.pts-pill{left:auto;right:16px;bottom:auto;top:16px}} /* plačiame ekrane – tuščioje dešinėje pusėje, ne ant teksto */
+@media (max-width:1339px){.pts-long{display:none}}
+@media (min-width:1340px){.pts-pill{left:auto;right:16px;bottom:auto;top:16px}} /* plačiame ekrane – tuščioje dešinėje pusėje, ne ant teksto */
 @media (prefers-reduced-motion: reduce){.pts-pill.up{animation:none}}
 .ch-prog{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
 /* „Mažas ar didelis?“ */
@@ -322,7 +325,6 @@
   </div>
   <p class="srt-fb" id="srt-fb" aria-live="polite"></p>
   <div class="ng-row"><button type="button" class="ng-btn pri" id="srt-next" hidden>Supratau →</button></div>
-</div>
 </div>
 
 <section class="topic lesson" id="tinklo-irenginiai">
