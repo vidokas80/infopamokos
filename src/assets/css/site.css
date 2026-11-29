@@ -444,3 +444,11 @@ a.grade-card:hover{border-color:var(--accent);transform:translateY(-2px)}
 
 /* Nuorodos pamokos pabaigoje: ankstesnė / kita pamoka */
 .lesson-nav{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin:2rem 0 1rem;font-family:var(--f-display);font-weight:600}
+
+/* Pradinis puslapis: atskira kortelė kiekvienai klasei (5–IV g) */
+.grades-8{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:980px){.grades-8{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.grade-n{font-family:var(--f-display);font-weight:700;font-size:1.9rem;line-height:1;color:var(--accent)}
+.grade-card.soon .grade-n{color:var(--muted)}
+.grades-more{margin:-1rem 0 2rem;font-family:var(--f-display);font-weight:600}
+@media (max-width:560px){.grades-8{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.grades-8 .grade-card{padding:.85rem .8rem;min-height:0;gap:.35rem}.grades-8 .grade-card h2{font-size:1.02rem}.grades-8 .grade-card p{font-size:.86rem}.grades-8 .grade-n{font-size:1.5rem}}

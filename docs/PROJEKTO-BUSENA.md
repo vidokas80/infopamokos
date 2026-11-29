@@ -33,7 +33,7 @@ Paskutinį kartą atnaujinta: 2026-10-26.
   - 11 SVG schemų, 2 interaktyvūs demonstravimai (kamuolio animacija, SHA-256 santrauka).
   - 76 testo klausimai (su lygiais), 38 atvirieji klausimai.
   - Egzaminų skiltis: 2025 ir 2026 m. I ir II dalys (abi sesijos), 2026 bandomoji, 2024 pavyzdžiai; II dalies teorijos temų dažnumo suvestinė; 2025 m. I dalies NŠA analizės skaičiai.
-- **Pagrindinis puslapis** su klasių kortelėmis (VBE „Paruošta“, 7–8 ir 9–10 klasės „Nauja pamoka“).
+- **Pagrindinis puslapis** (2026-11-29 pertvarkytas pagal Vido prašymą): atskira kortelė kiekvienai klasei – 5, 6, 7, 8, I g (9), II g (10), III g, IV g (ne koncentrais po dvi). Kortelės veda į esamus puslapius: 7 → `/7-8/#7`, 8 → `/7-8/#8`, I g ir II g → `/9-10/` (visos Python pamokos šiuo metu skirtos ir 9, ir 10 klasei; užrašai „9–10 klasės“), III g → `/vbe/#iii`, IV g → `/vbe/#iv`; 5 ir 6 – „Ruošiama“. Po kortelėmis – nuoroda į VBE egzaminus `/vbe/#egz`. Puslapių adresai nekeisti (Vidas pasirinko neskaidyti skilčių į atskirus klasių puslapius). Telefone kortelės dviem stulpeliais.
 - **2.3.1 patobulinimai pagal Vido užduotį (6 etapai, 2026-11-26).**
   1. Tekstas: WLAN – vietinio tinklo rūšis, ne trečias tipas (žodynėlis, lentelė su stulpeliu „Kaip jungiami įrenginiai“); 5 klausimas – „Kodėl telefonas neturi eterneto (Ethernet) lizdo…“; testas papildytas 14-u klausimu apie WLAN.
   2. Laboratorija: režimai Laisvas / Sabotažas / Detektyvas / Biudžetas, skaitliukas „Pasiekiama“, ✉️ vokas, skirtukas „Tinklinė“ (5 mazgai, 8 laidai, kelio perskaičiavimas), žetonas 🪙 žiede. Biudžetas: 48 m, žvaigždei reikia 48,6 m, grandinei – 14 m. Detektyve tinklinė išjungta (gedimas nepastebimas).
