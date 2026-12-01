@@ -349,5 +349,21 @@
   "modelis": "gpt-image-2",
   "kokybe": "medium",
   "data": "2026-12-01"
+ },
+ "antraste-python-4.webp": {
+  "aprasymas": "Hand-drawn colored pencil illustration with soft textured shading, warm cream paper-like background, accents of bright blue and warm light wood, cozy and cheerful school classroom corner, detailed but clean. Wide landscape composition. The LEFT THIRD of the image is an empty plain cream wall with nothing on it at all (space for a title), all objects are placed in the right two thirds. No people. No text, no letters, no numbers, no logos, no brand names anywhere; any screens and papers show only abstract shapes and short colored lines. Scene: a wooden school desk set up for coding practice: a laptop showing a code editor with short colored lines; next to it a friendly stylized green-and-blue toy snake; three small stacked cards in green, blue and orange (easy, medium, hard levels) with abstract lines; a small toy dumbbell and a stopwatch as symbols of practice. Behind on the right: a bookshelf with plants and a window with green leaves.",
+  "alt": "Mokyklinis stalas su nešiojamuoju kompiuteriu, kurio ekrane programos kodas; šalia žaislinė gyvatėlė, trys žalia, mėlyna ir oranžinė užduočių kortelės, maži hanteliai ir chronometras.",
+  "paslauga": "openai",
+  "modelis": "gpt-image-2",
+  "kokybe": "medium",
+  "data": "2026-12-01"
+ },
+ "pamoka-python-4.webp": {
+  "aprasymas": "A teenage girl practicing programming at a laptop: on the screen short colored lines of code; next to the laptop three small cards in green, blue and orange and a friendly toy snake. Keep the main subject centered, with some calm empty space at the top and bottom so the image can be cropped to 16:9. Any screens and papers show only abstract shapes, never text, letters, numbers or logos.",
+  "alt": "Mokinė programuoja nešiojamuoju kompiuteriu; šalia trys spalvotos užduočių kortelės ir žaislinė gyvatėlė.",
+  "paslauga": "openai",
+  "modelis": "gpt-image-2",
+  "kokybe": "medium",
+  "data": "2026-12-01"
  }
 }
