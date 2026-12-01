@@ -918,16 +918,23 @@
     $('kv-goal').textContent = 'Užduotys ' + gl.filter(function (x) { return G.flags[x.flag]; }).length + '/' + gl.length;
     $('kv-goal').hidden = !gl.length;
   }
+  /* Bituko patarimai – juostoje po žaidimo lauku. Juosta visada matoma, kad puslapis nešokinėtų;
+     kai patarimo nėra, rodomas blankus tekstas. Patarimas lieka matomas bent ms, paskui juosta „užgęsta“. */
   var toastTimer = null;
+  var IDLE = 'čia rasi mano patarimus. Užduotys rodomos žaidimo lauko viršuje.';
+  function idleToast() {
+    toastEl.classList.remove('on');
+    toastT.className = 'ph'; toastT.textContent = IDLE;
+  }
   function toast(text, ms) {
     if (!text) return;
     clearTimeout(toastTimer);
-    toastT.textContent = text; toastEl.hidden = false;
-    if (ms) toastTimer = setTimeout(function () { toastEl.hidden = true; }, ms);
+    toastT.className = ''; toastT.textContent = text; toastEl.classList.add('on');
+    if (ms) toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, ms);
   }
   function hideToast(ms) {
     clearTimeout(toastTimer);
-    if (ms) toastTimer = setTimeout(function () { toastEl.hidden = true; }, ms); else toastEl.hidden = true;
+    if (ms) toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, ms); else idleToast();
   }
 
   /* ---------- Ekranai ---------- */
@@ -1179,6 +1186,7 @@
     root = $('kv'); stage = $('kv-stage'); cv = $('kv-canvas'); ctx = cv.getContext('2d');
     hud = $('kv-hud'); screen = $('kv-screen'); panel = $('kv-panel'); toastEl = $('kv-toast'); toastT = $('kv-toast-t'); touchEl = $('kv-touch');
     cv.tabIndex = -1;
+    idleToast();
     readColors();
     if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColors);
     resize();

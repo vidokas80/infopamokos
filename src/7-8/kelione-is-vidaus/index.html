@@ -45,7 +45,6 @@
 .kv canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
 .kv-stage{position:relative;width:100%;height:min(56.25vw, calc(100vh - 140px), 680px);min-height:300px}
 .kv:fullscreen{border:0;border-radius:0;margin:0;width:100vw;height:100vh}
-.kv:fullscreen .kv-stage{height:100vh}
 
 /* HUD */
 .kv-hud{position:absolute;inset:.5rem .5rem auto .5rem;display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;pointer-events:none;
@@ -58,12 +57,16 @@
 .kv-btn-sm{font:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.15rem .65rem;cursor:pointer;line-height:1.5}
 .kv-btn-sm:hover{border-color:var(--accent)}
 
-/* Bituko žinutė */
-.kv-toast{position:absolute;left:50%;bottom:.75rem;transform:translateX(-50%);width:min(92%,560px);display:flex;gap:.6rem;align-items:flex-start;
-  background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:.55rem .75rem;font-size:.95rem;line-height:1.45;pointer-events:none;
-  box-shadow:0 4px 16px var(--g-shadow)}
-.kv-toast img{width:34px;height:34px;flex:none}
-.kv-toast b{font-family:var(--f-display)}
+/* Bituko patarimai – juosta po žaidimo lauku (neuždengia žaidimo) */
+.kv-msg{display:flex;gap:.6rem;align-items:center;min-height:3.7rem;padding:.45rem .8rem;border-top:1px solid var(--line);
+  background:var(--surface);font-size:.95rem;line-height:1.4;transition:background-color .3s}
+.kv-msg img{width:32px;height:32px;flex:none;opacity:.45}
+.kv-msg b{font-family:var(--f-display)}
+.kv-msg .ph{color:var(--muted)}
+.kv-msg.on{background:var(--accent-soft)}
+.kv-msg.on img{opacity:1}
+.kv:fullscreen{display:flex;flex-direction:column}
+.kv:fullscreen .kv-stage{flex:1;height:auto;min-height:0}
 
 /* Ekranai ir langai */
 .kv-screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1rem;background:color-mix(in srgb, var(--paper) 88%, transparent);overflow:auto}
@@ -115,7 +118,6 @@
 .kv-touch button{pointer-events:auto;width:66px;height:66px;border-radius:50%;border:2px solid var(--line);background:color-mix(in srgb, var(--surface) 75%, transparent);
   color:var(--ink);font-size:1.6rem;font-family:var(--f-display);touch-action:none}
 .kv-touch button.on{background:var(--accent-soft);border-color:var(--accent)}
-.kv.touch .kv-toast{bottom:5.2rem}
 
 .kv-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem}
 .kv-help kbd{font-family:var(--f-mono);font-size:.85em;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 .35em;background:var(--surface)}
@@ -125,8 +127,8 @@
   .kv-stage{height:min(100vw, calc(100vh - 120px));min-height:280px}
   .kv-tasks{display:none!important}
   .kv-goal:not([hidden]){display:inline!important}
-  .kv-toast{font-size:.85rem;padding:.4rem .6rem}
-  .kv-toast img{width:26px;height:26px}
+  .kv-msg{font-size:.85rem;padding:.4rem .6rem;min-height:4.6rem}
+  .kv-msg img{width:26px;height:26px}
   /* Meniu langai telefone: laukas prasiplečia pagal turinį, kad nereikėtų slinkti viduje */
   .kv.menu:not(:fullscreen) .kv-stage{height:auto}
   .kv.menu:not(:fullscreen) .kv-screen{position:relative;inset:auto;min-height:280px}
@@ -134,7 +136,7 @@
   .kv-panel{padding:.9rem}
   .kv-touch button{width:58px;height:58px}
 }
-@media (prefers-reduced-motion: reduce){ .kv-btn,.kv-hero{transition:none} }
+@media (prefers-reduced-motion: reduce){ .kv-btn,.kv-hero,.kv-msg{transition:none} }
 </style>
 </head>
 <body>
@@ -162,11 +164,6 @@
       <div class="kv-tasks" id="kv-tasks"></div>
     </div>
 
-    <div class="kv-toast" id="kv-toast" hidden aria-live="polite">
-      <img src="../../assets/img/bitukas.svg" alt="" width="34" height="34">
-      <div><b>Bitukas:</b> <span id="kv-toast-t"></span></div>
-    </div>
-
     <div class="kv-touch" id="kv-touch" aria-hidden="true">
       <div><button type="button" data-k="left">◀</button><button type="button" data-k="right">▶</button></div>
       <div><button type="button" data-k="jump">⤒</button></div>
@@ -175,6 +172,11 @@
     <div class="kv-screen" id="kv-screen">
       <div class="kv-panel" id="kv-panel"><p>Žaidimas įkeliamas… Jam reikia įjungto JavaScript.</p></div>
     </div>
+  </div>
+  <!-- Bituko patarimai – po žaidimo lauku, kad neuždengtų kelio -->
+  <div class="kv-msg" id="kv-toast" aria-live="polite">
+    <img src="../../assets/img/bitukas.svg" alt="" width="32" height="32">
+    <div><b>Bitukas:</b> <span id="kv-toast-t"></span></div>
   </div>
 </div>
 
