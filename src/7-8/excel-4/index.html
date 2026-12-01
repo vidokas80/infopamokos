@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Excel pradžiamokslis · Atsiskaitomasis darbas – infopamokos.lt</title>
+<meta name="description" content="7 klasės Excel pradžiamokslis: atsiskaitomasis darbas. Penkios užduotys – surask duomenis, apskaičiuok su funkcijomis ir nubraižyk tinkamą diagramą. Papildoma užduotis greičiau baigusiems.">
+<link rel="icon" href="../../assets/img/bitukas.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap&subset=latin-ext">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/excel.css">
+<style>
+/* Papildoma užduotis – išskirta šiltesne spalva */
+.xl section.tema.extra{border-left:5px solid var(--warm)}
+.xl section.tema.extra .num{color:var(--warm)}
+.xl .tema-k.extra{border-left-color:var(--warm)}
+</style>
+</head>
+<body>
+<div class="bot" id="bot">
+  <div class="bot-bubble" id="bot-bubble" hidden>
+    <p id="bot-text"></p>
+    <button type="button" class="bot-hide" id="bot-hide">Paslėpti Bituką</button>
+  </div>
+  <button type="button" class="bot-btn" id="bot-btn" aria-label="Bitukas, puslapio pagalbininkas. Paspausk, kad pasisveikintų.">
+    <svg viewBox="0 0 100 104" aria-hidden="true">
+      <g class="bot-head" id="bot-head">
+        <line x1="50" y1="23" x2="50" y2="9" class="bot-ant"/>
+        <circle cx="50" cy="7" r="4.5" class="bot-light" id="bot-light"/>
+        <rect x="10" y="22" width="80" height="56" rx="13" class="bot-case"/>
+        <rect x="18" y="30" width="64" height="40" rx="7" class="bot-screen"/>
+        <g class="bot-eyes" id="bot-eyes">
+          <circle cx="38" cy="46" r="9" class="bot-white"/>
+          <circle cx="62" cy="46" r="9" class="bot-white"/>
+          <circle cx="38" cy="46" r="4.5" class="bot-pupil" id="bot-pl"/>
+          <circle cx="62" cy="46" r="4.5" class="bot-pupil" id="bot-pr"/>
+        </g>
+        <path d="M41 61 Q50 65 59 61" class="bot-mouth" id="bot-mouth"/>
+      </g>
+      <rect x="44" y="78" width="12" height="9" class="bot-case"/>
+      <rect x="27" y="87" width="46" height="9" rx="4.5" class="bot-case"/>
+    </svg>
+  </button>
+</div>
+<div class="wrap">
+<p class="crumbs"><a href="../../">infopamokos.lt</a> <span aria-hidden="true">/</span> <a href="../#7">7 klasė</a> <span aria-hidden="true">/</span> Excel pradžiamokslis</p>
+
+<nav class="xl-nav" aria-label="Pamokų navigacija">
+  <a href="../excel-3/">← Pasiruošimas atsiskaitomajam darbui</a>
+  <span>Excel pradžiamokslis</span>
+</nav>
+
+<header class="top">
+  <div class="lesson-hero">
+    <div class="lesson-hero-t">
+      <div class="eyebrow">Excel pradžiamokslis · Atsiskaitomasis darbas</div>
+      <h1>Atsiskaitomasis darbas: nuo duomenų iki diagramos</h1>
+      <p class="lead">Atlik užduotį, kurią nurodys mokytojas: susirask duomenis, apskaičiuok juos funkcijomis ir parodyk tinkama diagrama.</p>
+    </div>
+    <img src="../../assets/img/iliustracijos/antraste-excel-4.webp" width="1536" height="864" alt="Mokyklinis stalas su nešiojamuoju kompiuteriu, kurio ekrane lentelė ir kylanti linijinė diagrama; šalia planšetė su spaustuku, užduočių sąrašu ir varnelėmis, smėlio laikrodis ir pieštukas.">
+  </div>
+  <div class="xl-meta">
+      <span class="chip">7 klasė</span>
+      <span class="chip">Atsiskaitomasis darbas</span>
+      <span class="chip">Reikia: SUM, AVERAGE, MIN, MAX, COUNT ir diagramų</span>
+  </div>
+</header>
+
+<main class="xl">
+  <section>
+    <div class="num">01</div>
+    <h2>Ką turi padaryti</h2>
+    <p>Šis darbas parodys, ką išmokai Excel pamokose. Darbas toks pat kaip <a href="../excel-3/">pasiruošimo pamokoje</a>, tik temos naujos. Mokytojas nurodys, kurią iš penkių užduočių atlieki tu.</p>
+    <ol class="steps">
+      <li><p><strong>Perskaityk savo užduotį iki galo.</strong> Pažiūrėk, kiek skaičių reikės surasti ir ką apskaičiuoti.</p></li>
+      <li><p><strong>Surask duomenis internete.</strong> Ieškok patikimuose šaltiniuose: enciklopedijose, oficialiose statistikos ar mokslo įstaigų svetainėse. Užsirašyk, iš kur paėmei duomenis.</p></li>
+      <li><p><strong>Sukurk lentelę.</strong> Lentelę Excel lape surašyk tiksliai pagal užduoties kontūrą: tie patys stulpeliai, tos pačios eilutės, toje pačioje vietoje. Skaičius rašyk be žodžių ir vienetų – vienetai jau nurodyti antraštėje.</p></li>
+      <li><p><strong>Apskaičiuok.</strong> Žalsvuose langeliuose įrašyk formules su funkcijomis, kurias nurodo užduotis. Skaičiuoti turi Excel, ne tu.</p></li>
+      <li><p><strong>Nubraižyk diagramą.</strong> Kokią diagramą braižyti, nuspręsk pats – pagal tai, ką rodo tavo duomenys. Prie kiekvienos užduoties yra klausimas, kuris padės apsispręsti.</p></li>
+      <li><p><strong>Paaiškink pasirinkimą.</strong> Po diagrama įrašyk vieną sakinį: <em>„Pasirinkau … diagramą, nes …“</em>.</p></li>
+      <li><p><strong>Išsaugok ir pateik.</strong> Failą pavadink <code>Vardas_Pavarde_uzduotis_N.xlsx</code> (vietoj N – užduoties numeris) ir pateik mokytojui taip, kaip jis nurodė.</p></li>
+    </ol>
+    <div class="tip">
+      <p class="box-title">Kaip skaityti lentelės kontūrą</p>
+      <p style="margin:0">Pilki langeliai su <span class="ph-demo">…</span> – čia įrašyk rastus skaičius. Žalsvi langeliai su <span class="calc-demo">=?</span> – čia įrašyk formulę. Langelyje šalia „Šaltinis“ įklijuok interneto adresą, iš kurio paėmei duomenis.</p>
+    </div>
+    <div class="note"><b>⭐ Baigei anksčiau?</b> Kai pagrindinė užduotis bus visiškai atlikta ir patikrinta, imkis <a href="#papildoma">papildomos užduoties</a>.</div>
+  </section>
+
+  <section>
+    <div class="num">02</div>
+    <h2>Užduotys</h2>
+    <div class="temos">
+      <a class="tema-k" href="#uzduotis-1"><span class="ico" aria-hidden="true">🌊</span><b>1. Pasaulio vandenynai</b><small>5 skaičiai · mln. km²</small></a>
+      <a class="tema-k" href="#uzduotis-2"><span class="ico" aria-hidden="true">🏔️</span><b>2. Aukščiausios žemynų viršukalnės</b><small>7 skaičiai · metrai</small></a>
+      <a class="tema-k" href="#uzduotis-3"><span class="ico" aria-hidden="true">🌡️</span><b>3. Oro temperatūra Vilniuje per metus</b><small>12 skaičių · °C</small></a>
+      <a class="tema-k" href="#uzduotis-4"><span class="ico" aria-hidden="true">🏙️</span><b>4. Aštuoni Lietuvos miestai</b><small>8 skaičiai · tūkstančiai</small></a>
+      <a class="tema-k" href="#uzduotis-5"><span class="ico" aria-hidden="true">👶</span><b>5. Gimusieji Lietuvoje per 35 metus</b><small>8 skaičiai · žmonės</small></a>
+      <a class="tema-k extra" href="#papildoma"><span class="ico" aria-hidden="true">⭐</span><b>Papildoma: mano ekrano laikas</b><small>7 skaičiai · minutės</small></a>
+    </div>
+  </section>
+
+  <!-- ===================== 1 UŽDUOTIS ===================== -->
+  <section id="uzduotis-1" class="tema">
+    <div class="num">Užduotis 1</div>
+    <h2>🌊 Pasaulio vandenynai</h2>
+    <p>Vandenynai dengia didžiąją Žemės paviršiaus dalį. Išsiaiškink, kokį plotą užima kiekvienas iš penkių vandenynų.</p>
+    <div class="xl-meta"><span class="chip">Surinkti: 5 skaičius</span><span class="chip">Vienetai: mln. km²</span><span class="chip">Kur ieškoti: enciklopedijoje, ieškok „Pasaulio vandenynas“ arba kiekvieno vandenyno atskirai</span></div>
+    <div class="two">
+      <div class="sheetbox">
+        <div class="scroll">
+        <table class="sheet">
+          <tr><th></th><th>A</th><th>B</th></tr>
+          <tr><th>1</th><td class="h"><span class="v">Vandenynas</span></td><td class="h"><span class="v">Plotas, mln. km²</span></td></tr>
+          <tr><th>2</th><td><span class="v">Ramusis</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>3</th><td><span class="v">Atlanto</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>4</th><td><span class="v">Indijos</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>5</th><td><span class="v">Pietų</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>6</th><td><span class="v">Arkties</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>7</th><td></td><td></td></tr>
+          <tr><th>8</th><td><span class="v">Iš viso</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>9</th><td><span class="v">Vidutiniškai</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>10</th><td><span class="v">Didžiausias</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>11</th><td><span class="v">Mažiausias</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>12</th><td><span class="v">Kiek vandenynų</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>13</th><td></td><td></td></tr>
+          <tr><th>14</th><td><span class="v">Šaltinis</span></td><td class="src"><span class="v">interneto adresas</span></td></tr>
+        </table>
+        </div>
+      </div>
+      <div>
+        <h3 class="sub">Ką daryti</h3>
+        <ol class="todo">
+          <li>Į langelius <code>B2:B6</code> įrašyk kiekvieno vandenyno plotą milijonais kvadratinių kilometrų. Trupmenas rašyk su kableliu, pvz., <code>14,1</code>.</li>
+          <li><code>B8</code> – visų vandenynų plotas kartu, su <code>SUM</code>.</li>
+          <li><code>B9</code> – vidurkis su <code>AVERAGE</code>, <code>B10</code> ir <code>B11</code> – su <code>MAX</code> ir <code>MIN</code>, <code>B12</code> – su <code>COUNT</code> (visur blokas <code>B2:B6</code>).</li>
+          <li>Nubraižyk diagramą iš langelių <code>A1:B6</code>.</li>
+        </ol>
+        <div class="note"><b>Kodėl kai kur tik keturi vandenynai?</b> Kai kuriuose šaltiniuose Pietų vandenynas atskirai neišskiriamas. Rinkis šaltinį, kuriame yra visi penki.</div>
+      </div>
+    </div>
+    <div class="ask"><p class="box-title">🤔 Kurią diagramą rinktis?</p><p style="margin:0">Visi vandenynai kartu sudaro vieną Pasaulio vandenyną. Kuri diagrama geriausiai parodo, kokią <strong>visumos dalį</strong> užima kiekvienas iš jų?</p></div>
+  </section>
+
+  <!-- ===================== 2 UŽDUOTIS ===================== -->
+  <section id="uzduotis-2" class="tema">
+    <div class="num">Užduotis 2</div>
+    <h2>🏔️ Aukščiausios žemynų viršukalnės</h2>
+    <p>Kiekvienas žemynas turi savo aukščiausią viršukalnę. Alpinistai, įkopę į visas jas, sako įveikę „Septynias viršukalnes“. Išsiaiškink, kokio aukščio kiekviena iš jų.</p>
+    <div class="xl-meta"><span class="chip">Surinkti: 7 skaičius</span><span class="chip">Vienetai: metrai virš jūros lygio</span><span class="chip">Kur ieškoti: enciklopedijoje, ieškok kiekvieno kalno atskirai arba „Septynios viršukalnės“</span></div>
+    <div class="two">
+      <div class="sheetbox">
+        <div class="scroll">
+        <table class="sheet">
+          <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+          <tr><th>1</th><td class="h"><span class="v">Viršukalnė</span></td><td class="h"><span class="v">Žemynas</span></td><td class="h"><span class="v">Aukštis, m</span></td></tr>
+          <tr><th>2</th><td><span class="v">Everestas</span></td><td><span class="v">Azija</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>3</th><td><span class="v">Akonkagva</span></td><td><span class="v">Pietų Amerika</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>4</th><td><span class="v">Denalis</span></td><td><span class="v">Šiaurės Amerika</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>5</th><td><span class="v">Kilimandžaras</span></td><td><span class="v">Afrika</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>6</th><td><span class="v">Elbrusas</span></td><td><span class="v">Europa</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>7</th><td><span class="v">Vinsono masyvas</span></td><td><span class="v">Antarktida</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>8</th><td><span class="v">Kosciuškos kalnas</span></td><td><span class="v">Australija</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>9</th><td></td><td></td><td></td></tr>
+          <tr><th>10</th><td><span class="v">Vidutiniškai</span></td><td></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>11</th><td><span class="v">Aukščiausia</span></td><td></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>12</th><td><span class="v">Žemiausia</span></td><td></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>13</th><td><span class="v">Kiek viršukalnių</span></td><td></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>14</th><td><span class="v">Skirtumas</span></td><td></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>15</th><td></td><td></td><td></td></tr>
+          <tr><th>16</th><td><span class="v">Šaltinis</span></td><td class="src" colspan="2"><span class="v">interneto adresas</span></td></tr>
+        </table>
+        </div>
+      </div>
+      <div>
+        <h3 class="sub">Ką daryti</h3>
+        <ol class="todo">
+          <li>Į langelius <code>C2:C8</code> įrašyk kiekvienos viršukalnės aukštį metrais, sveikuoju skaičiumi.</li>
+          <li><code>C10</code> – vidurkis su <code>AVERAGE</code>, <code>C11</code> ir <code>C12</code> – su <code>MAX</code> ir <code>MIN</code>, <code>C13</code> – su <code>COUNT</code> (visur blokas <code>C2:C8</code>).</li>
+          <li><code>C14</code> – kiek aukščiausia viršukalnė aukštesnė už žemiausią: <code>=C11-C12</code>.</li>
+          <li>Nubraižyk diagramą iš viršukalnių pavadinimų ir aukščių: pažymėk <code>A1:A8</code>, tada laikydamas <kbd>Ctrl</kbd> – <code>C1:C8</code>.</li>
+        </ol>
+        <div class="note"><b>Kodėl čia nėra SUM?</b> Sudėti kalnų aukščius neturi prasmės – gautume aukštį, kurio nėra niekur pasaulyje.</div>
+      </div>
+    </div>
+    <div class="ask"><p class="box-title">🤔 Kurią diagramą rinktis?</p><p style="margin:0">Ar kalnų aukščiai kartu sudaro kokią nors visumą, ar juos <strong>lyginame</strong> tarpusavyje? Kurioje diagramoje bus aiškiausiai matyti, kuri viršukalnė aukščiausia?</p></div>
+  </section>
+
+  <!-- ===================== 3 UŽDUOTIS ===================== -->
+  <section id="uzduotis-3" class="tema">
+    <div class="num">Užduotis 3</div>
+    <h2>🌡️ Oro temperatūra Vilniuje per metus</h2>
+    <p>Lietuvoje žiemos šaltos, o vasaros šiltos. Kokia vidutinė oro temperatūra Vilniuje būna kiekvieną mėnesį? Surask daugiamečius vidurkius – vadinamąsias klimato normas.</p>
+    <div class="xl-meta"><span class="chip">Surinkti: 12 skaičių</span><span class="chip">Vienetai: °C</span><span class="chip">Kur ieškoti: Lietuvos hidrometeorologijos tarnyba (meteo.lt), ieškok „klimato normos“, arba enciklopedija</span></div>
+    <div class="two">
+      <div class="sheetbox">
+        <div class="scroll">
+        <table class="sheet">
+          <tr><th></th><th>A</th><th>B</th></tr>
+          <tr><th>1</th><td class="h"><span class="v">Mėnuo</span></td><td class="h"><span class="v">Vidutinė temperatūra, °C</span></td></tr>
+          <tr><th>2</th><td><span class="v">Sausis</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>3</th><td><span class="v">Vasaris</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>4</th><td><span class="v">Kovas</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>5</th><td><span class="v">Balandis</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>6</th><td><span class="v">Gegužė</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>7</th><td><span class="v">Birželis</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>8</th><td><span class="v">Liepa</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>9</th><td><span class="v">Rugpjūtis</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>10</th><td><span class="v">Rugsėjis</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>11</th><td><span class="v">Spalis</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>12</th><td><span class="v">Lapkritis</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>13</th><td><span class="v">Gruodis</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>14</th><td></td><td></td></tr>
+          <tr><th>15</th><td><span class="v">Metų vidurkis</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>16</th><td><span class="v">Šilčiausias mėnuo</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>17</th><td><span class="v">Šalčiausias mėnuo</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>18</th><td><span class="v">Kiek mėnesių</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>19</th><td><span class="v">Skirtumas</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>20</th><td></td><td></td></tr>
+          <tr><th>21</th><td><span class="v">Šaltinis</span></td><td class="src"><span class="v">interneto adresas</span></td></tr>
+        </table>
+        </div>
+      </div>
+      <div>
+        <h3 class="sub">Ką daryti</h3>
+        <ol class="todo">
+          <li>Į langelius <code>B2:B13</code> įrašyk kiekvieno mėnesio vidutinę temperatūrą. Žiemos mėnesių temperatūra gali būti žemiau nulio – tada prieš skaičių rašyk minusą, pvz., <code>-4,2</code>.</li>
+          <li><code>B15</code> – metų vidurkis su <code>AVERAGE</code>, <code>B16</code> ir <code>B17</code> – su <code>MAX</code> ir <code>MIN</code>, <code>B18</code> – su <code>COUNT</code> (visur blokas <code>B2:B13</code>).</li>
+          <li><code>B19</code> – kiek šilčiausias mėnuo šiltesnis už šalčiausią: <code>=B16-B17</code>.</li>
+          <li>Nubraižyk diagramą iš langelių <code>A1:B13</code>.</li>
+        </ol>
+        <div class="note"><b>Kodėl čia nėra SUM?</b> Sudėjus skirtingų mėnesių temperatūras, gautume skaičių, kuris nieko nereiškia. Temperatūras prasminga lyginti ir skaičiuoti jų vidurkį, bet ne sudėti.</div>
+      </div>
+    </div>
+    <div class="ask"><p class="box-title">🤔 Kurią diagramą rinktis?</p><p style="margin:0">Mėnesiai eina vienas po kito. Ką svarbiausia parodyti: kaip temperatūra <strong>keičiasi per metus</strong>? Kuri diagrama tai rodo geriausiai?</p></div>
+  </section>
+
+  <!-- ===================== 4 UŽDUOTIS ===================== -->
+  <section id="uzduotis-4" class="tema">
+    <div class="num">Užduotis 4</div>
+    <h2>🏙️ Aštuoni Lietuvos miestai</h2>
+    <p>Kiek žmonių gyvena didžiuosiuose Lietuvos miestuose? Palygink aštuonis miestus.</p>
+    <div class="xl-meta"><span class="chip">Surinkti: 8 skaičius</span><span class="chip">Vienetai: tūkstančiai gyventojų</span><span class="chip">Kur ieškoti: Valstybės duomenų agentūra (osp.stat.gov.lt), enciklopedija</span></div>
+    <div class="two">
+      <div class="sheetbox">
+        <div class="scroll">
+        <table class="sheet">
+          <tr><th></th><th>A</th><th>B</th></tr>
+          <tr><th>1</th><td class="h"><span class="v">Miestas</span></td><td class="h"><span class="v">Gyventojų, tūkst.</span></td></tr>
+          <tr><th>2</th><td><span class="v">Vilnius</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>3</th><td><span class="v">Kaunas</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>4</th><td><span class="v">Klaipėda</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>5</th><td><span class="v">Šiauliai</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>6</th><td><span class="v">Panevėžys</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>7</th><td><span class="v">Alytus</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>8</th><td><span class="v">Marijampolė</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>9</th><td><span class="v">Mažeikiai</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>10</th><td></td><td></td></tr>
+          <tr><th>11</th><td><span class="v">Iš viso</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>12</th><td><span class="v">Vidutiniškai</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>13</th><td><span class="v">Daugiausia</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>14</th><td><span class="v">Mažiausiai</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>15</th><td><span class="v">Kiek miestų</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>16</th><td></td><td></td></tr>
+          <tr><th>17</th><td><span class="v">Duomenų metai</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>18</th><td><span class="v">Šaltinis</span></td><td class="src"><span class="v">interneto adresas</span></td></tr>
+        </table>
+        </div>
+      </div>
+      <div>
+        <h3 class="sub">Ką daryti</h3>
+        <ol class="todo">
+          <li>Į langelius <code>B2:B9</code> įrašyk kiekvieno miesto gyventojų skaičių tūkstančiais, suapvalintą iki sveikojo: ne 37 512, o 38.</li>
+          <li>Visi skaičiai turi būti tų pačių metų. Metus įrašyk į <code>B17</code>.</li>
+          <li><code>B11</code> – visų aštuonių miestų gyventojai kartu, su <code>SUM</code>.</li>
+          <li><code>B12</code> – vidurkis su <code>AVERAGE</code>, <code>B13</code> ir <code>B14</code> – su <code>MAX</code> ir <code>MIN</code>, <code>B15</code> – su <code>COUNT</code> (visur blokas <code>B2:B9</code>).</li>
+          <li>Nubraižyk diagramą iš langelių <code>A1:B9</code>.</li>
+        </ol>
+        <div class="note"><b>Miestas ar savivaldybė?</b> Statistikoje skelbiami ir miesto, ir savivaldybės gyventojai. Savivaldybėje gyventojų dažnai būna daugiau, nes ji gali apimti ir aplinkinius kaimus bei miestelius. Rink <strong>miestų</strong> skaičius.</div>
+      </div>
+    </div>
+    <div class="ask"><p class="box-title">🤔 Kurią diagramą rinktis?</p><p style="margin:0">Šie aštuoni miestai nesudaro visos Lietuvos, todėl jų gyventojai nėra kokios nors visumos dalys. Ką norime parodyti: <strong>kuris miestas didesnis, kuris mažesnis</strong>? Kuri diagrama tam tinka?</p></div>
+  </section>
+
+  <!-- ===================== 5 UŽDUOTIS ===================== -->
+  <section id="uzduotis-5" class="tema">
+    <div class="num">Užduotis 5</div>
+    <h2>👶 Gimusieji Lietuvoje per 35 metus</h2>
+    <p>Kiek vaikų gimsta Lietuvoje kasmet ir kaip tas skaičius keitėsi nuo 1990 metų? Surask gimusiųjų skaičių kas penkerius metus.</p>
+    <div class="xl-meta"><span class="chip">Surinkti: 8 skaičius</span><span class="chip">Vienetai: žmonės</span><span class="chip">Kur ieškoti: Valstybės duomenų agentūra (osp.stat.gov.lt), ieškok „gimusieji“</span></div>
+    <div class="two">
+      <div class="sheetbox">
+        <div class="scroll">
+        <table class="sheet">
+          <tr><th></th><th>A</th><th>B</th></tr>
+          <tr><th>1</th><td class="h"><span class="v">Metai</span></td><td class="h"><span class="v">Gimusiųjų skaičius</span></td></tr>
+          <tr><th>2</th><td class="n"><span class="v">1990</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>3</th><td class="n"><span class="v">1995</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>4</th><td class="n"><span class="v">2000</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>5</th><td class="n"><span class="v">2005</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>6</th><td class="n"><span class="v">2010</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>7</th><td class="n"><span class="v">2015</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>8</th><td class="n"><span class="v">2020</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>9</th><td class="n"><span class="v">2025</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>10</th><td></td><td></td></tr>
+          <tr><th>11</th><td><span class="v">Vidutiniškai</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>12</th><td><span class="v">Daugiausia</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>13</th><td><span class="v">Mažiausiai</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>14</th><td><span class="v">Kiek metų duomenų</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>15</th><td><span class="v">Pokytis 1990–2025</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>16</th><td></td><td></td></tr>
+          <tr><th>17</th><td><span class="v">Šaltinis</span></td><td class="src"><span class="v">interneto adresas</span></td></tr>
+        </table>
+        </div>
+      </div>
+      <div>
+        <h3 class="sub">Ką daryti</h3>
+        <ol class="todo">
+          <li>Į langelius <code>B2:B9</code> įrašyk, kiek vaikų gimė Lietuvoje per kiekvienus metus. Rašyk visą skaičių be tarpų, pvz., <code>27345</code>.</li>
+          <li><code>B11</code> – vidurkis su <code>AVERAGE</code>, <code>B12</code> ir <code>B13</code> – su <code>MAX</code> ir <code>MIN</code>, <code>B14</code> – su <code>COUNT</code> (visur blokas <code>B2:B9</code>).</li>
+          <li><code>B15</code> – kiek gimusiųjų skaičius pasikeitė: <code>=B9-B2</code>. Jei rezultatas neigiamas, gimusiųjų sumažėjo.</li>
+          <li>Nubraižyk diagramą iš langelių <code>A1:B9</code>.</li>
+        </ol>
+        <div class="note"><b>Jei 2025 metų duomenų dar nėra,</b> įrašyk naujausių metų skaičių ir pakeisk metus langelyje <code>A9</code>.</div>
+      </div>
+    </div>
+    <div class="ask"><p class="box-title">🤔 Kurią diagramą rinktis?</p><p style="margin:0">Pirmame stulpelyje – metai. Ką svarbiausia parodyti: kaip gimusiųjų skaičius <strong>keitėsi laikui bėgant</strong>? Kuri diagrama tai rodo geriausiai?</p></div>
+    <div class="warn"><p class="box-title">Excel gudrybė</p><p style="margin:0">Excel gali palaikyti metų stulpelį skaičiais ir nubraižyti juos kaip antrą duomenų eilutę. Jei taip nutiko, metus įrašyk kaip tekstą: prieš skaičių padėk apostrofą, pvz., <code>'1990</code>.</p></div>
+  </section>
+
+  <!-- ===================== PAPILDOMA UŽDUOTIS ===================== -->
+  <section id="papildoma" class="tema extra">
+    <div class="num">⭐ Papildoma užduotis</div>
+    <h2>📱 Mano ekrano laikas per savaitę</h2>
+    <p>Šią užduotį atlik tik tada, kai pagrindinė užduotis visiškai baigta. Kiek laiko per dieną praleidi prie ekrano – telefono, kompiuterio, planšetės ar televizoriaus? Ištirk savo savaitę.</p>
+    <div class="xl-meta"><span class="chip">Surinkti: 7 skaičius</span><span class="chip">Vienetai: minutės</span><span class="chip">Kur ieškoti: telefono nustatymuose „Ekrano laikas“ arba „Skaitmeninė gerovė“; jei jų nėra – įvertink pats</span></div>
+    <div class="two">
+      <div class="sheetbox">
+        <div class="scroll">
+        <table class="sheet">
+          <tr><th></th><th>A</th><th>B</th></tr>
+          <tr><th>1</th><td class="h"><span class="v">Diena</span></td><td class="h"><span class="v">Ekrano laikas, min.</span></td></tr>
+          <tr><th>2</th><td><span class="v">Pirmadienis</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>3</th><td><span class="v">Antradienis</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>4</th><td><span class="v">Trečiadienis</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>5</th><td><span class="v">Ketvirtadienis</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>6</th><td><span class="v">Penktadienis</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>7</th><td><span class="v">Šeštadienis</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>8</th><td><span class="v">Sekmadienis</span></td><td class="ph"><span class="v">…</span></td></tr>
+          <tr><th>9</th><td></td><td></td></tr>
+          <tr><th>10</th><td><span class="v">Per savaitę, min.</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>11</th><td><span class="v">Per savaitę, val.</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>12</th><td><span class="v">Vidutiniškai per dieną</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>13</th><td><span class="v">Daugiausia</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>14</th><td><span class="v">Mažiausiai</span></td><td class="calc"><span class="v">=?</span></td></tr>
+          <tr><th>15</th><td><span class="v">Kiek dienų</span></td><td class="calc"><span class="v">=?</span></td></tr>
+        </table>
+        </div>
+      </div>
+      <div>
+        <h3 class="sub">Ką daryti</h3>
+        <ol class="todo">
+          <li>Tame pačiame faile sukurk naują lapą ir pavadink jį <code>Papildoma</code>: spustelėk <span class="ui">+</span> apačioje, prie lapų pavadinimų, tada du kartus spustelėk naujo lapo pavadinimą.</li>
+          <li>Į langelius <code>B2:B8</code> įrašyk, kiek minučių kiekvieną dieną praleidai prie ekrano. 1 valanda – tai 60 minučių, pvz., 2 val. 15 min. = <code>135</code>.</li>
+          <li><code>B10</code> – visos savaitės minutės su <code>SUM</code>. <code>B11</code> – tas pats valandomis: <code>=B10/60</code>.</li>
+          <li><code>B12</code> – vidurkis su <code>AVERAGE</code>, <code>B13</code> ir <code>B14</code> – su <code>MAX</code> ir <code>MIN</code>, <code>B15</code> – su <code>COUNT</code> (visur blokas <code>B2:B8</code>).</li>
+          <li>Nubraižyk diagramą iš langelių <code>A1:B8</code> ir pats pasirink jos tipą.</li>
+          <li>Po diagrama parašyk du sakinius: kurią dieną prie ekrano praleidai daugiausia ir kodėl; ar norėtum ką nors keisti.</li>
+        </ol>
+        <div class="note"><b>Tai tavo asmeniniai duomenys.</b> Įrašyk tik minutes – nerašyk, kokias programas ar žaidimus naudojai.</div>
+      </div>
+    </div>
+    <div class="ask"><p class="box-title">🤔 Kurią diagramą rinktis?</p><p style="margin:0">Ką nori parodyti: <strong>kurią dieną</strong> ekrano laiko buvo daugiausia, ar kaip jis <strong>keitėsi per savaitę</strong>? Abu pasirinkimai gali būti teisingi – svarbu juos pagrįsti.</p></div>
+  </section>
+
+  <section>
+    <div class="num">03</div>
+    <h2>Diagrama: ką turi turėti</h2>
+    <p>Kad ir kokią diagramą pasirinktum, joje turi būti:</p>
+    <ul class="goals">
+      <li><strong>pavadinimas</strong>, iš kurio aišku, ką rodo diagrama, pvz., „Vidutinė oro temperatūra Vilniuje pagal mėnesius“;</li>
+      <li><strong>duomenų žymos</strong> – tikslūs skaičiai prie stulpelių, taškų ar išpjovų;</li>
+      <li><strong>ašių pavadinimai</strong> su vienetais, jei diagrama turi ašis;</li>
+      <li><strong>legenda</strong>, jei be jos neaišku, ką reiškia spalvos;</li>
+      <li>po diagrama – sakinys <em>„Pasirinkau … diagramą, nes …“</em>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="num">04</div>
+    <h2>Pasitikrink prieš pateikdamas</h2>
+    <ul class="check-list">
+      <li><label><input type="checkbox"> Lentelė surašyta pagal kontūrą: tie patys stulpeliai ir eilutės, tose pačiose vietose.</label></li>
+      <li><label><input type="checkbox"> Visi skaičiai įrašyti be žodžių ir vienetų, trupmenos – su kableliu.</label></li>
+      <li><label><input type="checkbox"> Visi žalsvi langeliai apskaičiuoti formulėmis, ne įrašyti ranka.</label></li>
+      <li><label><input type="checkbox"> Įrašytas šaltinio adresas.</label></li>
+      <li><label><input type="checkbox"> Diagrama turi pavadinimą, duomenų žymas ir, jei reikia, ašių pavadinimus bei legendą.</label></li>
+      <li><label><input type="checkbox"> Po diagrama parašyta, kodėl pasirinkai šią diagramą.</label></li>
+      <li><label><input type="checkbox"> Failas pavadintas <code>Vardas_Pavarde_uzduotis_N.xlsx</code>.</label></li>
+    </ul>
+    <p class="foot">Excel pradžiamokslis · Atsiskaitomasis darbas</p>
+  </section>
+
+  <nav class="xl-nav xl-nav-end" aria-label="Pamokų navigacija">
+    <a href="../excel-3/">← Pasiruošimas atsiskaitomajam darbui</a>
+    <span>Excel pradžiamokslis · Atsiskaitomasis darbas</span>
+  </nav>
+</main>
+
+<footer><button type="button" class="bot-restore" id="bot-restore" hidden>Rodyti Bituką</button> Excel pradžiamokslis 7 klasei. Medžiaga parengta pagal Informatikos bendrąją programą ir pildoma.</footer>
+</div>
+<script src="../../assets/js/bot.js"></script>
+</body>
+</html>

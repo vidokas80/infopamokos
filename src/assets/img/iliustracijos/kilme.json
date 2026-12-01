@@ -333,5 +333,21 @@
   "modelis": "gpt-image-2",
   "kokybe": "medium",
   "data": "2026-11-26"
+ },
+ "antraste-excel-4.webp": {
+  "aprasymas": "Hand-drawn colored pencil illustration with soft textured shading, warm cream paper-like background, accents of bright blue and warm light wood, cozy and cheerful school classroom corner, detailed but clean. Wide landscape composition. The LEFT THIRD of the image is an empty plain cream wall with nothing on it at all (space for a title), all objects are placed in the right two thirds. No people. No text, no letters, no numbers, no logos, no brand names anywhere; any screens and papers show only abstract shapes, grid lines, checkmarks and colored blocks. Scene: a wooden school desk ready for a test: a laptop showing an abstract spreadsheet grid next to a rising line chart; beside it a clipboard with a checklist of empty boxes and green checkmarks, a small sand hourglass, a sharpened pencil and a small gold star sticker. Behind on the right: a bookshelf with plants and a window with green leaves.",
+  "alt": "Mokyklinis stalas su nešiojamuoju kompiuteriu, kurio ekrane lentelė ir kylanti linijinė diagrama; šalia planšetė su spaustuku, užduočių sąrašu ir varnelėmis, smėlio laikrodis ir pieštukas.",
+  "paslauga": "openai",
+  "modelis": "gpt-image-2",
+  "kokybe": "medium",
+  "data": "2026-12-01"
+ },
+ "pamoka-excel-4.webp": {
+  "aprasymas": "A teenage boy concentrating at a laptop during a classroom test: on the screen an abstract spreadsheet grid and a simple line chart; next to the laptop a clipboard with a checklist with green checkmarks and a small sand hourglass. Keep the main subject centered, with some calm empty space at the top and bottom so the image can be cropped to 16:9. Any screens and papers show only abstract shapes, never text, letters, numbers or logos.",
+  "alt": "Mokinys susikaupęs dirba nešiojamuoju kompiuteriu, ekrane lentelė ir linijinė diagrama; šalia užduočių sąrašas su varnelėmis ir smėlio laikrodis.",
+  "paslauga": "openai",
+  "modelis": "gpt-image-2",
+  "kokybe": "medium",
+  "data": "2026-12-01"
  }
 }
