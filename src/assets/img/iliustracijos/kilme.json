@@ -381,5 +381,21 @@
   "modelis": "gpt-image-2",
   "kokybe": "medium",
   "data": "2026-12-06"
+ },
+ "pamoka-3d-1.webp": {
+  "aprasymas": "A 7th grade student building a simple 3D model with a computer mouse on a laptop: on the screen a light blue grid with a red rounded plate with a small round hole and a few simple colorful shapes (cube, cylinder, ball); next to the laptop a real 3D printed red keychain tag on a key ring. Keep the main subject centered, with some calm empty space at the top and bottom so the image can be cropped to 16:9. Any screens show only abstract shapes, never text, letters, numbers or logos.",
+  "alt": "Mokinys pele kuria 3D modelį nešiojamajame kompiuteryje: ekrane ant tinklelio plokštelė su skylute ir spalvotos figūros; šalia 3D spausdintas pakabukas su raktų žiedu.",
+  "paslauga": "openai",
+  "modelis": "gpt-image-2",
+  "kokybe": "medium",
+  "data": "2026-12-06"
+ },
+ "antraste-3d-1.webp": {
+  "aprasymas": "Hand-drawn colored pencil illustration with soft textured shading, warm cream paper-like background, accents of bright blue and warm light wood, cozy and cheerful school classroom corner, detailed but clean. Wide landscape composition. The LEFT THIRD of the image is an empty plain cream wall with nothing on it at all (space for a title), all objects are placed in the right two thirds. No people. No text, no letters, no numbers, no logos, no brand names anywhere; any screens show only abstract shapes. Scene: a wooden school desk with a laptop whose screen shows a simple 3D model on a light blue grid: a red rounded plate with a small round hole and a yellow raised abstract wavy shape on top; a computer mouse next to the laptop; on the desk a real 3D printed red keychain tag with a round hole and a small metal key ring, a few toy shapes (a small cube, a cylinder, a ball and a cone), and a small white snowman figurine made of three balls. Behind on the right: a bookshelf with plants and a window with green leaves.",
+  "alt": "Mokyklinis stalas su nešiojamuoju kompiuteriu, kurio ekrane ant mėlyno tinklelio raudona plokštelė su skylute; šalia pelė, 3D spausdintas pakabukas su raktų žiedu, žaislinės figūrėlės – kubas, cilindras, rutulys, kūgis – ir mažas senis besmegenis.",
+  "paslauga": "openai",
+  "modelis": "gpt-image-2",
+  "kokybe": "medium",
+  "data": "2026-12-06"
  }
 }
