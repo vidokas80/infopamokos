@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Codeblocks 1 pamoka. Figūros ir koordinatės – infopamokos.lt</title>
+<meta name="description" content="7 klasės informatikos pamoka: pažintis su Tinkercad Codeblocks – 3D figūros, ašys X, Y, Z, perkėlimas, pasukimas ir skylės. Užduotys A, B, C lygiais.">
+<link rel="icon" href="../../assets/img/bitukas.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap&subset=latin-ext">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+/* Pamokos papildomi stiliai. Šriftai, spalvos, antraštės, lentelės ir nuorodos – iš site.css. */
+.py-pamoka{max-width:48rem;padding-block:1rem 3rem}
+.py-pamoka h2{margin-top:2.8rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.py-pamoka h3{margin-top:1.8rem}
+.py-pamoka .lead{margin-bottom:1.2rem}
+.py-pamoka li{margin-bottom:.3rem}
+
+/* Kodas */
+.py-pamoka code{font-family:var(--f-mono);font-size:.88em;background:var(--code-bg);border:1px solid var(--line);border-radius:4px;padding:1px 5px;white-space:nowrap}
+.py-pamoka pre{font-family:var(--f-mono);font-size:.9rem;line-height:1.5;background:var(--code-bg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:.75rem 1rem;margin:0 0 1rem;overflow-x:auto}
+/* Kodo kopijuoti negalima: mokinys jį surenka pats */
+.py-pamoka pre, .py-pamoka code {
+  -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+  -webkit-touch-callout: none; cursor: default;
+}
+.py-pamoka pre code{background:none;border:0;padding:0;white-space:pre;font-size:inherit}
+.py-pamoka pre.out{border-left-color:var(--ok);background:var(--surface)}
+.py-pamoka .label{display:block;font-family:var(--f-mono);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.py-pamoka .menu{font-family:var(--f-display);font-weight:600;white-space:nowrap}
+.py-pamoka kbd{font-family:var(--f-mono);font-size:.82em;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--muted);border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.py-pamoka td.num,.py-pamoka th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Paveikslėliai */
+.py-pamoka figure{margin:1.2rem 0 1.5rem}
+.py-pamoka figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.py-pamoka figcaption{font-size:.88rem;color:var(--muted);margin-top:.45rem}
+.py-pamoka .n{display:inline-block;min-width:1.5em;height:1.5em;line-height:1.5em;text-align:center;border-radius:50%;background:var(--warm);color:var(--paper);font-family:var(--f-display);font-weight:700;font-size:.85em}
+
+/* Spalvoti langeliai */
+.py-pamoka .box{border-radius:6px;padding:.85rem 1.1rem;margin:1.2rem 0}
+.py-pamoka .box > :last-child{margin-bottom:0}
+.py-pamoka .box.rule{background:var(--accent-soft);border-left:4px solid var(--accent)}
+.py-pamoka .box.try{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.py-pamoka .box.warn{background:var(--warm-soft);border-left:4px solid var(--warm)}
+.py-pamoka .box strong.t{display:block;font-family:var(--f-display);margin-bottom:4px}
+
+/* Pamokos turinys (svetainės nav.toc skirtas šoniniam meniu – čia jį perrašome) */
+.py-pamoka nav.toc{position:static;font-family:var(--f-body);font-size:1rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.9rem 1.2rem;margin:1.4rem 0}
+.py-pamoka nav.toc strong{display:block;font-family:var(--f-display);margin-bottom:.4rem}
+.py-pamoka nav.toc ol{display:block;margin:0;columns:2;column-gap:2rem;list-style:none;padding:0}
+.py-pamoka nav.toc li{break-inside:avoid}
+.py-pamoka nav.toc a{display:inline;padding:0;color:var(--accent);text-decoration:underline;background:none;border:0;border-radius:0;white-space:normal}
+.py-pamoka nav.toc a:hover{background:none}
+
+/* Užduotys */
+.py-pamoka .task{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.9rem 1.1rem;margin:0 0 1rem}
+.py-pamoka .task > :last-child{margin-bottom:0}
+.py-pamoka .task h4{font-family:var(--f-display);font-weight:600;margin:0 0 .4rem;font-size:1.02rem}
+.py-pamoka .level{display:inline-block;font-family:var(--f-mono);font-size:.78rem;font-weight:700;border-radius:4px;padding:1px 8px;margin-right:6px;color:var(--paper)}
+.py-pamoka .level.a{background:var(--ok)}
+.py-pamoka .level.b{background:var(--accent)}
+.py-pamoka .level.c{background:var(--warm)}
+
+/* Išskleidžiami atsakymai: rėmelis ir antraštė – iš svetainės, čia tik turinio tarpai */
+.py-pamoka details{margin:0 0 .7rem}
+.py-pamoka summary{color:var(--accent)}
+.py-pamoka details > :not(summary){margin:.6rem .9rem}
+.py-pamoka details > :last-child{margin-bottom:.8rem}
+.py-pamoka .task details{background:var(--paper)}
+
+/* NAUJA 2 pamokoje: vartotojo surinktas tekstas rezultate ir blokinė schema */
+.py-pamoka pre.out .in{color:var(--accent);font-weight:700;font-style:normal}
+.py-pamoka .schema{display:block;width:100%;max-width:21rem;height:auto;margin:0 auto}
+.py-pamoka .schema .sh{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.py-pamoka .schema .ar{stroke:var(--ink);stroke-width:1.6;fill:none}
+.py-pamoka .schema text{font-family:var(--f-display);font-size:14px;fill:var(--ink);text-anchor:middle}
+
+/* Pamokos dalys: kiekvienas skyrius – atskiras rėmelis su fonu ir spalvota antrašte */
+.py-pamoka .dalis{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 1.4rem 1.3rem;margin:2.2rem 0}
+.py-pamoka .dalis > h2{margin:0 -1.4rem 1.1rem;padding:.85rem 1.4rem;border:0;border-bottom:1px solid var(--line);border-radius:11px 11px 0 0;background:var(--accent-soft);scroll-margin-top:1rem}
+.py-pamoka .dalis > :last-child{margin-bottom:0}
+.py-pamoka .dalis .task,.py-pamoka .dalis details,.py-pamoka .dalis pre.out{background:var(--paper)}
+.py-pamoka .dalis .task details{background:var(--surface)}
+
+@media (max-width:600px){
+  .py-pamoka nav.toc ol{columns:1}
+  .py-pamoka .dalis{padding:0 .9rem 1rem;border-radius:10px}
+  .py-pamoka .dalis > h2{margin:0 -.9rem 1rem;padding:.75rem .9rem;border-radius:9px 9px 0 0}
+}
+@media print{
+  .py-pamoka{max-width:none;font-size:11pt}
+  .py-pamoka figure,.py-pamoka pre,.py-pamoka .task,.py-pamoka .box{break-inside:avoid}
+  .py-pamoka details{border:0;padding:0}
+  .py-pamoka .dalis{border:0;padding:0;background:none}
+  .py-pamoka .dalis > h2{margin:1.5rem 0 .8rem;padding:0;background:none}
+}
+
+/* Codeblocks blokeliai (spalvos – kaip Tinkercad kategorijų, abiejose temose vienodos) */
+:root{--cb-shape:#4c8bf5;--cb-modify:#8f5fe8;--cb-ink:#ffffff;--cb-pill:#ffffff;--cb-pill-ink:#1b2430}
+.py-pamoka .cbp{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:.5rem 0 1.1rem;max-width:100%}
+.py-pamoka .cb{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;color:var(--cb-ink);font-family:var(--f-display);font-weight:600;font-size:.9rem;border-radius:6px;padding:.35rem .7rem;max-width:100%}
+.py-pamoka .cb.s{background:var(--cb-shape)}
+.py-pamoka .cb.m{background:var(--cb-modify)}
+.py-pamoka .cb .v{background:var(--cb-pill);color:var(--cb-pill-ink);border-radius:99px;padding:0 .5rem;font-family:var(--f-mono);font-size:.82rem;line-height:1.5}
+.py-pamoka .cb .k{opacity:.9;margin-left:.15rem}
+.py-pamoka .cb .ico{font-size:.95rem}
+.py-pamoka .cb .dot{display:inline-block;width:.9rem;height:.9rem;border-radius:50%;background:var(--cb-pill);border:2px solid var(--cb-pill)}
+.py-pamoka .hole{font-family:var(--f-mono);font-weight:700}
+.py-pamoka .cb .hole.on{background:var(--cb-pill);color:var(--cb-pill-ink);border-radius:99px;padding:0 .45rem;font-size:.8rem}
+.py-pamoka .btn-ico{display:inline-block;min-width:1.9rem;text-align:center;font-family:var(--f-mono);font-weight:700;border:1.5px solid var(--line);border-radius:99px;padding:0 .35rem;background:var(--surface)}
+.py-pamoka .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:center}
+.py-pamoka figure.shot img{max-width:min(100%,28rem);margin:0 auto}
+.py-pamoka figure.shot figcaption{text-align:center}
+.py-pamoka .fig .cbs{fill:var(--cb-shape)} .py-pamoka .fig .cbm{fill:var(--cb-modify)}
+.py-pamoka .fig .badge{fill:var(--warm)} .py-pamoka .fig .badge-t{fill:var(--paper)}
+@media (max-width:600px){.py-pamoka .two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bot" id="bot">
+  <div class="bot-bubble" id="bot-bubble" hidden>
+    <p id="bot-text"></p>
+    <button type="button" class="bot-hide" id="bot-hide">Paslėpti Bituką</button>
+  </div>
+  <button type="button" class="bot-btn" id="bot-btn" aria-label="Bitukas, puslapio pagalbininkas. Paspausk, kad pasisveikintų.">
+    <svg viewBox="0 0 100 104" aria-hidden="true">
+      <g class="bot-head" id="bot-head">
+        <line x1="50" y1="23" x2="50" y2="9" class="bot-ant"/>
+        <circle cx="50" cy="7" r="4.5" class="bot-light" id="bot-light"/>
+        <rect x="10" y="22" width="80" height="56" rx="13" class="bot-case"/>
+        <rect x="18" y="30" width="64" height="40" rx="7" class="bot-screen"/>
+        <g class="bot-eyes" id="bot-eyes">
+          <circle cx="38" cy="46" r="9" class="bot-white"/>
+          <circle cx="62" cy="46" r="9" class="bot-white"/>
+          <circle cx="38" cy="46" r="4.5" class="bot-pupil" id="bot-pl"/>
+          <circle cx="62" cy="46" r="4.5" class="bot-pupil" id="bot-pr"/>
+        </g>
+        <path d="M41 61 Q50 65 59 61" class="bot-mouth" id="bot-mouth"/>
+      </g>
+      <rect x="44" y="78" width="12" height="9" class="bot-case"/>
+      <rect x="27" y="87" width="46" height="9" rx="4.5" class="bot-case"/>
+    </svg>
+  </button>
+</div>
+<div class="wrap">
+<p class="crumbs"><a href="../../">infopamokos.lt</a> <span aria-hidden="true">/</span> <a href="../#7">7 klasė</a> <span aria-hidden="true">/</span> Tinkercad Codeblocks</p>
+
+<div class="lesson-hero py-hero">
+  <div class="lesson-hero-t">
+    <div class="eyebrow">7 klasė · 3D modeliavimas · Tinkercad Codeblocks · Trukmė: 45 min</div>
+    <h1>1 pamoka. Pažintis su Codeblocks: figūros ir koordinatės</h1>
+    <p class="lead">Šioje pamokoje 3D modelius kursi ne pele, o programuodamas – iš spalvotų blokelių. Išmoksi pridėti figūras, nustatyti jų dydį, perkelti, pasukti ir išpjauti skylę.</p>
+  </div>
+  <img src="../../assets/img/iliustracijos/antraste-codeblocks-1.webp" width="1536" height="864" alt="Mokyklinis stalas su nešiojamuoju kompiuteriu, kurio ekrane spalvoti programos blokeliai ir 3D modelis iš kubelių ant tinklelio; šalia žaisliniai kubeliai su kvadratinėmis skylėmis, sukrauti į bokštelį, ir lapas su trimis ašių rodyklėmis.">
+</div>
+
+<article class="py-pamoka">
+
+<h3>Ko išmoksi</h3>
+<ul>
+  <li>prisijungti prie Tinkercad klasės ir sukurti Codeblocks projektą;</li>
+  <li>atpažinti Codeblocks ekrano dalis ir paleisti programą;</li>
+  <li>suprasti, kaip figūros vieta aprašoma trimis ašimis X, Y ir Z;</li>
+  <li>pridėti figūrą ir nustatyti jos matmenis;</li>
+  <li>perkelti ir pasukti figūrą;</li>
+  <li>iš vienos figūros išpjauti kitą – padaryti skylę.</li>
+</ul>
+
+<nav class="toc" aria-label="Pamokos turinys">
+  <strong>Pamokos eiga</strong>
+  <ol>
+    <li><a href="#kas-yra">1. Kas yra Codeblocks</a> · 3 min</li>
+    <li><a href="#pradzia">2. Prisijunk ir sukurk projektą</a> · 5 min</li>
+    <li><a href="#ekranas">3. Ekrano dalys</a> · 4 min</li>
+    <li><a href="#asys">4. Ašys X, Y ir Z</a> · 4 min</li>
+    <li><a href="#figura">5. Pirmoji figūra</a> · 6 min</li>
+    <li><a href="#move">6. Perkėlimas ir pasukimas</a> · 7 min</li>
+    <li><a href="#skyle">7. Skylė</a> · 5 min</li>
+    <li><a href="#uzduotys">8. Užduotys</a> · 11 min</li>
+    <li><a href="#pabaiga">9. Pabaiga</a></li>
+  </ol>
+</nav>
+
+<div class="box rule">
+  <strong class="t">Svarbiausia taisyklė</strong>
+  <p>Kiekvieną pavyzdį sudėk pats ir paleisk. Jei rezultatas ne toks, kokio tikėjaisi, paleisk programą <strong>žingsnis po žingsnio</strong> ir pažiūrėk, kuris blokelis padarė ne tai, ko norėjai.</p>
+</div>
+
+<section class="dalis">
+<h2 id="kas-yra">1. Kas yra Codeblocks</h2>
+<p><b>Tinkercad</b> – nemokama 3D modeliavimo programa, kuri veikia naršyklėje. Joje modelius galima kurti dviem būdais: tempiant figūras pele arba <b>programuojant</b>. Programavimo dalis vadinasi <b>Codeblocks</b> – „kodo blokeliai“.</p>
+<p>Codeblocks programa – tai blokelių eilė. Kiekvienas blokelis yra viena komanda: „pridėk dėžę“, „pastumk ją į šoną“, „pasuk“. Kompiuteris vykdo blokelius iš eilės, iš viršaus į apačią, ir 3D vaizde iš jų „pastato“ modelį.</p>
+<div class="box try">
+  <strong class="t">Kodėl programuoti, jei galima tempti pele?</strong>
+  <p>Programa tiksli: jei parašei „pastumk 20 mm“, figūra pasislinks lygiai 20 mm. O kai išmoksi kartoti veiksmus, 100 vienodų detalių sukurs kelios eilutės blokelių, o ne 100 tempimų pele.</p>
+</div>
+<div class="box warn">
+  <strong class="t">Tinkercad – angliškai</strong>
+  <p>Tinkercad lietuvių kalbos neturi, todėl blokelių pavadinimus pamokoje rašome angliškai – taip, kaip juos matysi ekrane. Jei naršyklė puslapį išverčia, užrašai gali atrodyti kitaip, bet blokelių spalvos ir vietos lieka tos pačios.</p>
+</div>
+</section>
+
+<section class="dalis">
+<h2 id="pradzia">2. Prisijunk ir sukurk projektą</h2>
+<ol>
+  <li>Atidaryk <a href="https://www.tinkercad.com" rel="noopener">tinkercad.com</a> ir spausk prisijungimo mygtuką.</li>
+  <li>Pasirink <span class="menu">Students with class code</span> (mokiniai su klasės kodu).</li>
+  <li>Įvesk klasės kodą, kurį pasakys mokytojas, tada – savo slapyvardį.</li>
+  <li>Viršuje dešinėje spausk <span class="menu">+ Create</span> ir pasirink <span class="menu">Codeblocks</span>.</li>
+  <li>Atsidarys naujas projektas su keistu pavadinimu, pvz., „Sizzling Wolt“. Spustelėk pavadinimą viršuje kairėje ir pakeisk jį į <code>Vardas – Codeblocks 1</code>.</li>
+</ol>
+<p>Projektas išsaugomas automatiškai. Mokytojas tavo darbus matys Tinkercad klasėje – siųsti nieko nereikės.</p>
+</section>
+
+<section class="dalis">
+<h2 id="ekranas">3. Ekrano dalys</h2>
+<figure class="shot"><img src="img/ekranas.webp" width="755" height="1061" loading="lazy" alt="Tinkercad Codeblocks ekranas. 1 – kairėje kategorijų juosta: Shapes, Modify, Control, Math, Variables, Templates, Mark Up. 2 – figūrų blokelių sąrašas: Box, Cylinder, Sphere, Roof ir kitos. 3 – darbo sritis su trimis blokeliais: dviem Add ir Group Selection. 4 – viršuje dešinėje 3D vaizdas: ant darbo plokštumos Workplane raudonas rėmelis su kvadratine skyle. 5 – apačioje keturi paleidimo mygtukai."><figcaption>Codeblocks ekranas. Darbo srityje – 7 skyriaus programa, kuri išpjauna rėmelį.</figcaption></figure>
+<ol>
+  <li><b>Kategorijos</b> – blokelių grupės: <span class="menu">Shapes</span> (figūros), <span class="menu">Modify</span> (keitimas: perkelti, pasukti, nuspalvinti), <span class="menu">Control</span> (valdymas, pvz., kartojimas), <span class="menu">Math</span> (matematika), <span class="menu">Variables</span> (kintamieji), <span class="menu">Templates</span> (šablonai), <span class="menu">Mark Up</span> (komentarai).</li>
+  <li><b>Blokelių sąrašas</b> – iš jo blokelį pele nutempk į darbo sritį.</li>
+  <li><b>Darbo sritis</b> – čia blokelius sudedi vieną po kito. Blokeliai turi „prilipti“ vienas prie kito, kitaip programa jų nevykdys.</li>
+  <li><b>3D vaizdas</b> – čia matysi, ką „pastatė“ tavo programa. Pilka-melsva plokštuma vadinasi <span class="menu">Workplane</span> (darbo plokštuma).</li>
+  <li><b>Paleidimo mygtukai</b> apačioje (iš kairės į dešinę):</li>
+</ol>
+<div class="tbl"><table>
+  <thead><tr><th>Mygtukas</th><th>Ką daro</th></tr></thead>
+  <tbody>
+    <tr><td><span class="btn-ico">|▶</span></td><td>Vykdo programą <b>po vieną blokelį</b>. Vykdomas blokelis paryškinamas, o kitam žingsniui reikia spausti tarpo klavišą. Labai padeda ieškant klaidų.</td></tr>
+    <tr><td><span class="btn-ico">▶</span></td><td>Paleidžia visą programą – matysi, kaip modelis „statomas“. Kol programa vykdoma, šis mygtukas virsta pauzės mygtuku <span class="btn-ico">❚❚</span>.</td></tr>
+    <tr><td><span class="btn-ico">⚡</span></td><td>Įjungia <b>greitąjį režimą</b>: programa įvykdoma iš karto, be lėto statymo. Paspaudus dar kartą, greitasis režimas išjungiamas.</td></tr>
+    <tr><td><span class="btn-ico">↻</span></td><td>Išvalo 3D vaizdą, kad programą galėtum paleisti iš naujo.</td></tr>
+  </tbody>
+</table></div>
+<p>Blokelį ištrinsi nutempęs jį atgal į blokelių sąrašą arba pažymėjęs ir paspaudęs <kbd>Delete</kbd>.</p>
+</section>
+
+<section class="dalis">
+<h2 id="asys">4. Ašys X, Y ir Z</h2>
+<p>Kad kompiuteris žinotų, kur padėti figūrą, kiekviena vieta 3D erdvėje aprašoma trimis skaičiais – <b>koordinatėmis</b>. Jos matuojamos išilgai trijų ašių:</p>
+<div class="two-col">
+<figure class="fig"><div class="fig-scroll"><svg class="narrow" viewBox="0 0 260 220" role="img" aria-label="Trys ašys: X eina į dešinę, Y – tolyn nuo tavęs, Z – aukštyn. Jos susikerta darbo plokštumos centre." xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>
+  <path d="M20 170 L110 120 L250 160 L160 210 Z" class="acc"/>
+  <line x1="135" y1="165" x2="225" y2="190" class="acc-line" marker-end="url(#ax)"/>
+  <line x1="135" y1="165" x2="185" y2="120" class="acc-line" marker-end="url(#ax)"/>
+  <line x1="135" y1="165" x2="135" y2="40" class="acc-line" marker-end="url(#ax)"/>
+  <circle cx="135" cy="165" r="4" class="fillacc"/>
+  <g font-size="16" font-weight="700"><text x="230" y="205">X</text><text x="190" y="115">Y</text><text x="143" y="45">Z</text></g>
+  <text x="140" y="182" font-size="11" class="mut">0, 0, 0</text>
+</svg></div><figcaption>Ašys susikerta darbo plokštumos centre.</figcaption></figure>
+<div>
+  <ul>
+    <li><b>X</b> – į šonus: teigiamas skaičius stumia <b>į dešinę</b>, neigiamas – į kairę.</li>
+    <li><b>Y</b> – pirmyn ir atgal: teigiamas stumia <b>tolyn</b>, neigiamas – arčiau tavęs.</li>
+    <li><b>Z</b> – aukštis: teigiamas kelia <b>aukštyn</b>.</li>
+  </ul>
+  <p>Visi matmenys Tinkercad matuojami <b>milimetrais</b>.</p>
+</div>
+</div>
+<div class="box rule">
+  <strong class="t">Kur atsiranda nauja figūra?</strong>
+  <p>Kiekviena nauja figūra atsiranda <b>darbo plokštumos centre</b> ir stovi ant jos. Jei sukursi dvi figūras ir nieko nepakeisi, jos atsiras toje pačioje vietoje – viena kitoje.</p>
+</div>
+</section>
+
+<section class="dalis">
+<h2 id="figura">5. Pirmoji figūra</h2>
+<p>Kategorijoje <span class="menu">Shapes</span> rasi figūras: <code>Box</code> (dėžė), <code>Cylinder</code> (cilindras), <code>Sphere</code> (rutulys), <code>Roof</code> (stogas), <code>Cone</code> (kūgis) ir kitas. Nutempk <code>Box</code> į darbo sritį – atsiras blokelis <code>Add</code> su dėže.</p>
+<div class="cbp" aria-label="Blokelis Add Box su matmenimis W 40, L 20, H 10">
+  <div class="cb s">Add <span class="ico">🟥</span> <span class="dot"></span> <span class="hole">◎</span> <span class="k">W</span><span class="v">40</span> <span class="k">L</span><span class="v">20</span> <span class="k">H</span><span class="v">10</span></div>
+</div>
+<p>Blokelis iš pradžių suskleistas. Spustelėk rodyklę <b>&gt;</b> jo dešinėje – atsiras matmenys:</p>
+<div class="tbl"><table>
+  <thead><tr><th>Laukas</th><th>Reikšmė</th><th>Kuria ašimi</th></tr></thead>
+  <tbody>
+    <tr><td><code>W</code> (width)</td><td>plotis</td><td>X</td></tr>
+    <tr><td><code>L</code> (length)</td><td>ilgis</td><td>Y</td></tr>
+    <tr><td><code>H</code> (height)</td><td>aukštis</td><td>Z</td></tr>
+  </tbody>
+</table></div>
+<p>Pagal nutylėjimą dėžė yra 20 × 20 × 20 mm. Spustelėk skaičių ir įrašyk naują: <code>W</code> 40, <code>L</code> 20, <code>H</code> 10. Spalvotame apskritime pasirink spalvą. Paleisk programą mygtuku <span class="btn-ico">▶</span> – 3D vaizde atsiras plokščia dėžė.</p>
+<div class="box try">
+  <strong class="t">Išbandyk</strong>
+  <p>Pakeisk <code>W</code> į 10, o <code>H</code> į 40. Vaizdą išvalyk mygtuku <span class="btn-ico">↻</span> ir paleisk dar kartą. Kaip pasikeitė dėžė?</p>
+</div>
+</section>
+
+<section class="dalis">
+<h2 id="move">6. Perkėlimas ir pasukimas</h2>
+<h3>Move – perkelti</h3>
+<p>Kategorijoje <span class="menu">Modify</span> rasi blokelį <code>Move</code>. Jis pastumia <b>paskutinę sukurtą figūrą</b> nurodytu atstumu kiekviena ašimi. Šis pavyzdys sukuria dvi dėžes ir antrąją pastumia 30 mm į dešinę:</p>
+<div class="cbp" aria-label="Programa: Add Box raudona, Add Box mėlyna, Move X 30 Y 0 Z 0">
+  <div class="cb s">Add <span class="ico">🟥</span> <span class="k">W</span><span class="v">20</span> <span class="k">L</span><span class="v">20</span> <span class="k">H</span><span class="v">20</span></div>
+  <div class="cb s">Add <span class="ico">🟦</span> <span class="k">W</span><span class="v">20</span> <span class="k">L</span><span class="v">20</span> <span class="k">H</span><span class="v">20</span></div>
+  <div class="cb m">Move: <span class="k">X:</span><span class="v">30</span> <span class="k">Y:</span><span class="v">0</span> <span class="k">Z:</span><span class="v">0</span></div>
+</div>
+<p>Pirmoji dėžė lieka centre, nes <code>Move</code> veikia tik paskutinę figūrą – antrąją.</p>
+<div class="box warn">
+  <strong class="t">Move stumia nuo dabartinės vietos</strong>
+  <p>Jei po dėže įdėsi du blokelius <code>Move: X 30</code>, dėžė pasislinks iš viso 60 mm – antrasis perkėlimas skaičiuojamas nuo ten, kur dėžę paliko pirmasis.</p>
+</div>
+
+<h3>Rotate – pasukti</h3>
+<p>Blokelis <code>Rotate around Axis … by … Degrees</code> pasuka paskutinę figūrą apie jos centrą. Ašį pasirenki sąraše (<code>Axis x</code>, <code>Axis y</code> arba <code>Axis z</code>), o kampą įrašai laipsniais. Sukant apie <b>Z</b> ašį, figūra sukasi lyg ant stalo pasukta knyga.</p>
+<div class="cbp" aria-label="Programa: dvi ilgos dėžės, antroji pasukta apie Z ašį 45 laipsniais">
+  <div class="cb s">Add <span class="ico">🟥</span> <span class="k">W</span><span class="v">60</span> <span class="k">L</span><span class="v">10</span> <span class="k">H</span><span class="v">10</span></div>
+  <div class="cb s">Add <span class="ico">🟦</span> <span class="k">W</span><span class="v">60</span> <span class="k">L</span><span class="v">10</span> <span class="k">H</span><span class="v">10</span></div>
+  <div class="cb m">Rotate around <span class="v">Axis z</span> by <span class="v">45</span> Degrees</div>
+</div>
+<p>Gausi dvi persikertančias juostas, tarsi raidę X, tik pasvirusią. Pabandyk vietoj 45 įrašyti 90 – kokią raidę dabar primena?</p>
+</section>
+
+<section class="dalis">
+<h2 id="skyle">7. Skylė</h2>
+<p>Figūros blokelyje šalia spalvos yra perbrauktas apskritimas <span class="hole">◎</span>. Jį spustelėjus, figūra tampa <b>skyle</b> (angl. <i lang="en">hole</i>) – permatoma figūra, kuri išpjauna kitas figūras. Bet išpjauna tik tada, kai figūros <b>sugrupuojamos</b> blokeliu <code>Group Selection</code> (kategorija <span class="menu">Modify</span>).</p>
+<div class="cbp" aria-label="Programa: kieta dėžė 40 x 40 x 10, skylė 20 x 20 x 10, Group Selection">
+  <div class="cb s">Add <span class="ico">🟥</span> <span class="k">W</span><span class="v">40</span> <span class="k">L</span><span class="v">40</span> <span class="k">H</span><span class="v">10</span></div>
+  <div class="cb s">Add <span class="ico">⬜</span> <span class="hole on">◎ skylė</span> <span class="k">W</span><span class="v">20</span> <span class="k">L</span><span class="v">20</span> <span class="k">H</span><span class="v">10</span></div>
+  <div class="cb m">Group Selection</div>
+</div>
+<p>Abi figūros atsiranda centre, todėl mažesnioji išpjauna kiaurymę didesniosios viduryje. Gausi kvadratinį rėmelį – panašų į lietuvių tautodailės raštų elementą.</p>
+<div class="box try">
+  <strong class="t">Patikrink žingsnis po žingsnio</strong>
+  <p>Paleisk šią programą mygtuku <span class="btn-ico">|▶</span>. Po antrojo blokelio skylė dar tik permatoma, o po <code>Group Selection</code> ji „išpjauna“ rėmelį.</p>
+</div>
+</section>
+
+<section class="dalis">
+<h2 id="uzduotys">8. Užduotys</h2>
+<p>Visas užduotis gali daryti tame pačiame projekte – prieš kiekvieną naują užduotį ankstesnius blokelius nutempk į šoną arba ištrink. Jei nori išsaugoti kiekvieną atskirai, kurk naują projektą ir pavadink jį pagal užduotį. A lygio užduotys privalomos visiems, B ir C – kai A lygis pavyko.</p>
+
+<h3>A lygis: pagrindai</h3>
+<div class="task">
+  <h4><span class="level a">A</span>1 užduotis. Plytelė</h4>
+  <p>Sukurk dėžę, kurios plotis 50 mm, ilgis 30 mm, o aukštis 5 mm. Nuspalvink ją savo mėgstama spalva.</p>
+</div>
+<div class="task">
+  <h4><span class="level a">A</span>2 užduotis. Bokštas</h4>
+  <p>Sukurk trijų vienodų 20 × 20 × 20 mm kubų bokštą: kubai turi stovėti vienas ant kito, be tarpų. Kiekvieną kubą nuspalvink kita spalva.</p>
+  <details>
+    <summary>Rodyti patarimą</summary>
+    <p>Prisimink: kiekviena nauja figūra atsiranda centre ant darbo plokštumos. Kiek milimetrų aukštyn reikia pakelti antrąjį kubą? O trečiąjį – jis irgi atsiranda ant plokštumos?</p>
+  </details>
+</div>
+<div class="task">
+  <h4><span class="level a">A</span>3 užduotis. Laiptai</h4>
+  <p>Sukurk trijų pakopų laiptus: trys dėžės stovi viena šalia kitos X ašimi, kiekviena 10 mm aukštesnė už ankstesnę (10, 20 ir 30 mm). Plotis ir ilgis – po 20 mm.</p>
+</div>
+
+<h3>B lygis: įtvirtinimas</h3>
+<div class="task">
+  <h4><span class="level b">B</span>4 užduotis. Rėmelis</h4>
+  <p>Sukurk kvadratinį rėmelį, kurio išorinė kraštinė 60 mm, sienelės storis 5 mm, o aukštis 8 mm.</p>
+  <details>
+    <summary>Rodyti patarimą</summary>
+    <p>Jei sienelė iš abiejų pusių po 5 mm, kokio dydžio turi būti skylė? Nepamiršk <code>Group Selection</code>.</p>
+  </details>
+</div>
+<div class="task">
+  <h4><span class="level b">B</span>5 užduotis. Pliusas ir kryžius</h4>
+  <p>Iš dviejų ilgų juostų sudėk ženklą „+“. Paskui pakeisk programą taip, kad gautum ženklą „×“.</p>
+  <details>
+    <summary>Rodyti patarimą</summary>
+    <p>„+“ – viena juosta pasukta, kita ne. Kad gautum „×“, pasukti reikės abi juostas, tik skirtingomis kryptimis. Kampas gali būti ir neigiamas.</p>
+  </details>
+</div>
+<div class="task">
+  <h4><span class="level b">B</span>6 užduotis. Raidė T</h4>
+  <p>Iš dviejų dėžių sudėk raidę „T“, gulinčią ant darbo plokštumos (žiūrint iš viršaus).</p>
+</div>
+
+<h3>C lygis: iššūkis</h3>
+<div class="task">
+  <h4><span class="level c">C</span>7 užduotis. Rombas su skyle</h4>
+  <p>Lietuvių tautodailės raštuose dažnai kartojasi rombas. Sukurk rombo formos rėmelį: tai kvadratinis rėmelis, pasuktas 45 laipsniais.</p>
+  <details>
+    <summary>Rodyti patarimą</summary>
+    <p><code>Rotate</code> pasuka tik paskutinę figūrą. Pagalvok, kurias figūras reikia pasukti prieš grupuojant, kad skylė liktų rėmelio viduryje.</p>
+  </details>
+</div>
+<div class="task">
+  <h4><span class="level c">C</span>8 užduotis. Mano raidė</h4>
+  <p>Iš dėžių sudėk pirmąją savo vardo raidę. Joje turi būti bent trys figūros ir bent vienas pasukimas arba viena skylė. Projektą pavadink <code>Vardas – raidė</code>.</p>
+</div>
+</section>
+
+<section class="dalis">
+<h2 id="pabaiga">9. Pabaiga</h2>
+<p>Tavo projektai išsaugomi automatiškai, o mokytojas juos mato Tinkercad klasėje. Prieš baigdamas patikrink, ar projekto pavadinime yra tavo vardas.</p>
+
+<h3>Įsivertink</h3>
+<p>Pamoką įveikei, jei gali pasakyti:</p>
+<ul>
+  <li>moku pridėti figūrą ir nustatyti jos plotį, ilgį ir aukštį;</li>
+  <li>žinu, kuria kryptimi eina ašys X, Y ir Z;</li>
+  <li>moku perkelti ir pasukti figūrą ir žinu, kurią figūrą tie blokeliai keičia;</li>
+  <li>moku iš vienos figūros išpjauti kitą;</li>
+  <li>kai programa veikia ne taip, paleidžiu ją žingsnis po žingsnio ir randu klaidą.</li>
+</ul>
+
+<h3>Svarbiausia iš šios pamokos</h3>
+<div class="tbl"><table>
+  <thead><tr><th>Blokelis</th><th>Kategorija</th><th>Ką daro</th></tr></thead>
+  <tbody>
+    <tr><td><code>Add Box</code>, <code>Cylinder</code>…</td><td>Shapes</td><td>prideda figūrą darbo plokštumos centre</td></tr>
+    <tr><td><code>W</code>, <code>L</code>, <code>H</code></td><td>figūros blokelyje</td><td>plotis (X), ilgis (Y), aukštis (Z) milimetrais</td></tr>
+    <tr><td><code>Move: X Y Z</code></td><td>Modify</td><td>pastumia paskutinę figūrą nuo jos dabartinės vietos</td></tr>
+    <tr><td><code>Rotate around … by … Degrees</code></td><td>Modify</td><td>pasuka paskutinę figūrą apie jos centrą</td></tr>
+    <tr><td>skylė <span class="hole">◎</span></td><td>figūros blokelyje</td><td>figūra tampa skyle</td></tr>
+    <tr><td><code>Group Selection</code></td><td>Modify</td><td>sugrupuoja figūras – skylės išpjauna kiaurymes</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Kitoje pamokoje</h3>
+<p>Išmoksi kartoti veiksmus: vienas blokelis sukurs visą eilę vienodų figūrų – ir iš jų sudėsime tautodailės raštą.</p>
+</section>
+
+</article>
+
+<footer><button type="button" class="bot-restore" id="bot-restore" hidden>Rodyti Bituką</button> Medžiaga 9–10 klasėms parengta pagal Informatikos bendrąją programą ir pildoma.</footer>
+</div>
+<script>
+/* Atsarginė apsauga: kopijuojant pažymėtą tekstą, kodo blokai į iškarpinę nepatenka */
+(function () {
+  var root = document.querySelector('.py-pamoka');
+  if (!root) return;
+  root.addEventListener('copy', function (e) {
+    var sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+    var box = document.createElement('div');
+    for (var i = 0; i < sel.rangeCount; i++) box.appendChild(sel.getRangeAt(i).cloneContents());
+    var anchor = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+    var inCode = anchor && anchor.closest && anchor.closest('pre, code');
+    var codes = box.querySelectorAll('pre, code');
+    if (!inCode && codes.length === 0) return;
+    for (var j = 0; j < codes.length; j++) codes[j].parentNode.removeChild(codes[j]);
+    e.preventDefault();
+    if (e.clipboardData) e.clipboardData.setData('text/plain', inCode ? '' : box.textContent);
+  });
+  root.addEventListener('dragstart', function (e) {
+    if (e.target && e.target.closest && e.target.closest('pre, code')) e.preventDefault();
+  });
+})();
+</script>
+<script src="../../assets/js/bot.js"></script>
+</body>
+</html>

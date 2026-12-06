@@ -365,5 +365,21 @@
   "modelis": "gpt-image-2",
   "kokybe": "medium",
   "data": "2026-12-01"
+ },
+ "antraste-codeblocks-1.webp": {
+  "aprasymas": "Hand-drawn colored pencil illustration with soft textured shading, warm cream paper-like background, accents of bright blue and warm light wood, cozy and cheerful school classroom corner, detailed but clean. Wide landscape composition. The LEFT THIRD of the image is an empty plain cream wall with nothing on it at all (space for a title), all objects are placed in the right two thirds. No people. No text, no letters, no numbers, no logos, no brand names anywhere; any screens show only abstract shapes. Scene: a wooden school desk with a laptop whose screen shows colorful puzzle-like code blocks stacked on the left side and a simple 3D model of colored cubes on a light blue grid on the right side; next to the laptop real colorful toy building cubes stacked into a small tower, a small 3D printed red frame with a square hole, and a hand-drawn sketch on paper with three arrows showing X, Y and Z directions. Behind on the right: a bookshelf with plants and a window with green leaves.",
+  "alt": "Mokyklinis stalas su nešiojamuoju kompiuteriu, kurio ekrane spalvoti programos blokeliai ir 3D modelis iš kubelių ant tinklelio; šalia žaisliniai kubeliai su kvadratinėmis skylėmis, sukrauti į bokštelį, ir lapas su trimis ašių rodyklėmis.",
+  "paslauga": "openai",
+  "modelis": "gpt-image-2",
+  "kokybe": "medium",
+  "data": "2026-12-06"
+ },
+ "pamoka-codeblocks-1.webp": {
+  "aprasymas": "A 7th grade student building a 3D model with colorful puzzle-like code blocks on a laptop: on the screen stacked colorful code blocks on the left and a small 3D model of colorful cubes on a light grid on the right; next to the laptop a few toy building cubes. Keep the main subject centered, with some calm empty space at the top and bottom so the image can be cropped to 16:9. Any screens show only abstract shapes, never text, letters, numbers or logos.",
+  "alt": "Mokinys nešiojamuoju kompiuteriu iš spalvotų programos blokelių kuria 3D modelį iš kubelių; šalia žaisliniai kubeliai.",
+  "paslauga": "openai",
+  "modelis": "gpt-image-2",
+  "kokybe": "medium",
+  "data": "2026-12-06"
  }
 }
