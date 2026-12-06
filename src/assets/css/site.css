@@ -12,6 +12,10 @@ img{max-width:100%}
   --shade:#0b0f14; --white:#ffffff; --photo:#fcf7f2;
   /* Pamokos antraštė su pieštine iliustracija: šviesus popieriaus fonas abiejose temose */
   --hero-bg:#fbecc8; --hero-ink:#16305f; --hero-sub:#3d4a5f;
+  /* Bituko kalėdinė kepurė (nekinta abiejose temose) */
+  --hat:#d32f2f; --hat-fur:#ffffff;
+  /* Snaigės: šviesioje temoje melsvos (baltų nesimatytų), tamsioje – beveik baltos */
+  --snow:#9fb6cf;
   --f-display:"Commissioner", "Segoe UI", system-ui, sans-serif;
   --f-body:"Source Serif 4", Georgia, "Times New Roman", serif;
   --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -19,10 +23,10 @@ img{max-width:100%}
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#11161b; --surface:#182028; --ink:#e3e8ec; --muted:#9aa6b2; --line:#2b3540;
-  --accent:#55c2b8; --accent-soft:#1b3233; --marker:#5b5122; --marker-ink:#fff5c4; --code-bg:#1e2730; --warm:#e9a26a; --warm-soft:#3a2a1f; --ok:#6fcf8f; --ok-soft:#173022; --bad:#ff8a80; color-scheme:dark}}
+  --accent:#55c2b8; --accent-soft:#1b3233; --marker:#5b5122; --marker-ink:#fff5c4; --code-bg:#1e2730; --warm:#e9a26a; --warm-soft:#3a2a1f; --ok:#6fcf8f; --ok-soft:#173022; --bad:#ff8a80; --snow:#e6eef7; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#11161b; --surface:#182028; --ink:#e3e8ec; --muted:#9aa6b2; --line:#2b3540;
-  --accent:#55c2b8; --accent-soft:#1b3233; --marker:#5b5122; --marker-ink:#fff5c4; --code-bg:#1e2730; --warm:#e9a26a; --warm-soft:#3a2a1f; --ok:#6fcf8f; --ok-soft:#173022; --bad:#ff8a80; color-scheme:dark}
+  --accent:#55c2b8; --accent-soft:#1b3233; --marker:#5b5122; --marker-ink:#fff5c4; --code-bg:#1e2730; --warm:#e9a26a; --warm-soft:#3a2a1f; --ok:#6fcf8f; --ok-soft:#173022; --bad:#ff8a80; --snow:#e6eef7; color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -314,6 +318,8 @@ details.deep > div{padding:.2rem 1rem .9rem}
 .bot-ant{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
 .bot-light{fill:var(--warm);stroke:var(--ink);stroke-width:1.5;transition:fill .2s}
 .bot-light.ok{fill:var(--ok)} .bot-light.bad{fill:var(--bad)}
+.bot-hat{fill:var(--hat);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.bot-hat-fur{fill:var(--hat-fur);stroke:var(--ink);stroke-width:2}
 .bot-screen{fill:var(--bot-screen)}
 .bot-white{fill:var(--bot-eye)}
 .bot-pupil{fill:var(--bot-screen)}
@@ -452,3 +458,6 @@ a.grade-card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .grade-card.soon .grade-n{color:var(--muted)}
 .grades-more{margin:-1rem 0 2rem;font-family:var(--f-display);font-weight:600}
 @media (max-width:560px){.grades-8{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.grades-8 .grade-card{padding:.85rem .8rem;min-height:0;gap:.35rem}.grades-8 .grade-card h2{font-size:1.02rem}.grades-8 .grade-card p{font-size:.86rem}.grades-8 .grade-n{font-size:1.5rem}}
+
+/* Žiemos snigimas (bot.js): drobė virš turinio, bet po Bituku; pelės paspaudimų nesulaiko */
+canvas.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}

@@ -6,7 +6,56 @@
       bubble=document.getElementById("bot-bubble"), text=document.getElementById("bot-text"),
       hideBtn=document.getElementById("bot-hide"), restore=document.getElementById("bot-restore");
   if(!bot) return;
+  // Žiemos šventės: kalėdinė kepurė ir snigimas rodomi nuo gruodžio 1 d. iki sausio 15 d. (keičiama čia)
+  var d0=new Date(), WINTER=d0.getMonth()===11||(d0.getMonth()===0&&d0.getDate()<=15);
+  (function(){
+    if(!WINTER||!head) return;
+    var NS="http://www.w3.org/2000/svg";
+    function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+    var g=el("g",{"class":"bot-hat-g",transform:"rotate(14 72 20)"},head);
+    el("path",{d:"M54 20 C57 2 72 -9 91 -5 C97 -1 95 9 91 20 Z","class":"bot-hat"},g);
+    el("rect",{x:49,y:16,width:46,height:10,rx:5,"class":"bot-hat-fur"},g);
+    el("circle",{cx:94,cy:-4,r:5.5,"class":"bot-hat-fur"},g);
+  })();
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Lengvas snigimas: mažos snaigės ramiai krenta per puslapį. Nerodomas, jei įjungta „mažiau judesio“.
+  // Poraštėje – mygtukas išjungti / įjungti; pasirinkimas įsimenamas šioje naršyklėje.
+  (function(){
+    if(!WINTER||reduce||!window.requestAnimationFrame) return;
+    var off=false; try{off=localStorage.getItem("ip-snow-off")==="1";}catch(e){}
+    var cv=null, ctx=null, flakes=[], W=0, H=0, dpr=1, last=0, color="#a9bfd6", running=false;
+    var tog=document.createElement("button"); tog.type="button"; tog.className="bot-restore snow-toggle";
+    function label(){tog.textContent=off?"❄️ Įjungti snigimą":"❄️ Išjungti snigimą";}
+    label();
+    var foot=document.querySelector("footer"); if(foot) foot.insertBefore(tog,foot.firstChild);
+    function size(){
+      dpr=Math.min(2,window.devicePixelRatio||1); W=innerWidth; H=innerHeight;
+      cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+      var n=Math.max(18,Math.min(60,Math.round(W*H/26000)));
+      while(flakes.length<n) flakes.push(mk(true)); flakes.length=n;
+    }
+    function mk(any){return {x:Math.random()*W,y:any?Math.random()*H:-6,r:1+Math.random()*2.2,v:12+Math.random()*26,a:Math.random()*6.28,s:.4+Math.random()*.8,w:6+Math.random()*14};}
+    function readColor(){var c=getComputedStyle(document.documentElement).getPropertyValue("--snow").trim(); if(c) color=c;}
+    function frame(ts){
+      if(!running) return;
+      var dt=last?Math.min(.05,(ts-last)/1000):0; last=ts;
+      ctx.clearRect(0,0,W,H); ctx.fillStyle=color; ctx.globalAlpha=.75; ctx.beginPath();
+      for(var i=0;i<flakes.length;i++){var f=flakes[i];
+        f.y+=f.v*dt; f.a+=f.s*dt; var x=f.x+Math.sin(f.a)*f.w;
+        if(f.y>H+6){flakes[i]=mk(false);continue;}
+        ctx.moveTo(x+f.r,f.y); ctx.arc(x,f.y,f.r,0,6.2832);}
+      ctx.fill(); requestAnimationFrame(frame);
+    }
+    function start(){
+      if(!cv){cv=document.createElement("canvas"); cv.className="snow"; cv.setAttribute("aria-hidden","true"); document.body.appendChild(cv); ctx=cv.getContext("2d");
+        window.addEventListener("resize",function(){if(running)size();});
+        if(window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change",readColor);}
+      cv.hidden=false; readColor(); size(); running=true; last=0; requestAnimationFrame(frame);
+    }
+    function stop(){running=false; if(cv){cv.hidden=true;}}
+    tog.addEventListener("click",function(){off=!off; try{localStorage.setItem("ip-snow-off",off?"1":"0");}catch(e){} label(); if(off)stop(); else start();});
+    if(!off) start();
+  })();
   var MOUTH={neutral:"M41 61 Q50 65 59 61",happy:"M39 58 Q50 70 61 58",sad:"M41 64 Q50 57 59 64",oh:"M47 62 Q50 58 53 62 Q50 66 47 62"};
   function setMouth(k){mouth.setAttribute("d",MOUTH[k]);}
   // paslėpimas
