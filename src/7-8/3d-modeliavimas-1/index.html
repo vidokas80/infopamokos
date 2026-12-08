@@ -77,6 +77,12 @@
 .py-pamoka .fig .cone{fill:var(--ink)}
 .py-pamoka .fig .hdl{fill:var(--paper);stroke:var(--ink);stroke-width:1.4}
 
+/* Tinkercad mygtukai tekste: ženkliukas + pavadinimas */
+.py-pamoka .tcb{white-space:nowrap}
+.py-pamoka img.tc-btn{display:inline-block;width:1.75em;height:1.75em;vertical-align:middle;margin:-.2em .15em 0 0;border:1px solid var(--line);border-radius:5px}
+.py-pamoka ol.steps figure{margin:.7rem 0 .2rem}
+.py-pamoka ol.steps figure img{width:auto;max-width:100%}
+
 @media (max-width:600px){
   .py-pamoka nav.toc ol{columns:1}
   .py-pamoka .dalis{padding:0 .9rem 1rem;border-radius:10px}
@@ -164,7 +170,7 @@
 
 <div class="box rule">
   <strong class="t">Svarbiausia taisyklė</strong>
-  <p>Nebijok bandyti – sugadinti nieko negalima. Jei kas nepavyko, paspausk <kbd>Ctrl</kbd> + <kbd>Z</kbd>: paskutinis veiksmas bus atšauktas. Spausdamas kelis kartus, grįši kelis žingsnius atgal.</p>
+  <p>Nebijok bandyti – sugadinti nieko negalima. Jei kas nepavyko, paspausk <kbd>Ctrl</kbd> + <kbd>Z</kbd> arba mygtuką <span class="tcb"><img class="tc-btn" src="img/btn-undo.png" width="64" height="64" alt=""><span class="menu">Undo</span></span>: paskutinis veiksmas bus atšauktas. Spausdamas kelis kartus, grįši kelis žingsnius atgal.</p>
 </div>
 
 <section class="dalis">
@@ -189,7 +195,7 @@
 <figure class="shot"><img src="img/ekranas.webp" width="755" height="501" loading="lazy" alt="Tinkercad 3D Design ekranas. 1 – viršuje kairėje projekto pavadinimas. 2 – kairėje įrankių juostoje mygtukai Copy, Paste, Duplicate, Delete, Undo, Redo. 3 – dešinėje įrankių juostoje grupavimo, lygiavimo, veidrodžio ir kiti įrankiai. 4 – kairėje vaizdo kubas ir vaizdo mygtukai. 5 – darbo plokštuma su tinkleliu, ant jos raudona plokštelė su geltonu užrašu „Ugnė“. 6 – figūros langelis su mygtukais Solid ir Hole. 7 – dešinėje figūrų skydelis Basic Shapes."><figcaption>Tinkercad 3D Design ekranas. Ant darbo plokštumos – 7 skyriaus vardinis pakabukas.</figcaption></figure>
 <ul class="legend">
   <li><span class="n">1</span> <b>Projekto pavadinimas.</b> Spustelėk ir pakeisk.</li>
-  <li><span class="n">2</span> <b>Redagavimo mygtukai</b>: <span class="menu">Copy</span> (kopijuoti), <span class="menu">Paste</span> (įklijuoti), <span class="menu">Duplicate</span> (padauginti), <span class="menu">Delete</span> (ištrinti), <span class="menu">Undo</span> ir <span class="menu">Redo</span> (atšaukti ir grąžinti veiksmą).</li>
+  <li><span class="n">2</span> <b>Redagavimo mygtukai</b>: <span class="tcb"><img class="tc-btn" src="img/btn-copy.png" width="64" height="64" alt=""><span class="menu">Copy</span></span> (kopijuoti), <span class="tcb"><img class="tc-btn" src="img/btn-paste.png" width="64" height="64" alt=""><span class="menu">Paste</span></span> (įklijuoti), <span class="tcb"><img class="tc-btn" src="img/btn-duplicate.png" width="64" height="64" alt=""><span class="menu">Duplicate</span></span> (padauginti), <span class="tcb"><img class="tc-btn" src="img/btn-delete.png" width="64" height="64" alt=""><span class="menu">Delete</span></span> (ištrinti), <span class="tcb"><img class="tc-btn" src="img/btn-undo.png" width="64" height="64" alt=""><span class="menu">Undo</span></span> ir <span class="tcb"><img class="tc-btn" src="img/btn-redo.png" width="64" height="64" alt=""><span class="menu">Redo</span></span> (atšaukti ir grąžinti veiksmą).</li>
   <li><span class="n">3</span> <b>Figūrų jungimo įrankiai</b>: grupavimas, lygiavimas, veidrodinis atspindys ir kiti. Šioje pamokoje reikės tik grupavimo.</li>
   <li><span class="n">4</span> <b>Vaizdo valdymas</b>: vaizdo kubas ir mygtukai – apie juos 3 skyriuje.</li>
   <li><span class="n">5</span> <b>Darbo plokštuma</b> (<span class="menu">Workplane</span>) – mėlynas tinklelis, ant kurio statai modelį. Vienas mažas langelis – 1 mm.</li>
@@ -205,10 +211,10 @@
   <thead><tr><th>Ką nori padaryti</th><th>Kaip</th></tr></thead>
   <tbody>
     <tr><td>apsukti vaizdą aplink modelį</td><td>laikyk nuspaustą <b>dešinįjį</b> pelės klavišą ir tempk</td></tr>
-    <tr><td>priartinti ir nutolinti</td><td>suk pelės ratuką arba spausk <b>+</b> ir <b>−</b> kairėje</td></tr>
+    <tr><td>priartinti ir nutolinti</td><td>suk pelės ratuką arba spausk mygtukus <img class="tc-btn" src="img/btn-zoomin.png" width="64" height="64" alt="pliusas"> ir <img class="tc-btn" src="img/btn-zoomout.png" width="64" height="64" alt="minusas"> kairėje</td></tr>
     <tr><td>žiūrėti iš viršaus, priekio, šono</td><td>spustelėk vaizdo kubo sienelę: <span class="menu">TOP</span> – viršus, <span class="menu">FRONT</span> – priekis</td></tr>
-    <tr><td>grįžti į pradinį vaizdą</td><td>mygtukas su namuku (<span class="menu">Home view</span>)</td></tr>
-    <tr><td>matyti visą modelį per visą ekraną</td><td>mygtukas <span class="menu">Fit all in view</span> arba klavišas <kbd>F</kbd></td></tr>
+    <tr><td>grįžti į pradinį vaizdą</td><td>mygtukas su namuku <span class="tcb"><img class="tc-btn" src="img/btn-home.png" width="64" height="64" alt=""><span class="menu">Home view</span></span></td></tr>
+    <tr><td>matyti visą modelį per visą ekraną</td><td>klavišas <kbd>F</kbd> arba mygtukas <span class="tcb"><img class="tc-btn" src="img/btn-fit.png" width="64" height="64" alt=""><span class="menu">Fit all in view</span></span></td></tr>
   </tbody>
 </table></div>
 <div class="box try">
@@ -257,6 +263,10 @@
   <li><b>Užvesk pelę ant balto kvadratėlio</b> kampe – atsiras matmenys milimetrais. Spustelėk skaičių, įrašyk naują ir paspausk <kbd>Enter</kbd>.</li>
   <li><b>Figūros langelyje</b> dėžei rodomi laukeliai <span class="menu">Length</span>, <span class="menu">Width</span> ir <span class="menu">Height</span>. Spustelėk skaičių ir įrašyk naują.</li>
 </ol>
+<div class="box warn">
+  <strong class="t">Seną skaičių pirma ištrink</strong>
+  <p>Prieš rašydamas naują skaičių, seną pažymėk pele arba ištrink. Kitaip naujas skaičius gali prisirašyti prie seno: norėjai 3, o gavai 503.</p>
+</div>
 <div class="tbl"><table>
   <thead><tr><th>Laukelis</th><th>Reikšmė</th><th>Kryptis</th></tr></thead>
   <tbody>
@@ -271,7 +281,7 @@
   <strong class="t">Kad figūra neišsikraipytų</strong>
   <p>Jei tempdamas kampą laikysi nuspaustą <kbd>Shift</kbd>, figūra didės arba mažės proporcingai – visomis kryptimis vienodai. Taip patogu keisti teksto ar rutulio dydį.</p>
 </div>
-<p><b>Spalvą</b> pakeisi figūros langelyje: spustelėk spalvotą apskritimą <span class="menu">Solid</span> ir pasirink spalvą. Figūrą <b>ištrinsi</b> klavišu <kbd>Delete</kbd>.</p>
+<p><b>Spalvą</b> pakeisi figūros langelyje: spustelėk spalvotą apskritimą <span class="menu">Solid</span> ir pasirink spalvą. Figūrą <b>ištrinsi</b> klavišu <kbd>Delete</kbd> arba mygtuku <span class="tcb"><img class="tc-btn" src="img/btn-delete.png" width="64" height="64" alt=""><span class="menu">Delete</span></span>.</p>
 <div class="box try">
   <strong class="t">Išbandyk</strong>
   <p>Padaryk dėžę, kuri būtų 40 mm pločio, 20 mm ilgio ir 10 mm aukščio. Nuspalvink ją žaliai. Paskui įrašyk <span class="menu">Radius</span> 3 – kas atsitiko kampams?</p>
@@ -285,9 +295,9 @@
   <tbody>
     <tr><td><b>Perkelti</b></td><td>tempk figūrą pele. Tiksliau – rodyklių klavišais: kiekvienas paspaudimas pastumia 1 mm.</td></tr>
     <tr><td><b>Pakelti</b></td><td>tempk aukštyn juodą kūgelį virš figūros. Ekrane matysi, kiek milimetrų pakėlei.</td></tr>
-    <tr><td><b>Nuleisti ant plokštumos</b></td><td>paspausk klavišą <kbd>D</kbd> (<span class="menu">Drop to Workplane</span>).</td></tr>
+    <tr><td><b>Nuleisti ant plokštumos</b></td><td>paspausk klavišą <kbd>D</kbd> arba mygtuką <span class="tcb"><img class="tc-btn" src="img/btn-drop.png" width="64" height="64" alt=""><span class="menu">Drop to Workplane</span></span>.</td></tr>
     <tr><td><b>Pasukti</b></td><td>užvesk pelę ant lenktos rodyklės – atsiras ratas su laipsniais. Tempk rodyklę ratu.</td></tr>
-    <tr><td><b>Padauginti</b></td><td><kbd>Ctrl</kbd> + <kbd>D</kbd> – atsiras tokia pati figūra toje pačioje vietoje. Nutempk ją į šoną.</td></tr>
+    <tr><td><b>Padauginti</b></td><td><kbd>Ctrl</kbd> + <kbd>D</kbd> arba mygtukas <span class="tcb"><img class="tc-btn" src="img/btn-duplicate.png" width="64" height="64" alt=""><span class="menu">Duplicate</span></span> – atsiras tokia pati figūra toje pačioje vietoje. Nutempk ją į šoną.</td></tr>
   </tbody>
 </table></div>
 <div class="box rule">
@@ -306,12 +316,12 @@
 <p>Skylė išpjauna tik tada, kai figūras <b>sugrupuoji</b>:</p>
 <ol>
   <li>Pažymėk visas figūras: apvesk jas pele rėmeliu arba spausk <kbd>Ctrl</kbd> + <kbd>A</kbd>. Po vieną žymėti galima laikant <kbd>Shift</kbd>.</li>
-  <li>Paspausk <kbd>Ctrl</kbd> + <kbd>G</kbd> (mygtukas <span class="menu">Union Group</span> viršutinėje juostoje).</li>
+  <li>Paspausk <kbd>Ctrl</kbd> + <kbd>G</kbd> arba viršutinėje juostoje mygtuką <span class="tcb"><img class="tc-btn" src="img/btn-union.png" width="64" height="64" alt=""><span class="menu">Union Group</span></span>.</li>
 </ol>
-<p>Figūros susijungs į vieną, o skylė išpjaus kiaurymę. Atskirti sugrupuotas figūras galima <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> (<span class="menu">Ungroup</span>).</p>
+<p>Figūros susijungs į vieną, o skylė išpjaus kiaurymę. Atskirti sugrupuotas figūras galima <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> arba mygtuku <span class="tcb"><img class="tc-btn" src="img/btn-ungroup.png" width="64" height="64" alt=""><span class="menu">Ungroup</span></span>.</p>
 <div class="box warn">
   <strong class="t">Dažna klaida: skylė nieko neišpjauna</strong>
-  <p>Skylė turi <b>pereiti kiaurai</b> per figūrą. Jei paleidai skylę ant plokštelės, ji atsidūrė ant jos viršaus ir nieko neišpjaus. Pažymėk skylę ir paspausk <kbd>D</kbd> – ji nusileis ant darbo plokštumos. Arba skylę iš pradžių padėk ant plokštumos šalia figūros ir tik tada nutempk į vietą.</p>
+  <p>Skylė turi <b>pereiti kiaurai</b> per figūrą. Jei paleidai skylę ant plokštelės, ji atsidūrė ant jos viršaus ir nieko neišpjaus. Pažymėk skylę ir paspausk <kbd>D</kbd> (arba <span class="tcb"><img class="tc-btn" src="img/btn-drop.png" width="64" height="64" alt=""><span class="menu">Drop to Workplane</span></span>) – ji nusileis ant darbo plokštumos. Arba skylę iš pradžių padėk ant plokštumos šalia figūros ir tik tada nutempk į vietą.</p>
 </div>
 </section>
 
@@ -322,22 +332,33 @@
 <ol class="steps">
   <li>Nutempk raudoną dėžę (<span class="menu">Box</span>) ant darbo plokštumos.</li>
   <li>Figūros langelyje įrašyk: <span class="menu">Width</span> 50, <span class="menu">Length</span> 20, <span class="menu">Height</span> 3. Gausi ploną plokštelę.</li>
-  <li>Įrašyk <span class="menu">Radius</span> 3 – plokštelės kampai taps apvalūs.</li>
+  <li>Įrašyk <span class="menu">Radius</span> 3 – plokštelės kampai taps apvalūs.
+    <figure class="shot"><img src="img/zingsnis-1.webp" width="465" height="388" loading="lazy" alt="Tinkercad: ant darbo plokštumos pažymėta plona raudona plokštelė su apvaliais kampais. Figūros langelyje Box įrašyta: Radius 3, Steps 10, Length 20, Width 50, Height 3."><figcaption>Plokštelė paruošta: Width 50, Length 20, Height 3, Radius 3.</figcaption></figure>
+  </li>
 </ol>
 <h3>Skylutė žiedui</h3>
 <ol class="steps">
   <li>Iš pirmos skydelio eilės paimk pilką cilindrą-skylę ir padėk jį <b>ant darbo plokštumos šalia plokštelės</b>.</li>
-  <li>Užvesk pelę ant skylės kampo kvadratėlio, spustelėk matmenis ir abu pakeisk į 5. Skylės skersmuo bus 5 mm.</li>
+  <li>Užvesk pelę ant skylės kampo kvadratėlio, spustelėk matmenis ir abu pakeisk į 5. Skylės skersmuo bus 5 mm.
+    <figure class="shot"><img src="img/zingsnis-2.webp" width="565" height="438" loading="lazy" alt="Tinkercad: pilkas permatomas cilindras-skylė stovi ant darbo plokštumos šalia raudonos plokštelės. Prie skylės kampo rodomi matmenys 5.00 ir 5.00, figūros langelyje pažymėta Hole."><figcaption>Skylė stovi ant darbo plokštumos šalia plokštelės, abu matmenys – 5 mm.</figcaption></figure>
+  </li>
   <li>Nutempk skylę prie kairiojo plokštelės krašto. Ji turi būti visa plokštelės viduje, maždaug 3 mm nuo krašto.</li>
-  <li>Pažymėk abi figūras ir paspausk <kbd>Ctrl</kbd> + <kbd>G</kbd>. Plokštelėje atsiras kiaurymė.</li>
+  <li>Pažymėk abi figūras ir paspausk <kbd>Ctrl</kbd> + <kbd>G</kbd> arba mygtuką <span class="tcb"><img class="tc-btn" src="img/btn-union.png" width="64" height="64" alt=""><span class="menu">Union Group</span></span>. Plokštelėje atsiras kiaurymė.
+    <figure class="shot"><img src="img/zingsnis-3.webp" width="575" height="432" loading="lazy" alt="Tinkercad: skylė įstatyta plokštelės kairiajame krašte, pažymėtos abi figūros – figūros langelyje užrašas Shapes(2). Viršutinėje juostoje tapo aktyvūs grupavimo mygtukai."><figcaption>Prieš grupuojant: pažymėtos abi figūros (<span class="menu">Shapes(2)</span>), viršuje aktyvūs grupavimo mygtukai.</figcaption></figure>
+    <figure class="shot"><img src="img/zingsnis-4.webp" width="280" height="170" loading="lazy" alt="Tinkercad: sugrupuota raudona plokštelė, kurios kairiajame krašte – apvali kiaurymė."><figcaption>Po grupavimo: plokštelėje kiaurymė.</figcaption></figure>
+  </li>
 </ol>
 <h3>Vardas</h3>
 <ol class="steps">
   <li>Skydelyje rask figūrą <span class="menu">Text</span> (raudonas užrašas „TEXT“) ir paleisk ją ant plokštelės. Tekstas atsiras ant plokštelės viršaus.</li>
   <li>Figūros langelio laukelyje <span class="menu">Text</span> įrašyk savo vardą. Lietuviškos raidės rodomos, kai pasirinktas šriftas <span class="menu">Multilanguage</span>.</li>
-  <li>Laukelyje <span class="menu">Height</span> įrašyk 2 – raidės bus 2 mm storio.</li>
+  <li>Laukelyje <span class="menu">Height</span> įrašyk 2 – raidės bus 2 mm storio.
+    <figure class="shot"><img src="img/zingsnis-5.webp" width="475" height="388" loading="lazy" alt="Tinkercad: ant plokštelės pažymėtas raudonas užrašas „Ugnė“, jis didesnis už plokštelę ir uždengia skylutę. Figūros langelyje: Text – Ugnė, Font – Multilanguage, Height – 2."><figcaption>Vardas įrašytas, bet dar per didelis – uždengia skylutę ir išlenda už plokštelės.</figcaption></figure>
+  </li>
   <li>Jei vardas netelpa, sumažink jį: laikyk <kbd>Shift</kbd> ir tempk teksto kampą. Rodyklių klavišais pastumk vardą taip, kad jis neuždengtų skylutės.</li>
-  <li>Nuspalvink vardą kita spalva nei plokštelė.</li>
+  <li>Nuspalvink vardą kita spalva nei plokštelė.
+    <figure class="shot"><img src="img/zingsnis-6.webp" width="430" height="160" loading="lazy" alt="Baigtas pakabukas Tinkercad: raudona plokštelė su apvaliais kampais, kairėje – kiaurymė, dešinėje – geltonas iškilus užrašas „Ugnė“."><figcaption>Baigtas pakabukas.</figcaption></figure>
+  </li>
 </ol>
 <div class="box try">
   <strong class="t">Patikrink</strong>
@@ -373,7 +394,7 @@
   <p>Sukurk 60 × 80 mm dydžio ir 5 mm storio rėmelį, kurio kraštai visur būtų po 8 mm pločio. Viduryje – stačiakampė kiaurymė.</p>
   <details>
     <summary>Rodyti patarimą</summary>
-    <p>Kiek milimetrų kraštų lieka iš abiejų pusių? Kad kiaurymė atsidurtų tiksliai per vidurį, pažymėk abi figūras, paspausk <kbd>L</kbd> (<span class="menu">Align</span>) ir pažiūrėk, kokie taškai atsiras.</p>
+    <p>Kiek milimetrų kraštų lieka iš abiejų pusių? Kad kiaurymė atsidurtų tiksliai per vidurį, pažymėk abi figūras, paspausk <kbd>L</kbd> arba mygtuką <span class="tcb"><img class="tc-btn" src="img/btn-align.png" width="64" height="64" alt=""><span class="menu">Align</span></span> ir pažiūrėk, kokie taškai atsiras.</p>
   </details>
 </div>
 <div class="task">
@@ -391,7 +412,7 @@
   <p>Lietuvių tautiniuose raštuose dažnai kartojasi rombas. Sukurk rombo formos rėmelį (kvadratas, pasuktas 45 laipsniais, su kvadratine skyle viduje), o tada iš keturių tokių rombų sudėk juostelę, kurioje tarpai tarp rombų vienodi.</p>
   <details>
     <summary>Rodyti patarimą</summary>
-    <p>Pirma sugrupuok vieną rombą. Mygtukas <span class="menu">Duplicate and repeat</span> (<kbd>Ctrl</kbd> + <kbd>D</kbd>) moka ne tik padauginti: išbandyk, kas nutinka, kai po pirmo padauginimo ir perkėlimo jį paspaudi dar kartą.</p>
+    <p>Pirma sugrupuok vieną rombą. Mygtukas <span class="tcb"><img class="tc-btn" src="img/btn-duplicate.png" width="64" height="64" alt=""><span class="menu">Duplicate and repeat</span></span> (<kbd>Ctrl</kbd> + <kbd>D</kbd>) moka ne tik padauginti: išbandyk, kas nutinka, kai po pirmo padauginimo ir perkėlimo jį paspaudi dar kartą.</p>
   </details>
 </div>
 <div class="task">
@@ -416,16 +437,16 @@
 
 <h3>Svarbiausia iš šios pamokos</h3>
 <div class="tbl"><table>
-  <thead><tr><th>Ką daryti</th><th>Kaip</th></tr></thead>
+  <thead><tr><th>Ką daryti</th><th>Klavišai</th><th>Mygtukas</th></tr></thead>
   <tbody>
-    <tr><td>atšaukti veiksmą</td><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td></tr>
-    <tr><td>ištrinti figūrą</td><td><kbd>Delete</kbd></td></tr>
-    <tr><td>padauginti figūrą</td><td><kbd>Ctrl</kbd> + <kbd>D</kbd></td></tr>
-    <tr><td>keisti dydį proporcingai</td><td>tempti kampą laikant <kbd>Shift</kbd></td></tr>
-    <tr><td>nuleisti ant plokštumos</td><td><kbd>D</kbd></td></tr>
-    <tr><td>sugrupuoti</td><td><kbd>Ctrl</kbd> + <kbd>G</kbd></td></tr>
-    <tr><td>išskirstyti grupę</td><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd></td></tr>
-    <tr><td>matyti visą modelį</td><td><kbd>F</kbd></td></tr>
+    <tr><td>atšaukti veiksmą</td><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td><img class="tc-btn" src="img/btn-undo.png" width="64" height="64" alt="Undo"></td></tr>
+    <tr><td>ištrinti figūrą</td><td><kbd>Delete</kbd></td><td><img class="tc-btn" src="img/btn-delete.png" width="64" height="64" alt="Delete"></td></tr>
+    <tr><td>padauginti figūrą</td><td><kbd>Ctrl</kbd> + <kbd>D</kbd></td><td><img class="tc-btn" src="img/btn-duplicate.png" width="64" height="64" alt="Duplicate and repeat"></td></tr>
+    <tr><td>keisti dydį proporcingai</td><td>tempti kampą laikant <kbd>Shift</kbd></td><td>–</td></tr>
+    <tr><td>nuleisti ant plokštumos</td><td><kbd>D</kbd></td><td><img class="tc-btn" src="img/btn-drop.png" width="64" height="64" alt="Drop to Workplane"></td></tr>
+    <tr><td>sugrupuoti</td><td><kbd>Ctrl</kbd> + <kbd>G</kbd></td><td><img class="tc-btn" src="img/btn-union.png" width="64" height="64" alt="Union Group"></td></tr>
+    <tr><td>išskirstyti grupę</td><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd></td><td><img class="tc-btn" src="img/btn-ungroup.png" width="64" height="64" alt="Ungroup"></td></tr>
+    <tr><td>matyti visą modelį</td><td><kbd>F</kbd></td><td><img class="tc-btn" src="img/btn-fit.png" width="64" height="64" alt="Fit all in view"></td></tr>
   </tbody>
 </table></div>
 
