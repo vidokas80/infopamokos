@@ -216,6 +216,9 @@ function update(dt){
     if(e.hitWall){e.vx=-70*e.hitWall}
     else if(e.on){const ahead=e.vx>0?e.x+e.w+2:e.x-2; if(!solid(Math.floor(ahead/T),Math.floor((e.y+e.h+4)/T))) e.vx*=-1;}
     if(e.vx===0) e.vx=70;
+    // animacijai: nueitas kelias ir trumpas nustebimas apsisukus
+    e.dist=(e.dist||0)+Math.abs(e.vx)*dt; const d=Math.sign(e.vx);
+    if(e.dir&&d!==e.dir) e.turn=.3; e.dir=d; if(e.turn>0) e.turn-=dt;
     if(e.y>H*T+60){e.alive=false;e.sq=0}
     if(hit(p,e)){
       if(p.vy>0&&p.y+p.h-e.y<20){e.alive=false;e.sq=.4;p.vy=-560;p.jumping=false;sfx.stomp()}
@@ -553,7 +556,18 @@ function drawExit(){
   drawGift(x-34,y-12,0,.75); drawGift(x+34,y-12,2,.75); drawGift(x+14,y-9,1,.55);
   if(!open){ ctx.fillStyle='#000a'; rr(x-60,y-166,120,26,8); ctx.fill(); ctx.fillStyle='#fff'; ctx.font='800 14px Nunito,sans-serif'; ctx.textAlign='center'; ctx.fillText('Surink dovanas!',x,y-148); }
 }
+// gniuzte.webp – 6 sniego gniūžtės kadrai (ChatGPT, scripts/gniuztes-kadrai.py): ėjimas 0–3, suplota 4, nustebusi 5.
+// Lygiuojama pagal pėdas ir kūno centrą; jei paveikslėlis neįsikelia, gniūžtė piešiama kodu.
+const SNO={img:new Image(),ok:false,cw:92,ch:88,ax:43,ay:86,S:.5};
+SNO.img.onload=()=>{SNO.ok=true}; SNO.img.src='gniuzte.webp';
 function drawEnemies(){
+  if(SNO.ok){ for(const e of lv.enemies){const x=e.x-cam; if(x<-60||x>VW+60)continue;
+    let k, a=1;
+    if(!e.alive){ if(e.sq<=0) continue; k=4; a=Math.min(1,e.sq*4); }
+    else k=e.turn>0?5:Math.floor((e.dist||0)/9)%4;
+    ctx.save(); ctx.globalAlpha=a; ctx.translate(x+e.w/2,e.y+e.h+1); ctx.scale((e.vx<0?-1:1)*SNO.S,SNO.S);
+    ctx.drawImage(SNO.img,k*SNO.cw,0,SNO.cw,SNO.ch,-SNO.ax,-SNO.ay,SNO.cw,SNO.ch); ctx.restore();
+  } return; }
   for(const e of lv.enemies){const x=e.x-cam; if(x<-50||x>VW+50)continue;
     if(!e.alive){ if(e.sq>0){ctx.fillStyle='#e8f3fb'; ctx.beginPath(); ctx.ellipse(x+16,e.y+e.h-4,20*(1+(.4-e.sq)),5,0,0,7); ctx.fill()} continue}
     const cx=x+16, cy=e.y+16, b=Math.sin(clock*10+e.x)*1.5;
