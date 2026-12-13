@@ -313,21 +313,80 @@ function drawTiles(){
   for(let y=0;y<H;y++)for(let x=x0;x<=x1;x++){
     const c=lv.grid[y][x]; if(c==='.')continue;
     const px=x*T-cam, py=y*T, top=!(y>0&&lv.grid[y-1][x]!=='.');
-    if(c==='#'){
-      ctx.fillStyle='#6b3f24'; ctx.fillRect(px,py,T,T);
-      ctx.fillStyle='#5a331d'; ctx.fillRect(px+6,py+14,8,5); ctx.fillRect(px+24,py+28,9,5);
-      if(top){ snowCap(px,py,x) }
-    } else {
-      ctx.fillStyle='#a8673a'; rr(px+1,py+8,T-2,T-14,5); ctx.fill();
-      ctx.fillStyle='#8a5129'; ctx.fillRect(px+1,py+20,T-2,3);
-      snowCap(px,py+4,x);
-    }
+    const L=tileAt(x-1,y)===c, R=tileAt(x+1,y)===c;
+    if(c==='#') dirtTile(px,py,x,y,top,L,R);
+    else plankTile(px,py,x,L,R);
   }
 }
-function snowCap(px,py,x){
-  ctx.fillStyle='#f6fbff'; rr(px-1,py-4,T+2,14,6); ctx.fill();
-  ctx.beginPath(); ctx.arc(px+10+(x%3)*6,py+10,5,0,7); ctx.fill();
-  ctx.fillStyle='#cfe3f5'; ctx.fillRect(px,py+7,T,3);
+// Žemė ir platformos – tuo pačiu stiliumi kaip elfas ir dovanos: tamsus kontūras, šviesesnės ir tamsesnės vietos.
+const OUTL='#3b1d14';
+function tileAt(x,y){ if(x<0||x>=lv.W) return '#'; if(y<0||y>=H) return '.'; return lv.grid[y][x]; }
+function dirtTile(px,py,x,y,top,L,R){
+  ctx.fillStyle='#7a4a2b'; ctx.fillRect(px,py,T,T);
+  // akmenukai ir žemės grumstai – kiekvienoje plytelėje vis kitoje vietoje
+  for(let k=0;k<3;k++){
+    const sx=px+4+rnd(x*7+y,k)*30, sy=py+(top?16:4)+rnd(x+y*13,k+5)*(top?18:30), w=5+rnd(x,y+k)*6;
+    ctx.fillStyle=k===2?'#8c5a37':'#5e3620'; rr(sx,sy,w,w*.6,2); ctx.fill();
+    if(k<2){ctx.fillStyle='#a06a43'; ctx.fillRect(sx+1,sy,w*.45,1.5)}
+  }
+  // šonai: šešėlis ir kontūras ten, kur šalia tuščia
+  ctx.lineWidth=2.5; ctx.strokeStyle=OUTL;
+  if(!R){ctx.fillStyle='#00000028'; ctx.fillRect(px+T-6,py,6,T); line(px+T-1,py+(top?6:0),px+T-1,py+T)}
+  if(!L){ctx.fillStyle='#ffffff14'; ctx.fillRect(px,py,5,T); line(px+1,py+(top?6:0),px+1,py+T)}
+  if(top) snowLayer(px,py-5,x,L,R,10,false);
+}
+function plankTile(px,py,x,L,R){
+  // varvekliai po lenta
+  for(let k=0;k<2;k++){ if(rnd(x,k+20)<.35) continue;
+    const ix=px+8+k*18+rnd(x,k+30)*6, ih=7+rnd(x,k+40)*9;
+    ctx.fillStyle='#d8f1ff'; ctx.beginPath(); ctx.moveTo(ix-3.5,py+27); ctx.lineTo(ix+3.5,py+27); ctx.lineTo(ix,py+27+ih); ctx.closePath(); ctx.fill();
+    ctx.lineWidth=1.6; ctx.strokeStyle='#5b88b0'; ctx.stroke();
+  }
+  // lenta
+  const x0=px-(L?0:2), x1=px+T+(R?0:2);
+  ctx.fillStyle='#b5713f'; ctx.fillRect(x0,py+9,x1-x0,19);
+  ctx.fillStyle='#d08d55'; ctx.fillRect(x0,py+9,x1-x0,3);
+  ctx.fillStyle='#8a4f28'; ctx.fillRect(x0,py+23,x1-x0,5);
+  ctx.strokeStyle='#7a4422'; ctx.lineWidth=1.3; line(px+6,py+16,px+18+rnd(x,1)*10,py+16); line(px+14,py+20,px+32,py+20);
+  ctx.lineWidth=2.5; ctx.strokeStyle=OUTL;
+  line(x0,py+28,x1,py+28);
+  if(!L) line(x0,py+8,x0,py+28); else line(px,py+10,px,py+27); // lentų sandūra
+  if(!R) line(x1,py+8,x1,py+28);
+  // vinutės
+  ctx.fillStyle='#4a2a16'; ctx.beginPath(); ctx.arc(px+5,py+19,1.6,0,7); ctx.arc(px+T-5,py+19,1.6,0,7); ctx.fill();
+  snowLayer(px,py-1,x,L,R,11,true);
+}
+function line(a,b,c,d){ctx.beginPath(); ctx.moveTo(a,b); ctx.lineTo(c,d); ctx.stroke()}
+// Sniego sluoksnis: lygus viršus, banguotas apačios kraštas su lašais, suapvalinti galai ten, kur plytelių eilė baigiasi.
+function snowLayer(px,ty,x,L,R,depth,plank){
+  const x0=px-(L?0:4), x1=px+T+(R?0:4), by=ty+depth;
+  const drips=[0,1,2].map(k=>by+2+rnd(x,k+(plank?50:60))*6);
+  const path=()=>{
+    ctx.beginPath(); ctx.moveTo(x0,ty+(L?0:5));
+    if(!L) ctx.quadraticCurveTo(x0,ty,x0+5,ty);
+    ctx.lineTo(x1-(R?0:5),ty);
+    if(!R) ctx.quadraticCurveTo(x1,ty,x1,ty+5);
+    ctx.lineTo(x1,by-(R?0:2));
+    const seg=(x1-x0)/3;
+    for(let k=2;k>=0;k--){const a=x0+seg*(k+1), b=x0+seg*k; ctx.quadraticCurveTo((a+b)/2,drips[k]+4,b,by)}
+    ctx.closePath();
+  };
+  path(); ctx.fillStyle='#f6fbff'; ctx.fill();
+  ctx.save(); path(); ctx.clip();
+  ctx.fillStyle='#cfe3f5'; ctx.fillRect(x0,by-3,x1-x0,12);          // šešėlis apačioje
+  ctx.fillStyle='#ffffff'; ctx.fillRect(x0,ty+1,x1-x0,2.5);         // blizgesys viršuje
+  if(rnd(x,9)>.6){ctx.fillStyle='#bfe0ff'; ctx.fillRect(px+8+rnd(x,10)*20,ty+3,2,2)} // sniego kibirkštėlė
+  ctx.restore();
+  // kontūras: tik viršus, apačia ir galai – be siūlių tarp plytelių
+  ctx.lineWidth=2.5; ctx.strokeStyle=OUTL; ctx.beginPath();
+  if(!L){ctx.moveTo(x0+1,by); ctx.lineTo(x0+1,ty+5); ctx.quadraticCurveTo(x0+1,ty+1,x0+5,ty+1)} else ctx.moveTo(x0,ty+1);
+  ctx.lineTo(x1-(R?0:5),ty+1);
+  if(!R){ctx.quadraticCurveTo(x1-1,ty+1,x1-1,ty+5); ctx.lineTo(x1-1,by)}
+  ctx.stroke();
+  ctx.lineWidth=2; ctx.strokeStyle='#8fb3d4'; ctx.beginPath(); ctx.moveTo(x1,by);
+  const seg=(x1-x0)/3;
+  for(let k=2;k>=0;k--){const a=x0+seg*(k+1), b=x0+seg*k; ctx.quadraticCurveTo((a+b)/2,drips[k]+4,b,by)}
+  ctx.stroke();
 }
 
 function drawSpikes(){
@@ -440,21 +499,59 @@ function drawSigns(){
 function drawExit(){
   const e=lv.exit, x=e.x-cam, y=e.y, open=lv.gifts.every(g=>g.got);
   if(x<-120||x>VW+120) return;
-  ctx.fillStyle='#5a331d'; ctx.fillRect(x-7,y-16,14,16);
-  const greens=['#145c33','#1a7040','#1f8a4c'];
-  [[0,56,46],[26,46,40],[50,34,36]].forEach(([o,hw,h],i)=>{ctx.fillStyle=greens[i]; tri(x,y-14-o,hw,h)});
-  ctx.fillStyle='#ffffffcc'; [[-30,-22],[24,-26],[-18,-48],[16,-52],[0,-74]].forEach(([dx,dy])=>{ctx.beginPath();ctx.arc(x+dx,y+dy,3,0,7);ctx.fill()});
-  const cols=['#d7263d','#ffcf3f','#2a6fdb','#ff7ad9'];
-  [[-22,-30],[18,-36],[-8,-58],[12,-62],[-26,-18],[30,-20]].forEach(([dx,dy],i)=>{
-    ctx.fillStyle=open?cols[(i+Math.floor(clock*4))%4]:'#40505f'; ctx.beginPath(); ctx.arc(x+dx,y+dy,5,0,7); ctx.fill()});
-  // žvaigždė
-  ctx.save(); ctx.translate(x,y-104);
-  if(open){ctx.shadowColor='#ffcf3f'; ctx.shadowBlur=25+Math.sin(clock*5)*10}
-  ctx.fillStyle=open?'#ffcf3f':'#6c7480'; ctx.beginPath();
-  for(let i=0;i<10;i++){const r=i%2?6:15, a=i*Math.PI/5-Math.PI/2; ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)} ctx.fill(); ctx.restore();
+  ctx.lineJoin='round';
+  // švytėjimas aplink eglutę, kai visos dovanos surinktos
+  if(open){const gl=ctx.createRadialGradient(x,y-60,10,x,y-60,110); gl.addColorStop(0,'rgba(255,220,120,'+(.28+.08*Math.sin(clock*3))+')'); gl.addColorStop(1,'rgba(255,220,120,0)');
+    ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(x,y-60,110,0,7); ctx.fill()}
+  // kamienas
+  ctx.fillStyle='#6b3f24'; rr(x-8,y-18,16,18,2); ctx.fill(); ctx.fillStyle='#4e2c17'; ctx.fillRect(x+2,y-18,6,18);
+  ctx.lineWidth=2.5; ctx.strokeStyle=OUTL; rr(x-8,y-18,16,18,2); ctx.stroke();
+  // trys pakopos iš apačios: [pusė pločio, aukštis, apačios aukštis]
+  const tiers=[[58,50,14],[46,44,44],[34,40,72]];
+  for(const [hw,th,b] of tiers){
+    const yb=y-b, ya=yb-th;
+    tierPath(x,ya,yb,hw); ctx.fillStyle='#1f8a4c'; ctx.fill();
+    ctx.save(); tierPath(x,ya,yb,hw); ctx.clip();
+    ctx.fillStyle='#156b3a'; ctx.beginPath(); ctx.moveTo(x+2,ya); ctx.lineTo(x+hw+4,yb+4); ctx.lineTo(x+hw*.25,yb+4); ctx.closePath(); ctx.fill(); // tamsesnė pusė
+    ctx.fillStyle='#34a862'; ctx.beginPath(); ctx.moveTo(x-1,ya); ctx.lineTo(x-hw*.55,yb); ctx.lineTo(x-hw*.35,yb); ctx.closePath(); ctx.fill(); // šviesesnė briauna
+    // sniegas ant pakopos viršaus
+    const sy=ya+th*.42, sw=hw*.45; ctx.fillStyle='#f6fbff'; ctx.beginPath(); ctx.moveTo(x,ya-2);
+    ctx.quadraticCurveTo(x+sw*.4,ya+th*.18,x+sw,sy); ctx.quadraticCurveTo(x+sw*.55,sy-th*.08,x+sw*.25,sy+th*.06);
+    ctx.quadraticCurveTo(x,sy-th*.1,x-sw*.3,sy+th*.06); ctx.quadraticCurveTo(x-sw*.6,sy-th*.08,x-sw,sy);
+    ctx.quadraticCurveTo(x-sw*.4,ya+th*.18,x,ya-2); ctx.fill();
+    ctx.restore();
+    ctx.lineWidth=2.5; ctx.strokeStyle=OUTL; tierPath(x,ya,yb,hw); ctx.stroke();
+    // girlianda per pakopą
+    const g0=[x-hw*.8,yb-th*.32], g1=[x+hw*.8,yb-th*.12], gc=[x,yb-th*.05];
+    ctx.lineCap='round';
+    ctx.lineWidth=5; ctx.strokeStyle=OUTL; ctx.beginPath(); ctx.moveTo(...g0); ctx.quadraticCurveTo(...gc,...g1); ctx.stroke();
+    ctx.lineWidth=2.8; ctx.strokeStyle=open?'#ffd23f':'#9a8a55'; ctx.beginPath(); ctx.moveTo(...g0); ctx.quadraticCurveTo(...gc,...g1); ctx.stroke();
+  }
+  // žaisliukai: užgesę, kol nesurinktos dovanos; surinkus – mirga
+  const cols=['#e0303f','#ffd23f','#2f78e0','#ff7ad9','#9b3fd6','#ffffff'];
+  const dim=['#6e3a40','#6e6440','#3a4a66','#6a4660','#4e3a62','#7a8088'];
+  [[-30,-22],[22,-28],[-4,-40],[-20,-56],[16,-62],[-6,-84],[34,-18],[6,-26]].forEach(([dx,dy],i)=>{
+    const ox=x+dx, oy=y+dy, on=open&&((Math.floor(clock*3)+i)%3!==0);
+    if(on){ctx.shadowColor=cols[i%6]; ctx.shadowBlur=12}
+    ctx.fillStyle=open?cols[i%6]:dim[i%6]; ctx.beginPath(); ctx.arc(ox,oy,5,0,7); ctx.fill(); ctx.shadowBlur=0;
+    ctx.lineWidth=2; ctx.strokeStyle=OUTL; ctx.stroke();
+    ctx.fillStyle='#ffffffb0'; ctx.beginPath(); ctx.arc(ox-1.7,oy-1.7,1.6,0,7); ctx.fill();
+  });
+  // žvaigždė: pilka, kol nesurinktos dovanos; surinkus – auksinė, šviečia ir sukasi spinduliai
+  ctx.save(); ctx.translate(x,y-116);
+  if(open){
+    ctx.save(); ctx.rotate(clock*.8); ctx.fillStyle='rgba(255,220,100,.35)';
+    for(let i=0;i<8;i++){ctx.rotate(Math.PI/4); ctx.beginPath(); ctx.moveTo(-3,0); ctx.lineTo(0,-34-6*Math.sin(clock*4+i)); ctx.lineTo(3,0); ctx.fill()}
+    ctx.restore(); ctx.shadowColor='#ffcf3f'; ctx.shadowBlur=20+Math.sin(clock*5)*8;
+  }
+  ctx.beginPath(); for(let i=0;i<10;i++){const r=i%2?7:16, a=i*Math.PI/5-Math.PI/2; ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)} ctx.closePath();
+  ctx.fillStyle=open?'#ffd23f':'#8a929c'; ctx.fill(); ctx.shadowBlur=0;
+  ctx.lineWidth=2.5; ctx.strokeStyle=OUTL; ctx.stroke();
+  ctx.fillStyle=open?'#fff3b0':'#b4bac2'; ctx.beginPath(); ctx.moveTo(0,-11); ctx.lineTo(3,-3); ctx.lineTo(-2,-4); ctx.closePath(); ctx.fill();
+  ctx.restore();
   // dovanos po eglute
-  drawGift(x-30,y-11,0,.7); drawGift(x+30,y-11,2,.7);
-  if(!open){ ctx.fillStyle='#000a'; rr(x-56,y-150,112,26,8); ctx.fill(); ctx.fillStyle='#fff'; ctx.font='800 14px Nunito,sans-serif'; ctx.textAlign='center'; ctx.fillText('Surink dovanas!',x,y-132); }
+  drawGift(x-34,y-12,0,.75); drawGift(x+34,y-12,2,.75); drawGift(x+14,y-9,1,.55);
+  if(!open){ ctx.fillStyle='#000a'; rr(x-60,y-166,120,26,8); ctx.fill(); ctx.fillStyle='#fff'; ctx.font='800 14px Nunito,sans-serif'; ctx.textAlign='center'; ctx.fillText('Surink dovanas!',x,y-148); }
 }
 function drawEnemies(){
   for(const e of lv.enemies){const x=e.x-cam; if(x<-50||x>VW+50)continue;
