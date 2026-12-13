@@ -183,7 +183,8 @@ function startScreen(){
 
 function stage(i){
  cur=i;drawSteps();const S=STAGES[i];
- st=S.tasks.map(t=>t.k=='mc'?{t,o:shuffle(t.o.map((x,j)=>j)),v:null}:t.k=='sort'?{t,it:shuffle(t.items),v:{}}:{t,L:shuffle(t.pairs.map((p,j)=>j)),R:shuffle(t.pairs.map((p,j)=>j)),v:{},sel:null});
+ // Kiekvieną kartą permaišoma: užduočių tvarka etape, atsakymų variantai, rūšiuojami elementai ir grupių mygtukai, poros
+ st=shuffle(S.tasks).map(t=>t.k=='mc'?{t,o:shuffle(t.o.map((x,j)=>j)),v:null}:t.k=='sort'?{t,it:shuffle(t.items),bo:shuffle(t.b.map((x,j)=>j)),v:{}}:{t,L:shuffle(t.pairs.map((p,j)=>j)),R:shuffle(t.pairs.map((p,j)=>j)),v:{},sel:null});
  app.innerHTML=`<h2>${i+1} etapas. ${esc(S.t)}</h2>${st.map((s,j)=>`<section class="task" id="t${j}"></section>`).join('')}
   <div class="bar"><button class="go" id="chk">Tikrinti atsakymus</button><span class="msg" id="m"></span></div>`;
  st.forEach((s,j)=>draw(s,j,false));
@@ -198,7 +199,7 @@ function draw(s,j,done){
   h+=(t.svg?`<div class="diag">${t.svg}</div>`:'')+`<div class="mc">${s.o.map(oi=>`<button data-o="${oi}" aria-pressed="${s.v===oi}" ${dis}>${esc(t.o[oi])}</button>`).join('')}</div>`;
  }else if(t.k=='sort'){
   h+=`<p class="hint">Prie kiekvieno pasirink teisingą grupę.</p>`+s.it.map((it,r)=>{const v=s.v[r];
-   return `<div class="srow"><strong>${esc(it[0])}</strong><div class="sortb">${t.b.map((b,bi)=>`<button data-r="${r}" data-b="${bi}" aria-pressed="${v===bi}" ${dis}>${esc(b)}</button>`).join('')}</div></div>`}).join('');
+   return `<div class="srow"><strong>${esc(it[0])}</strong><div class="sortb">${s.bo.map(bi=>`<button data-r="${r}" data-b="${bi}" aria-pressed="${v===bi}" ${dis}>${esc(t.b[bi])}</button>`).join('')}</div></div>`}).join('');
  }else{
   const num=li=>s.L.indexOf(li)+1;
   h+=`<p class="hint">Paspausk kairėje, tada dešinėje. Paspaudęs dar kartą, sujungimą panaikinsi.</p><div class="cols"><div>${s.L.map(li=>
