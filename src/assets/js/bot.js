@@ -5,6 +5,18 @@
       mouth=document.getElementById("bot-mouth"), light=document.getElementById("bot-light"),
       bubble=document.getElementById("bot-bubble"), text=document.getElementById("bot-text"),
       hideBtn=document.getElementById("bot-hide"), restore=document.getElementById("bot-restore");
+  // Slaptas įėjimas į kalėdinį žaidimą (mokyklos estafetei): bet kuriame puslapyje surinkus
+  // klaviatūra žodį „elfas“ (ne teksto laukelyje), atsidaro /elfas/. Svetainėje nuorodų į jį nėra.
+  (function(){
+    var WORD="elfas", buf="";
+    document.addEventListener("keydown",function(e){
+      var t=e.target, tag=t&&t.tagName;
+      if(e.ctrlKey||e.altKey||e.metaKey||tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||(t&&t.isContentEditable)){buf="";return;}
+      if(!e.key||e.key.length!==1) return;
+      buf=(buf+e.key.toLowerCase()).slice(-WORD.length);
+      if(buf===WORD) location.href="/elfas/";
+    });
+  })();
   if(!bot) return;
   // Žiemos šventės: kalėdinė kepurė ir snigimas rodomi nuo gruodžio 1 d. iki sausio 15 d. (keičiama čia)
   var d0=new Date(), WINTER=d0.getMonth()===11||(d0.getMonth()===0&&d0.getDate()<=15);
