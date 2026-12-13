@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atsiskaitymas: Kompiuterio techniko egzaminas – infopamokos.lt</title>
+<meta name="description" content="8 klasės informatikos atsiskaitymas: aparatinė įranga, išoriniai įrenginiai ir prievadai, operacinės sistemos ir programinė įranga, kompiuterių tinklai. Keturi etapai, rezultatas procentais ir parsisiunčiama ataskaita mokytojui.">
+<link rel="icon" href="../../assets/img/bitukas.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap&subset=latin-ext">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+/* Atsiskaitymo forma. Spalvos – tik per svetainės kintamuosius. */
+.egz{max-width:780px;padding-block:1rem 3rem}
+.egz h2{font-size:1.55rem;margin:0 0 1rem}
+.egz h3{font-size:1.08rem;margin:0 0 .3rem}
+.egz button{font:600 .97rem/1.3 var(--f-display);color:var(--ink);cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);padding:.5rem .9rem;text-align:start}
+.egz button:focus-visible,.egz input:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.egz button:disabled{cursor:default}
+.egz .go{background:var(--accent);border-color:var(--accent);color:var(--surface);padding:.65rem 1.4rem;text-align:center}
+.egz .msg{color:var(--bad);font-size:.95rem;min-height:1.4rem;margin-top:.5rem}
+.egz .msg.okm{color:var(--ok)}
+
+/* Etapų juosta */
+.egz-steps{display:flex;gap:6px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 1.4rem}
+.egz-steps li{flex:1 1 140px;font:600 .82rem/1.3 var(--f-display);padding:.45rem .7rem;border-radius:8px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.egz-steps li.on{background:var(--warm);border-color:var(--warm);color:var(--surface)}
+.egz-steps li.done{background:var(--accent-soft);color:var(--ink)}
+
+/* Pradžia */
+.egz-start{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:1.6rem;align-items:center}
+.egz-start svg{width:100%;height:auto}
+.egz-start ul{padding-left:1.2rem;margin:.6rem 0 1rem;color:var(--muted)}
+.egz label{display:block;font:600 .9rem var(--f-display);margin:.7rem 0 .25rem}
+.egz input{font:inherit;font-size:16px;width:100%;padding:.6rem .75rem;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.egz .row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:.75rem}
+.egz .chip .b{fill:var(--accent)}.egz .chip .i{fill:var(--accent-soft)}.egz .chip .p{stroke:var(--warm);stroke-width:4;fill:none}.egz .chip .d{fill:var(--warm)}.egz .chip text{fill:var(--surface);font-family:var(--f-display);font-weight:700}
+
+/* Užduotys */
+.egz .task{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:0 0 1.1rem}
+.egz .hint{color:var(--muted);font-size:.93rem;margin:0 0 .7rem}
+.egz .tp{float:right;font-family:var(--f-mono);font-size:.78rem;color:var(--muted);margin-left:.6rem}
+.egz .mc{display:grid;gap:.5rem}
+.egz button[aria-pressed=true]{background:var(--warm-soft);border-color:var(--warm)}
+.egz .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.75rem}
+.egz .cols>div{display:grid;gap:.5rem;align-content:start}
+.egz .tag{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:.8rem;margin-right:.5rem;vertical-align:middle}
+.egz .cols button.picked{border-color:var(--warm);box-shadow:0 0 0 2px var(--warm)}
+.egz .cols .tag.got{background:var(--warm)}
+.egz .srow{padding:.6rem 0;border-top:1px solid var(--line)}
+.egz .srow:first-of-type{border-top:0}
+.egz .sortb{display:flex;flex-wrap:wrap;gap:6px;margin-top:.35rem}
+.egz .sortb button{font-size:.9rem;padding:.35rem .75rem}
+.egz .diag{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.5rem;margin-bottom:.6rem}
+.egz .diag svg{display:block;width:100%;max-width:340px;height:auto;margin:auto}
+.egz .tn{fill:var(--accent);stroke:var(--warm);stroke-width:3}
+.egz .tl{stroke:var(--muted);stroke-width:3}
+.egz .tc{fill:var(--warm)}
+.egz .bar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.4rem}
+.egz .score{font:600 1.1rem var(--f-display);color:var(--ink)}
+
+/* Rezultatas */
+.egz .big{font:700 clamp(3.6rem,12vw,6rem)/1 var(--f-display);color:var(--warm);white-space:nowrap}
+.egz .resgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.5rem;align-items:center;margin:1rem 0}
+.egz .meter{margin:.6rem 0}
+.egz .meter div{display:flex;justify-content:space-between;font-size:.93rem}
+.egz .meter i{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:4px}
+.egz .meter b{display:block;height:100%;background:var(--accent)}
+@media(max-width:600px){
+  .egz-start{grid-template-columns:1fr}.egz-start svg{max-width:140px;order:-1}
+  .egz .cols{grid-template-columns:1fr}.egz .cols>div+div{padding-top:.6rem;border-top:1px dashed var(--line)}
+  .egz .resgrid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.egz *{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumbs"><a href="../../">infopamokos.lt</a> <span aria-hidden="true">/</span> <a href="../#8">8 klasė</a> <span aria-hidden="true">/</span> Atsiskaitymas</p>
+<header class="top">
+  <div class="eyebrow">Informatika · 8 klasė · Atsiskaitymas</div>
+  <h1>Kompiuterio techniko egzaminas</h1>
+  <p class="lead">Aparatinė įranga, išoriniai įrenginiai ir prievadai, operacinės sistemos ir programinė įranga, kompiuterių tinklai.</p>
+</header>
+
+<main class="egz">
+<ol class="egz-steps" id="steps" aria-label="Egzamino etapai"></ol>
+<div id="app"></div>
+<noscript><p>Atsiskaitymui reikia, kad naršyklėje būtų įjungtas „JavaScript“.</p></noscript>
+</main>
+
+<footer>Medžiaga 7–8 klasėms parengta pagal Informatikos bendrąją programą ir pildoma.</footer>
+</div>
+
+<script>
+{
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Topologijų schemos (spalvos – per klases .tn, .tl, .tc)
+const node=(x,y)=>`<circle cx="${x}" cy="${y}" r="13" class="tn"/>`;
+const ln=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" class="tl"/>`;
+const svgWrap=s=>`<svg viewBox="0 0 320 170" role="img" aria-label="Tinklo schema">${s}</svg>`;
+const ringPts=[...Array(6)].map((_,i)=>[160+70*Math.cos(i*Math.PI/3),85+62*Math.sin(i*Math.PI/3)]);
+const starPts=[[60,35],[260,35],[40,120],[280,120],[160,155]];
+const TOPO={
+ star:svgWrap(starPts.map(p=>ln(160,82,p[0],p[1])).join('')+starPts.map(p=>node(...p)).join('')+`<rect x="138" y="68" width="44" height="28" rx="6" class="tc"/>`),
+ bus:svgWrap(ln(20,85,300,85)+[50,110,170,230,290].map((x,i)=>ln(x,85,x,i%2?135:35)+node(x,i%2?135:35)).join('')),
+ ring:svgWrap(ringPts.map((p,i)=>{const q=ringPts[(i+1)%6];return ln(p[0],p[1],q[0],q[1])}).join('')+ringPts.map(p=>node(...p)).join(''))
+};
+const TOPO_O=['Žvaigždinė','Magistralinė','Žiedinė','Tinklinė'];
+// Iš trijų schemų parodomos dvi atsitiktinės, kad atsakymo nebūtų galima atspėti atmetimo būdu
+const TOPO_Q=shuffle([['star',0],['bus',1],['ring',2]]).slice(0,2).map(([s,a])=>({k:'mc',q:'Kokia tai tinklo topologija?',svg:TOPO[s],o:TOPO_O,a}));
+
+// Užduotys. mc – vienas teisingas (a – teisingo varianto numeris nuo 0); sort – rūšiavimas; match – poravimas.
+const STAGES=[
+{t:'Aparatinė įranga',tasks:[
+ {k:'match',q:'Sujunk kompiuterio dalį su jos funkcija',pairs:[
+  ['Procesorius (CPU)','Atlieka skaičiavimus ir vykdo programų komandas'],
+  ['Operatyvioji atmintis (OA, RAM)','Laikinai saugo duomenis, kol kompiuteris įjungtas'],
+  ['Diskas (HDD arba SSD)','Ilgam saugo failus ir programas'],
+  ['Pagrindinė (motininė) plokštė','Sujungia visas kompiuterio dalis tarpusavyje'],
+  ['Vaizdo plokštė (GPU)','Apdoroja vaizdą ir siunčia jį į monitorių'],
+  ['Maitinimo blokas','Tiekia kompiuterio dalims tinkamą įtampą']]},
+ {k:'mc',q:'Išjungus kompiuterį, kurioje dalyje esantys duomenys dingsta?',o:['Operatyviojoje atmintyje (RAM)','Kietajame diske','SSD diske','USB atmintuke'],a:0},
+ {k:'mc',q:'Kas neleidžia procesoriui perkaisti?',o:['Aušintuvas (radiatorius su ventiliatoriumi)','Maitinimo blokas','Operatyvioji atmintis','Tinklo plokštė'],a:0},
+ {k:'mc',q:'Kompiuterių daktaras: kompiuteris įsijungia, ventiliatoriai sukasi, bet monitorius tamsus. Ką tikrinsi pirmiausia?',o:['Vaizdo plokštę ir monitoriaus laidą','Klaviatūrą','Pelę','Garsiakalbius'],a:0}]},
+{t:'Įrenginiai ir prievadai',tasks:[
+ {k:'sort',q:'Kokio tipo tai įrenginys?',b:['Įvedimo','Išvedimo','Ir įvedimo, ir išvedimo'],items:[
+  ['Klaviatūra',0],['Mikrofonas',0],['Skeneris',0],['Monitorius',1],['Spausdintuvas',1],['Garsiakalbiai',1],['Jutiklinis ekranas',2],['Ausinės su mikrofonu',2]]},
+ {k:'match',q:'Prijunk kompiuterį: kuris prievadas kam skirtas?',pairs:[
+  ['USB','Pelė, klaviatūra, atmintukas'],
+  ['HDMI','Vaizdas ir garsas į monitorių ar televizorių'],
+  ['Eternetas (RJ-45)','Laidinis tinklo ir interneto ryšys'],
+  ['3,5 mm garso lizdas','Ausinės ar garsiakalbiai']]}]},
+{t:'OS ir programinė įranga',tasks:[
+ {k:'sort',q:'Kokio tipo tai programinė įranga?',b:['Sisteminė','Naudotojo užduotims','Programavimo'],items:[
+  ['Windows',0],['Android',0],['Linux',0],['Spausdintuvo tvarkyklė',0],['Microsoft Word',1],['Google Chrome',1],['Minecraft',1],['Spotify',1],['Scratch',2],['Python',2]]},
+ {k:'mc',q:'Kuri iš šių NĖRA operacinės sistemos funkcija?',o:['Valdo atmintį ir procesoriaus darbą','Tvarko failus ir aplankus','Leidžia naudotojui bendrauti su kompiuteriu','Parašo rašinį už naudotoją'],a:3},
+ {k:'mc',q:'Be kokios programinės įrangos kompiuteris negalėtų paleisti kitų programų?',o:['Be operacinės sistemos','Be teksto redaktoriaus','Be interneto naršyklės','Be antivirusinės programos'],a:0}]},
+{t:'Kompiuterių tinklai',tasks:[
+ ...TOPO_Q,
+ {k:'mc',q:'Kurioje topologijoje duomenys keliauja uždaru ratu viena kryptimi per kiekvieną įrenginį?',o:['Žiedinėje','Žvaigždinėje','Magistralinėje','Tinklinėje'],a:0},
+ {k:'mc',q:'Žvaigždinės topologijos tinkle nutrūko laidas, jungiantis vieną kompiuterį. Kas nutinka?',o:['Neveikia tik tas kompiuteris','Neveikia visas tinklas','Tinklas tampa magistraliniu','Neveikia centrinis įrenginys'],a:0},
+ {k:'sort',q:'Koks tai tinklas?',b:['Vietinis (LAN)','Belaidis vietinis (WLAN)','Platusis (WAN)'],items:[
+  ['Kompiuterių klasės kompiuteriai sujungti laidais',0],['Telefonas ir planšetė namie prisijungę per Wi‑Fi',1],['Internetas, jungiantis tinklus visame pasaulyje',2],['Banko skyriai skirtinguose miestuose sujungti į vieną tinklą',2]]},
+ {k:'match',q:'Sujunk tinklo įrenginį su jo darbu',pairs:[
+  ['Maršrutizatorius','Sujungia namų ar mokyklos tinklą su internetu'],
+  ['Komutatorius','Laidais sujungia vieno vietinio tinklo įrenginius'],
+  ['Belaidės prieigos taškas','Leidžia įrenginiams jungtis prie tinklo per Wi‑Fi']]},
+ {k:'mc',q:'Žvaigždinėje topologijoje sugenda centrinis įrenginys. Kas nutinka?',o:['Visas tinklas nustoja veikti','Neveikia tik vienas kompiuteris','Nieko, tinklas veikia toliau','Tinklas tampa žiediniu'],a:0}]}
+];
+const pts=t=>t.k=='mc'?1:t.k=='sort'?t.items.length:t.pairs.length;
+const pc=(a,b)=>Math.round(a/b*100);
+
+const app=document.getElementById('app'),stepsEl=document.getElementById('steps');
+let who={},cur=-1,res=[],st=[],ds='';
+// Eiga saugoma šio naršyklės skirtuko atmintyje (sessionStorage): atnaujinus puslapį egzaminas tęsiamas,
+// o baigus rodomas tas pats rezultatas. Uždarius skirtuką, kitas mokinys pradeda iš naujo.
+const KEY='kompiuterio-techniko-egzaminas-1';
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify({who,res,ds}))}catch(e){}};
+const load=()=>{try{return JSON.parse(sessionStorage.getItem(KEY))}catch(e){return null}};
+
+function drawSteps(){stepsEl.innerHTML=STAGES.map((s,i)=>`<li class="${i==cur?'on':i<cur||cur==4?'done':''}"${i==cur?' aria-current="step"':''}>${i+1}. ${esc(s.t)}</li>`).join('')}
+
+function startScreen(){
+ cur=-1;drawSteps();
+ const total=STAGES.reduce((a,s)=>a+s.tasks.reduce((b,t)=>b+pts(t),0),0);
+ const v=[50,80,110,140,170];
+ app.innerHTML=`<div class="egz-start"><div>
+  <h2>Ar esi pasiruošęs dirbti servise?</h2>
+  <p>Praeisi keturias darbo stotis. Kiekvienos pabaigoje sužinosi, kiek taškų surinkai.</p>
+  <ul><li>4 etapai, ${total} taškai</li><li>Kiekvieną etapą tikrini vieną kartą, pataisyti negalima</li><li>Egzaminą laikai vieną kartą</li><li>Pabaigoje parsisiųsi egzamino ataskaitą ir atiduosi ją mokytojui</li></ul>
+  <form id="f"><div class="row2"><div><label for="nm">Vardas ir pavardė</label><input id="nm" autocomplete="name"></div>
+  <div><label for="kl">Klasė</label><input id="kl" placeholder="8a"></div></div>
+  <button class="go" type="submit" style="margin-top:1rem">Pradėti egzaminą</button><div class="msg" id="m"></div></form></div>
+  <svg class="chip" viewBox="0 0 220 220" aria-hidden="true">${v.map(x=>`<path class="p" d="M${x} 60V20M${x} 160v40M60 ${x}H20M160 ${x}h40"/>`).join('')}${v.map(x=>`<circle class="d" cx="${x}" cy="18" r="6"/><circle class="d" cx="${x}" cy="202" r="6"/><circle class="d" cx="18" cy="${x}" r="6"/><circle class="d" cx="202" cy="${x}" r="6"/>`).join('')}<rect class="b" x="50" y="50" width="120" height="120" rx="14"/><text x="110" y="120" text-anchor="middle" font-size="30">CPU</text></svg></div>`;
+ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+  const n=document.getElementById('nm').value.trim(),k=document.getElementById('kl').value.trim();
+  if(!n){document.getElementById('m').textContent='Įrašyk savo vardą ir pavardę.';return}
+  who={n,k};res=[];ds='';save();stage(0)});
+}
+
+function stage(i){
+ cur=i;drawSteps();const S=STAGES[i];
+ st=S.tasks.map(t=>t.k=='mc'?{t,o:shuffle(t.o.map((x,j)=>j)),v:null}:t.k=='sort'?{t,it:shuffle(t.items),v:{}}:{t,L:shuffle(t.pairs.map((p,j)=>j)),R:shuffle(t.pairs.map((p,j)=>j)),v:{},sel:null});
+ app.innerHTML=`<h2>${i+1} etapas. ${esc(S.t)}</h2>${st.map((s,j)=>`<section class="task" id="t${j}"></section>`).join('')}
+  <div class="bar"><button class="go" id="chk">Tikrinti atsakymus</button><span class="msg" id="m"></span></div>`;
+ st.forEach((s,j)=>draw(s,j,false));
+ document.getElementById('chk').onclick=check;
+ window.scrollTo(0,0);
+}
+
+// done=false – galima atsakinėti; done=true – atsakymai užrakinti (teisingi atsakymai nerodomi)
+function draw(s,j,done){
+ const t=s.t,el=document.getElementById('t'+j),dis=done?'disabled':'';let h=`<span class="tp">${pts(t)} tšk.</span><h3>${esc(t.q)}</h3>`;
+ if(t.k=='mc'){
+  h+=(t.svg?`<div class="diag">${t.svg}</div>`:'')+`<div class="mc">${s.o.map(oi=>`<button data-o="${oi}" aria-pressed="${s.v===oi}" ${dis}>${esc(t.o[oi])}</button>`).join('')}</div>`;
+ }else if(t.k=='sort'){
+  h+=`<p class="hint">Prie kiekvieno pasirink teisingą grupę.</p>`+s.it.map((it,r)=>{const v=s.v[r];
+   return `<div class="srow"><strong>${esc(it[0])}</strong><div class="sortb">${t.b.map((b,bi)=>`<button data-r="${r}" data-b="${bi}" aria-pressed="${v===bi}" ${dis}>${esc(b)}</button>`).join('')}</div></div>`}).join('');
+ }else{
+  const num=li=>s.L.indexOf(li)+1;
+  h+=`<p class="hint">Paspausk kairėje, tada dešinėje. Paspaudęs dar kartą, sujungimą panaikinsi.</p><div class="cols"><div>${s.L.map(li=>
+   `<button data-l="${li}" class="${!done&&s.sel===li?'picked':''}" ${dis}><span class="tag">${num(li)}</span>${esc(t.pairs[li][0])}</button>`).join('')}</div>
+   <div>${s.R.map(ri=>{const by=Object.keys(s.v).find(k=>s.v[k]===ri);
+   return `<button data-ri="${ri}" ${dis}><span class="tag ${by!=null?'got':''}">${by!=null?num(+by):'?'}</span>${esc(t.pairs[ri][1])}</button>`}).join('')}</div></div>`;
+ }
+ el.innerHTML=h;
+ if(done)return;
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.o!=null)s.v=+d.o;
+  else if(d.r!=null)s.v[d.r]=+d.b;
+  else if(d.l!=null){const li=+d.l;if(s.v[li]!=null&&s.sel!==li){delete s.v[li];s.sel=li}else s.sel=s.sel===li?null:li}
+  else if(d.ri!=null){const ri=+d.ri;const by=Object.keys(s.v).find(k=>s.v[k]===ri);
+   if(s.sel==null){if(by!=null)delete s.v[by]}else{if(by!=null)delete s.v[by];s.v[s.sel]=ri;s.sel=null}}
+  draw(s,j,false);
+  const f=el.querySelector(`[data-o="${d.o}"],[data-r="${d.r}"][data-b="${d.b}"],[data-l="${d.l}"],[data-ri="${d.ri}"]`);if(f)f.focus();
+ };
+}
+
+function left(s){const t=s.t;return t.k=='mc'?(s.v==null?1:0):t.k=='sort'?t.items.length-Object.keys(s.v).length:t.pairs.length-Object.keys(s.v).length}
+
+function check(){
+ const btn=document.getElementById('chk');
+ if(btn.dataset.next){cur<3?stage(cur+1):results();return}
+ const n=st.reduce((a,s)=>a+left(s),0);
+ if(n){document.getElementById('m').textContent=`Dar liko neatsakytų vietų: ${n}.`;return}
+ let got=0,max=0;
+ st.forEach((s,j)=>{const t=s.t;
+  s.got=t.k=='mc'?+(s.v===t.a):t.k=='sort'?s.it.filter((it,r)=>s.v[r]===it[1]).length:t.pairs.filter((p,li)=>s.v[li]===li).length;
+  got+=s.got;max+=pts(t);draw(s,j,true)});
+ // Ataskaitai: kiekvienos užduoties klausimas, mokinio atsakymai ir teisingi atsakymai
+ const tasks=st.map(s=>{const t=s.t;let rows;
+  if(t.k=='mc')rows=[{x:'',ans:t.o[s.v],cor:t.o[t.a],ok:s.v===t.a}];
+  else if(t.k=='sort')rows=s.it.map((it,r)=>({x:it[0],ans:t.b[s.v[r]],cor:t.b[it[1]],ok:s.v[r]===it[1]}));
+  else rows=s.L.map(li=>({x:t.pairs[li][0],ans:t.pairs[s.v[li]][1],cor:t.pairs[li][1],ok:s.v[li]===li}));
+  return {q:t.q,svg:t.svg||'',got:s.got,max:pts(t),rows}});
+ res[cur]={t:STAGES[cur].t,got,max,tasks};
+ if(cur==3){const d=new Date(),p=x=>String(x).padStart(2,'0');ds=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`}
+ save();
+ const m=document.getElementById('m');m.className='msg score';m.textContent=`Etapas: ${got} / ${max}`;
+ btn.textContent=cur<3?'Kitas etapas':'Žiūrėti rezultatą';btn.dataset.next=1;
+}
+
+function results(){
+ cur=4;drawSteps();
+ const got=res.reduce((a,r)=>a+r.got,0),max=res.reduce((a,r)=>a+r.max,0),pct=pc(got,max);
+ app.innerHTML=`<h2>${esc(who.n)}, egzaminas baigtas</h2>
+  <div class="resgrid"><div class="big">${pct}&nbsp;%</div><div><p class="score" style="margin:0">${got} iš ${max} taškų</p>
+  ${res.map(r=>`<div class="meter"><div><span>${esc(r.t)}</span><span>${pc(r.got,r.max)} %</span></div><i><b style="width:${pc(r.got,r.max)}%"></b></i></div>`).join('')}</div></div>
+  <p class="hint">Parsisiųsk egzamino ataskaitą ir atiduok ją mokytojui taip, kaip jis nurodė.</p>
+  <div class="bar"><button class="go" id="dl">Parsisiųsti ataskaitą</button><span class="msg okm" id="m"></span></div>`;
+ document.getElementById('dl').onclick=()=>{
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([report(got,max,pct)],{type:'text/html;charset=utf-8'}));
+  a.href=url;a.download=`Egzamino ataskaita – ${who.n.replace(/[\\/:*?"<>|]+/g,' ').trim()}.html`;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  document.getElementById('m').textContent='Ataskaita parsisiųsta. Ją rasi aplanke „Atsisiuntimai“ (Downloads).'};
+ window.scrollTo(0,0);
+}
+
+// Egzamino ataskaita – atskiras HTML failas: atidaromas bet kuria naršykle, galima spausdinti.
+// Failas savarankiškas (be svetainės CSS), todėl jo spalvos aprašytos jame pačiame.
+function report(got,max,pct){
+ const stages=res.map((r,i)=>`<h2>${i+1} etapas. ${esc(r.t)} <small>${r.got} / ${r.max} tšk. · ${pc(r.got,r.max)} %</small></h2>`+
+  (r.tasks||[]).map((t,j)=>`<section><h3>${j+1}. ${esc(t.q)} <small>${t.got} / ${t.max} tšk.</small></h3>${t.svg?`<div class="svg">${t.svg}</div>`:''}
+  <table><thead><tr>${t.rows[0].x?'<th>Kas</th>':''}<th>Mokinio atsakymas</th><th>Teisingas atsakymas</th><th></th></tr></thead><tbody>${t.rows.map(w=>
+   `<tr class="${w.ok?'ok':'bad'}">${t.rows[0].x?`<td>${esc(w.x)}</td>`:''}<td>${esc(w.ans)}</td><td>${esc(w.cor)}</td><td class="m">${w.ok?'✓':'✗'}</td></tr>`).join('')}</tbody></table></section>`).join('')).join('');
+ return `<!DOCTYPE html><html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egzamino ataskaita – ${esc(who.n)}</title><style>
+:root{color-scheme:light}html{background:#fff}
+body{font:15px/1.5 system-ui,sans-serif;color:#1b2430;background:#fff;max-width:820px;margin:0 auto;padding:24px 16px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 8px;padding-top:10px;border-top:2px solid #0b6b6b}h3{font-size:15px;margin:16px 0 6px}
+small{font-weight:400;color:#5a6573}.sum{display:flex;gap:24px;flex-wrap:wrap;align-items:center;background:#f6f7f5;border:1px solid #d9dee3;border-radius:10px;padding:12px 16px;margin:14px 0}
+.big{font-size:40px;font-weight:700;color:#0b6b6b}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #d9dee3;padding:5px 8px;text-align:left;vertical-align:top}th{background:#f6f7f5}
+tr.ok .m{color:#1d7a3e;font-weight:700}tr.bad .m{color:#b3261e;font-weight:700}tr.bad td:nth-last-child(3){color:#b3261e}.m{text-align:center;width:28px}
+.svg svg{width:240px;height:auto;display:block;margin:4px 0}.tn{fill:#0b6b6b;stroke:#b4561c;stroke-width:3}.tl{stroke:#5a6573;stroke-width:3}.tc{fill:#b4561c}
+section{break-inside:avoid}@media print{body{padding:0}}
+</style></head><body>
+<h1>Kompiuterio techniko egzaminas</h1>
+<p>8 klasė · Aparatinė įranga, prievadai, programinė įranga, tinklai · infopamokos.lt</p>
+<div class="sum"><div><b>Mokinys:</b> ${esc(who.n)}<br><b>Klasė:</b> ${esc(who.k||'–')}<br><b>Baigta:</b> ${esc(ds)}</div>
+<div class="big">${pct} %</div><div>${got} iš ${max} taškų<br>${res.map(r=>`${esc(r.t)}: ${pc(r.got,r.max)} %`).join('<br>')}</div></div>
+${stages}
+</body></html>`;
+}
+
+const sv=load();
+if(sv&&sv.who&&sv.who.n){who=sv.who;res=sv.res||[];ds=sv.ds||'';res.length>=STAGES.length?results():stage(res.length)}
+else startScreen();
+}
+</script>
+</body>
+</html>
