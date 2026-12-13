@@ -94,12 +94,12 @@ const LEVELS=[
 
 function makeLevel(def){
   const W=def.w, g=[]; for(let y=0;y<H;y++) g.push(new Array(W).fill('.'));
-  const lv={W,grid:g,gifts:[],enemies:[],spikes:[],springs:[],checks:[],signs:[],name:def.name};
+  const lv={W,grid:g,gifts:[],enemies:[],spikes:[],springs:[],checks:[],signs:[],fx:[],parts:[],name:def.name};
   const L={
     ground(a,b,top){for(let x=a;x<=b;x++)for(let y=top;y<H;y++)g[y][x]='#'},
     plat(a,b,y){for(let x=a;x<=b;x++)g[y][x]='='},
     start(x,y){lv.start={x:x*T+7,y:(y+1)*T-36}},
-    gift(x,y){lv.gifts.push({x:x*T+20,y:y*T+20,got:false,c:lv.gifts.length%3})},
+    gift(x,y){lv.gifts.push({x:x*T+20,y:y*T+20,got:false,c:lv.gifts.length%4})},
     enemy(x,y){lv.enemies.push({x:x*T+4,y:(y+1)*T-30,w:32,h:30,vx:-70,vy:0,alive:true,sq:0})},
     spike(a,b,y){for(let x=a;x<=b;x++)lv.spikes.push({x:x*T,y:y*T})},
     spring(x,y){lv.springs.push({x:x*T+4,y:(y+1)*T-14,w:32,h:14,t:0})},
@@ -180,6 +180,7 @@ function say(t){msg=t;msgT=1.8}
 function update(dt){
   for(const f of flakes){f.y+=f.s*dt;f.x+=Math.sin((f.y+f.d*50)/40)*.3; if(f.y>VH){f.y=-5;f.x=Math.random()*VW}}
   if(msgT>0) msgT-=dt; if(flash>0) flash-=dt; if(banner>0) banner-=dt;
+  if(lv) updateFx(dt);
   if(state==='levelDone'){ total+=dt; levelDoneT-=dt; if(levelDoneT<=0){ if(li+1<LEVELS.length){loadLevel(li+1);state='play'} else finish(); } return; }
   if(state!=='play') return;
   total+=dt;
@@ -222,7 +223,7 @@ function update(dt){
     }
   }
   // dovanos
-  for(const g of lv.gifts){ if(!g.got&&hit(p,{x:g.x-15,y:g.y-15,w:30,h:30})){g.got=true;sfx.gift()} }
+  for(const g of lv.gifts){ if(!g.got&&hit(p,{x:g.x-15,y:g.y-15,w:30,h:30})){g.got=true;giftBurst(g);sfx.gift()} }
   // patikros taškai
   for(const c of lv.checks){ if(!c.on&&Math.abs(p.x+p.w/2-c.x)<24&&p.y+p.h>c.y-80){c.on=true;lv.respawn={x:c.x-13,y:c.y-36};sfx.check();say('Patikros taškas!')} }
   // eglutė
@@ -312,18 +313,77 @@ function drawSprings(){
     ctx.fillStyle='#fff'; for(let i=0;i<4;i++) ctx.fillRect(x+3+i*8,s.y-4+k,4,7);
   }
 }
-const GC=[['#d7263d','#ffcf3f'],['#1f8a4c','#fff'],['#2a6fdb','#ffcf3f']];
-function drawGift(x,y,c,s=1){
-  const [b,r]=GC[c]; ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
-  ctx.fillStyle=b; rr(-13,-10,26,22,3); ctx.fill();
-  ctx.fillStyle=r; ctx.fillRect(-3,-10,6,22); ctx.fillRect(-13,-2,26,5);
-  ctx.fillStyle=b; ctx.fillRect(-15,-14,30,6); ctx.fillStyle=r; ctx.fillRect(-3,-14,6,6);
-  ctx.beginPath(); ctx.ellipse(-6,-17,6,4,-.5,0,7); ctx.ellipse(6,-17,6,4,.5,0,7); ctx.fill();
+// Dovanos piešiamos kodu tuo pačiu stiliumi kaip elfas: tamsus kontūras, šviesesnė ir tamsesnė pusė, kaspinas su kilpomis.
+const GC=[ // dėžė, tamsioji pusė, šviesioji pusė, kaspinas, kaspino šešėlis
+  ['#e0303f','#a8172a','#ff7079','#ffd23f','#d39a12'],
+  ['#22a055','#13703a','#63d58f','#fff6e0','#d2c6a6'],
+  ['#2f78e0','#1b4fa3','#7aaeff','#ffd23f','#d39a12'],
+  ['#9b3fd6','#6a2499','#c78cf2','#fff6e0','#d2c6a6'],
+];
+const GIFT_OUT='#3b1d14';
+function giftPart(path,fill,deco){ // užpildo formą, piešia detales tik jos viduje, apveda kontūrą
+  path(); ctx.fillStyle=fill; ctx.fill();
+  ctx.save(); path(); ctx.clip(); deco(); ctx.restore();
+  path(); ctx.stroke();
+}
+function drawGift(x,y,c,s=1,rot=0){
+  const [b,bd,bl,r,rd]=GC[c%GC.length];
+  ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.scale(s,s);
+  ctx.lineWidth=2.4; ctx.strokeStyle=GIFT_OUT; ctx.lineJoin='round';
+  // dėžė
+  giftPart(()=>rr(-12,-4,24,17,3), b, ()=>{
+    ctx.fillStyle=bd; ctx.fillRect(5,-4,8,18);
+    ctx.fillStyle=bl; ctx.fillRect(-12,-4,4,18);
+    ctx.fillStyle=r; ctx.fillRect(-3,-4,6,18); ctx.fillStyle=rd; ctx.fillRect(1.5,-4,1.5,18);
+    ctx.fillStyle='#00000030'; ctx.fillRect(-12,-4,24,3); // dangčio šešėlis
+  });
+  // dangtis
+  giftPart(()=>rr(-14,-10,28,7,2.5), b, ()=>{
+    ctx.fillStyle=bd; ctx.fillRect(7,-10,8,8);
+    ctx.fillStyle=bl; ctx.fillRect(-14,-10,28,2.2);
+    ctx.fillStyle=r; ctx.fillRect(-3,-10,6,8); ctx.fillStyle=rd; ctx.fillRect(1.5,-10,1.5,8);
+  });
+  // kaspinas: dvi kilpos ir mazgas
+  for(const sx of [-1,1]){
+    const loop=()=>{ctx.beginPath(); ctx.ellipse(sx*6,-14.5,6.2,4.2,sx*.45,0,7)};
+    giftPart(loop, r, ()=>{ctx.fillStyle=rd; ctx.beginPath(); ctx.ellipse(sx*6.5,-14,2.6,1.6,sx*.45,0,7); ctx.fill()});
+  }
+  giftPart(()=>rr(-3.2,-16.5,6.4,5.5,2), r, ()=>{ctx.fillStyle='#ffffff70'; ctx.fillRect(-2,-16,2,2)});
+  // blizgesys ant dangčio
+  ctx.fillStyle='#ffffffb0'; ctx.fillRect(-11,-8.5,4,1.6);
   ctx.restore();
 }
+function sparkle(x,y,r){ // keturkampė žvaigždutė
+  ctx.beginPath(); ctx.moveTo(x,y-r); ctx.lineTo(x+r*.28,y-r*.28); ctx.lineTo(x+r,y); ctx.lineTo(x+r*.28,y+r*.28);
+  ctx.lineTo(x,y+r); ctx.lineTo(x-r*.28,y+r*.28); ctx.lineTo(x-r,y); ctx.lineTo(x-r*.28,y-r*.28); ctx.fill();
+}
 function drawGifts(){ for(const g of lv.gifts){ if(g.got)continue; const x=g.x-cam; if(x<-40||x>VW+40)continue;
-  ctx.fillStyle='#ffe9a033'; ctx.beginPath(); ctx.arc(x,g.y+Math.sin(clock*3+g.x)*4,22,0,7); ctx.fill();
-  drawGift(x,g.y+Math.sin(clock*3+g.x)*4,g.c); } }
+  const y=g.y+Math.sin(clock*3+g.x)*4, pulse=.5+.5*Math.sin(clock*4+g.x);
+  const gl=ctx.createRadialGradient(x,y,4,x,y,28); gl.addColorStop(0,'rgba(255,230,140,'+(.35+.2*pulse)+')'); gl.addColorStop(1,'rgba(255,230,140,0)');
+  ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(x,y,28,0,7); ctx.fill();
+  drawGift(x,y,g.c,1,Math.sin(clock*2.2+g.x)*.08);
+  const tw=Math.pow(Math.max(0,Math.sin(clock*2.5+g.x*.7)),6); // retkarčiais sublizga
+  if(tw>.02){ctx.fillStyle='rgba(255,255,255,'+tw+')'; sparkle(x+12,y-14,6*tw+1)}
+} }
+// Surinkimo efektas: dovana pakyla, padidėja ir išnyksta, aplink išsilaksto žvaigždutės, pakyla „+1“.
+function giftBurst(g){
+  lv.fx.push({x:g.x,y:g.y,c:g.c,t:0});
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2+Math.random()*.3, v=90+Math.random()*90;
+    lv.parts.push({x:g.x,y:g.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,t:0,life:.5+Math.random()*.3,col:i%3?'#ffd23f':'#ffffff',r:3+Math.random()*2.5})}
+}
+function updateFx(dt){
+  for(const f of lv.fx) f.t+=dt; lv.fx=lv.fx.filter(f=>f.t<.6);
+  for(const q of lv.parts){q.t+=dt; q.x+=q.vx*dt; q.y+=q.vy*dt; q.vy+=260*dt; q.vx*=.98}
+  lv.parts=lv.parts.filter(q=>q.t<q.life);
+}
+function drawFx(){
+  for(const f of lv.fx){const k=f.t/.6, x=f.x-cam;
+    ctx.globalAlpha=1-k; drawGift(x,f.y-34*k,f.c,1+.7*k);
+    ctx.font='800 22px Nunito,sans-serif'; ctx.textAlign='center'; ctx.lineWidth=4; ctx.strokeStyle=GIFT_OUT; ctx.fillStyle='#ffd23f';
+    ctx.strokeText('+1',x+20,f.y-30-40*k); ctx.fillText('+1',x+20,f.y-30-40*k); ctx.globalAlpha=1}
+  for(const q of lv.parts){ctx.globalAlpha=1-q.t/q.life; ctx.fillStyle=q.col; sparkle(q.x-cam,q.y,q.r)}
+  ctx.globalAlpha=1;
+}
 
 function drawChecks(){
   for(const c of lv.checks){const x=c.x-cam; if(x<-60||x>VW+60)continue;
@@ -443,7 +503,7 @@ function drawSnow(){ctx.fillStyle='#ffffffd0'; for(const f of flakes){ctx.beginP
 
 function draw(){
   drawBg();
-  if(lv){ drawTiles(); drawSigns(); drawSpikes(); drawSprings(); drawChecks(); drawExit(); drawGifts(); drawEnemies(); if(state!=='menu') drawPlayer(); }
+  if(lv){ drawTiles(); drawSigns(); drawSpikes(); drawSprings(); drawChecks(); drawExit(); drawGifts(); drawEnemies(); if(state!=='menu') drawPlayer(); drawFx(); }
   drawSnow();
   if(lv&&state!=='menu') drawHUD();
   if(flash>0){ctx.fillStyle='rgba(215,38,61,'+(flash*1.2)+')'; ctx.fillRect(0,0,VW,VH)}
