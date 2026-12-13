@@ -265,9 +265,41 @@ function drawBg(){
   // kalvos
   hills(.15,'#2b5288',330,60,.004);
   hills(.3,'#3d6aa3',390,45,.007);
-  // tolimos eglutės
-  ctx.fillStyle='#21456f';
-  for(let i=-1;i<20;i++){const x=i*90-(cam*.3%90)+((i*37)%50); tri(x,430,26,70)}
+  // tolimos eglės: du sluoksniai – toliau mažesnės ir šviesesnės, arčiau didesnės ir tamsesnės
+  forest(.18, 58, 408, 34, 52, '#2c5689', '#6f95c0', 1);
+  forest(.34, 84, 440, 58, 92, '#1b3a63', '#9db9d8', 2);
+}
+function rnd(i,k){const s=Math.sin(i*12.9898+k*78.233)*43758.5453; return s-Math.floor(s)}
+function forest(par,gap,by,hMin,hMax,col,snow,seed){
+  const off=cam*par, i0=Math.floor(off/gap)-1, i1=i0+Math.ceil(VW/gap)+2;
+  for(let i=i0;i<=i1;i++){
+    const x=i*gap-off+(rnd(i,seed)-.5)*gap*.6, h=hMin+(hMax-hMin)*rnd(i,seed+7);
+    bgTree(x, by+rnd(i,seed+3)*10, h, col, snow);
+  }
+}
+function bgTree(cx,by,h,col,snow){
+  // kamienas
+  ctx.fillStyle=col; ctx.fillRect(cx-h*.045,by-h*.12,h*.09,h*.12);
+  // trys šakų pakopos iš apačios į viršų: [pusė pločio, aukštis, apačios aukštis nuo žemės]
+  const tiers=[[.42,.40,.10],[.33,.36,.34],[.24,.34,.57]];
+  for(const [w,th,b] of tiers){
+    const hw=w*h, t=th*h, yb=by-b*h, ya=yb-t;
+    ctx.fillStyle=col; tierPath(cx,ya,yb,hw); ctx.fill();
+    // sniegas ant pakopos viršaus
+    ctx.fillStyle=snow; ctx.beginPath(); ctx.moveTo(cx,ya-1);
+    const sy=ya+t*.48, sw=hw*.5;
+    ctx.quadraticCurveTo(cx+sw*.35,ya+t*.2,cx+sw,sy);
+    ctx.quadraticCurveTo(cx+sw*.6,sy-t*.1,cx+sw*.3,sy+t*.05);
+    ctx.quadraticCurveTo(cx,sy-t*.12,cx-sw*.3,sy+t*.05);
+    ctx.quadraticCurveTo(cx-sw*.6,sy-t*.1,cx-sw,sy);
+    ctx.quadraticCurveTo(cx-sw*.35,ya+t*.2,cx,ya-1); ctx.fill();
+  }
+}
+function tierPath(cx,ya,yb,hw){ // pakopa su įlinkusiais šonais ir banguotu apačios kraštu
+  const t=yb-ya; ctx.beginPath(); ctx.moveTo(cx,ya);
+  ctx.quadraticCurveTo(cx+hw*.3,ya+t*.45,cx+hw,yb);
+  for(let k=1;k<=4;k++){const x0=cx+hw-(k-1)*hw/2, x1=cx+hw-k*hw/2; ctx.quadraticCurveTo((x0+x1)/2,yb-t*.18,x1,yb)}
+  ctx.quadraticCurveTo(cx-hw*.3,ya+t*.45,cx,ya); ctx.closePath();
 }
 function hills(par,col,base,amp,fr){
   ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(0,VH);
