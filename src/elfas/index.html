@@ -145,7 +145,7 @@ const flakes=Array.from({length:140},()=>({x:Math.random()*VW,y:Math.random()*VH
 
 function loadLevel(i){
   li=i; lv=makeLevel(LEVELS[i]);
-  p={x:lv.start.x,y:lv.start.y,w:26,h:36,vx:0,vy:0,on:false,face:1,coyote:0,buf:0,inv:0,anim:0,jumping:false};
+  p={x:lv.start.x,y:lv.start.y,w:26,h:36,vx:0,vy:0,on:false,face:1,coyote:0,buf:0,inv:0,anim:0,jumping:false,hurt:0,dist:0};
   lv.respawn={...lv.start}; cam=0; banner=2.2;
 }
 function solid(tx,ty){
@@ -171,7 +171,7 @@ function moveBody(o,dt){
 function die(){
   if(p.inv>0) return;
   falls++; sfx.hurt();
-  p.x=lv.respawn.x; p.y=lv.respawn.y; p.vx=0; p.vy=0; p.inv=1.2;
+  p.x=lv.respawn.x; p.y=lv.respawn.y; p.vx=0; p.vy=0; p.inv=1.2; p.hurt=.6;
   flash=.35; say('Oi! Bandyk dar kartą!');
 }
 let flash=0;
@@ -199,7 +199,7 @@ function update(dt){
 
   moveBody(p,dt);
   if(p.on||p.vy>=0) p.jumping=false;
-  p.anim+=Math.abs(p.vx)*dt*.05;
+  p.anim+=Math.abs(p.vx)*dt*.05; p.dist+=Math.abs(p.vx)*dt; if(p.hurt>0) p.hurt-=dt;
   if(p.inv>0) p.inv-=dt;
   if(p.y>H*T+60) die();
 
@@ -376,8 +376,30 @@ function drawEnemies(){
     ctx.fillStyle='#ff8a1f'; ctx.beginPath(); ctx.moveTo(cx+d,cy+1+b); ctx.lineTo(cx+d*3.2,cy+4+b); ctx.lineTo(cx+d,cy+6+b); ctx.fill();
   }
 }
+// ---------- Elfo kadrai ----------
+// elfas.webp – 18 kadrų viena eile (ChatGPT piešiniai, sulygiuoti pagal diržą, 2× žaidimo dydžio):
+// bėgimas 0–5, stovėjimas 6–9, šuolis 10, kritimas 11, nukentėjimas 12–13, pergalė 14–17.
+// Jei paveikslėlis neįsikelia (pvz., žaidimas atidarytas kaip vienas failas), elfas piešiamas kodu.
+const SPR={img:new Image(),ok:false,cw:93,ch:130,ax:55,ay:87,feet:35.2,S:.5};
+SPR.img.onload=()=>{SPR.ok=true}; SPR.img.src='elfas.webp';
+const IDLE=[6,7,9,7,6,7,8,7];
+function playerFrame(){
+  if(state==='levelDone') return 14+Math.floor(clock*7)%4;
+  if(p.hurt>0) return p.hurt>.3?12:13;
+  if(!p.on) return p.vy<-60?10:11;
+  if(Math.abs(p.vx)>20) return Math.floor(p.dist/16)%6;
+  return IDLE[Math.floor(clock*4)%IDLE.length];
+}
 function drawPlayer(){
-  if(p.inv>0&&Math.floor(p.inv*12)%2) return;
+  if(p.inv>0&&p.hurt<=0&&Math.floor(p.inv*12)%2) return;
+  if(!SPR.ok) return drawPlayerVector();
+  const k=playerFrame(), S=SPR.S;
+  ctx.save(); ctx.translate(p.x+p.w/2-cam, p.y+p.h+1-SPR.feet*S); ctx.scale(p.face*S,S);
+  ctx.imageSmoothingQuality='high';
+  ctx.drawImage(SPR.img,k*SPR.cw,0,SPR.cw,SPR.ch,-SPR.ax,-SPR.ay,SPR.cw,SPR.ch);
+  ctx.restore();
+}
+function drawPlayerVector(){
   const x=p.x-cam, y=p.y, f=p.face, run=p.on&&Math.abs(p.vx)>20;
   const leg=run?Math.sin(p.anim)*6:0;
   ctx.save(); ctx.translate(x+13,y); ctx.scale(f,1);
