@@ -737,7 +737,7 @@ function bossFrame(b){
   if(b.st==='aim') return b.thrown>0?5:4;
   if(b.st==='crouch') return b.thrown>0?5:6;
   if(b.st==='jump'||b.st==='intro') return 7;
-  if(b.st==='dizzy') return 8+Math.floor(clock*3)%2;
+  if(b.st==='dizzy') return b.daze>0?6:8+Math.floor(clock*3)%2;
   if(b.st==='hurt') return 10;
   if(b.st==='dying') return b.t>1.2?10:11;
   return b.st==='walk'?Math.floor(b.walk/15)%4:1;
@@ -750,11 +750,13 @@ const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const BOSS_HP=3;
 let shake=0, camSoft=0;
 function makeBoss(x,y,ax){ return {x,y,home:x,ground:y,ax,bx:ax+VW,w:64,h:86,thrown:0,hp:BOSS_HP,loss:0,st:'sleep',t:0,vx:0,vy:0,face:-1,
-  active:false,dead:false,safe:0,left:0,jumps:0,walk:0,balls:[],waves:[]} }
+  active:false,dead:false,safe:0,daze:0,left:0,jumps:0,walk:0,balls:[],waves:[]} }
 function bossReset(){ const b=lv.boss; if(!b||b.dead||b.st==='dying') return;
   if(b.active) b.loss++;
   Object.assign(b,{x:b.home,y:b.ground,vx:0,vy:0,st:'sleep',t:0,active:false,safe:0,thrown:0,balls:[],waves:[],face:-1}); }
 function bossSet(b,st,t){ b.st=st; b.t=t }
+// Pažeidžiamas tik tada, kai šalmas jau nukritęs: nusileidęs dar .35 s būna su šalmu.
+function bossOpen(b){ return b.st==='dizzy'&&b.daze<=0 }
 function updateBoss(dt){
   const b=lv.boss; if(!b) return;
   // kas tris pralaimėjimus kova truputį palengvėja
@@ -762,7 +764,7 @@ function updateBoss(dt){
   if(!b.active&&!b.dead&&px>b.ax+50){ b.active=true; camSoft=0; bossSet(b,'intro',1.3); sfx.roar(); say('Niurzga pavogė dovanas! Atsiimk jas!'); }
   if(!b.active) return;
   if(p.x<b.ax+4){p.x=b.ax+4; if(p.vx<0)p.vx=0}
-  b.t-=dt; if(b.safe>0) b.safe-=dt; if(b.thrown>0) b.thrown-=dt;
+  b.t-=dt; if(b.safe>0) b.safe-=dt; if(b.thrown>0) b.thrown-=dt; if(b.daze>0) b.daze-=dt;
   if(b.st!=='jump'&&b.st!=='dizzy'&&b.st!=='hurt'&&b.st!=='dying') b.face=px<b.x?-1:1;
   if(b.st==='intro'){ if(b.t<=0) bossSet(b,'walk',.9) }
   else if(b.st==='walk'){
@@ -781,7 +783,7 @@ function updateBoss(dt){
     b.vy+=GRAV*dt; b.y+=b.vy*dt; b.x+=b.vx*dt;
     if(b.y>=b.ground){ b.y=b.ground; b.vx=b.vy=0; if(!CALM) shake=.35; sfx.slam();
       for(const d of [-1,1]) b.waves.push({x:b.x+d*34,d,v:240+30*hits,t:0});
-      if(--b.jumps>0) bossSet(b,'crouch',.75); else { bossSet(b,'dizzy',2.4-.3*hits); if(done===0) say('Apsvaigo! Šok jam ant galvos!') } }
+      if(--b.jumps>0) bossSet(b,'crouch',.75); else { b.daze=.35; bossSet(b,'dizzy',2.75-.3*hits); if(done===0) say('Apsvaigo! Šok jam ant galvos!') } }
   }
   else if(b.st==='dizzy'){ if(b.t<=0) bossSet(b,'walk',.7) }
   else if(b.st==='hurt'){ if(b.t<=0) bossSet(b,'walk',.5) }
@@ -791,11 +793,12 @@ function updateBoss(dt){
   const box={x:b.x-b.w/2,y:b.y-b.h,w:b.w,h:b.h};
   if(b.safe<=0&&b.st!=='hurt'&&b.st!=='intro'&&hit(p,box)){
     const above=p.vy>0&&p.y+p.h-box.y<26;
-    if(b.st==='dizzy'){ if(above){ b.hp--; b.safe=.4; p.vy=-640; p.jumping=false; burst(b.x,box.y,16); sfx.bossHit();
+    if(bossOpen(b)){ if(above){ b.hp--; b.safe=.4; p.vy=-640; p.jumping=false; burst(b.x,box.y,16); sfx.bossHit();
       b.balls=[]; b.waves=[];
       if(b.hp<=0) bossSet(b,'dying',1.5); else { bossSet(b,'hurt',1.1); say('Pataikei! Liko smūgių: '+b.hp) } } }
-    else if(above){ b.safe=.35; p.vy=-560; p.jumping=false; sfx.clang(); say('Šalmas per kietas! Palauk, kol apsvaigs') }
-    else { die(); return }
+    // su šalmu šuolis boso neveikia: elfas nuslysta į šoną, todėl ant galvos šokinėti nepavyks
+    else if(above){ const s=px<b.x||(px===b.x&&b.face>0)?-1:1; b.safe=.5; p.vy=-480; p.vx=s*460; p.jumping=false; burst(px,box.y,6,'#bfe9ff'); sfx.clang(); say('Šalmas per kietas! Palauk, kol apsvaigs') }
+    else if(b.st!=='dizzy'){ die(); return }
   }
   // gniūžtės
   for(const q of b.balls){ q.vy+=900*dt; q.x+=q.vx*dt; q.y+=q.vy*dt; q.a+=dt*8;
@@ -832,7 +835,7 @@ function drawBoss(){
   for(const q of b.balls){ ctx.save(); ctx.translate(q.x-cam,q.y); ctx.rotate(q.a);
     giftPart(()=>{ctx.beginPath();ctx.arc(0,0,q.r,0,7)},'#f6fbff',()=>{ctx.fillStyle='#b9d3ea';ctx.beginPath();ctx.arc(5,5,9,0,7);ctx.fill()}); ctx.restore() }
   const x=b.x-cam; if(x<-120||x>VW+120) return;
-  const dizzy=b.st==='dizzy', hurt=b.st==='hurt'||b.st==='dying', bare=dizzy||hurt;
+  const dizzy=bossOpen(b), hurt=b.st==='hurt'||b.st==='dying', bare=dizzy||hurt;
   let sx=1, sy=1, rot=0, al=1;
   if(b.st==='crouch'){sy=.82;sx=1.12} else if(b.st==='jump'){sy=1.08;sx=.95}
   else if(dizzy) rot=Math.sin(clock*5)*.07;
