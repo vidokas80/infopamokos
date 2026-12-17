@@ -24,6 +24,10 @@ button{font:800 clamp(17px,2vw,22px) Nunito,sans-serif;background:var(--red);col
 button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 button:active{transform:translateY(3px);box-shadow:0 2px 0 #7d0f1e}
 #muteBtn{position:absolute;right:14px;bottom:14px;z-index:2;font-size:22px;padding:6px 10px;min-height:44px;min-width:44px;background:#071528cc;box-shadow:none;border-radius:12px}
+#fullBtn{position:absolute;left:14px;bottom:14px;z-index:2;font-size:16px;padding:6px 14px;min-height:44px;background:#071528cc;box-shadow:none;border-radius:12px}
+#fullBtn[hidden]{display:none}
+:fullscreen #wrap{padding:0}
+:fullscreen #frame{width:min(100%, calc(100vh * 960 / 560));border-radius:0;box-shadow:none}
 button:disabled{opacity:.35;cursor:default;transform:none}
 #win{background:linear-gradient(#0d6b39ee,#06331cee)}
 #winTime{font-size:clamp(40px,8vw,90px);font-weight:800;color:var(--gold);line-height:1}
@@ -35,10 +39,12 @@ button:disabled{opacity:.35;cursor:default;transform:none}
 <canvas id="c" width="960" height="560"></canvas>
 <button id="muteBtn" type="button" tabindex="-1" aria-label="Išjungti garsą">🔊</button>
 
+<button id="fullBtn" type="button" hidden>⛶ Visas ekranas</button>
+
 <div class="ov" id="menu">
   <h1>Elfo kalėdinė misija</h1>
   <p>Kalėdų Senelio elfas pametė dovanas! Surink <b>visas dovanas</b> kiekviename lygyje ir nubėk iki <b>eglutės</b>. Keturi lygiai, o paskutiniame laukia ledinis trolis <b>Niurzga</b>!</p>
-  <div class="keys"><span>← → arba A D – bėgti</span><span>↑ / W / Tarpas – šokti</span><span>Užšok ant sniego gniūžtės!</span><span>M – garsas</span></div>
+  <div class="keys"><span>← → arba A D – bėgti</span><span>↑ / W / Tarpas – šokti</span><span>Užšok ant sniego gniūžtės!</span><span>M – garsas</span><span>Esc – išeiti iš viso ekrano</span></div>
   <p class="small">Saugokis ledo spyglių ir neįkrisk į duobes. Įveikęs – padėk komandos draugams!</p>
   <button id="startBtn">Pradėti žaidimą</button>
 </div>
@@ -920,6 +926,15 @@ function start(){
 document.getElementById('startBtn').addEventListener('click',start);
 document.getElementById('muteBtn').addEventListener('click',toggleMute);
 updateMuteBtn();
+// Visas ekranas: mygtukas įjungia, Esc išjungia (tai daro pati naršyklė). Įjungus mygtukas paslepiamas.
+const fullBtn=document.getElementById('fullBtn');
+function updateFullBtn(){ fullBtn.hidden=!document.fullscreenEnabled||!!document.fullscreenElement }
+fullBtn.addEventListener('click',()=>{
+  fullBtn.blur(); // kad tarpas žaidžiant nepaspaustų mygtuko
+  document.documentElement.requestFullscreen().catch(()=>{});
+});
+document.addEventListener('fullscreenchange',updateFullBtn);
+updateFullBtn();
 document.getElementById('againBtn').addEventListener('click',()=>{
   state='menu'; document.getElementById('win').hidden=true; document.getElementById('menu').hidden=false;
   document.getElementById('startBtn').focus();
