@@ -37,7 +37,7 @@ button:disabled{opacity:.35;cursor:default;transform:none}
 
 <div class="ov" id="menu">
   <h1>Elfo kalėdinė misija</h1>
-  <p>Kalėdų Senelio elfas pametė dovanas! Surink <b>visas dovanas</b> kiekviename lygyje ir nubėk iki <b>eglutės</b>. Trys lygiai – kuo greičiau, tuo geriau!</p>
+  <p>Kalėdų Senelio elfas pametė dovanas! Surink <b>visas dovanas</b> kiekviename lygyje ir nubėk iki <b>eglutės</b>. Keturi lygiai, o paskutiniame laukia ledinis trolis <b>Niurzga</b>!</p>
   <div class="keys"><span>← → arba A D – bėgti</span><span>↑ / W / Tarpas – šokti</span><span>Užšok ant sniego gniūžtės!</span><span>M – garsas</span></div>
   <p class="small">Saugokis ledo spyglių ir neįkrisk į duobes. Įveikęs – padėk komandos draugams!</p>
   <button id="startBtn">Pradėti žaidimą</button>
@@ -90,6 +90,17 @@ const LEVELS=[
    L.sign(34,11,'Laikyk ↑ ant spyruoklės!');
    L.check(30,10); L.check(57,9); L.exit(87,11);
  }},
+ {name:'Niurzgos tvirtovė', w:93, build(L){
+   L.ground(0,8,12); L.ground(13,17,10); L.plat(21,22,8); L.plat(26,27,8); L.ground(31,40,12);
+   L.spring(40,11); L.plat(43,47,5); L.ground(50,92,12);
+   L.start(2,11);
+   L.gift(6,11); L.gift(16,9); L.gift(24,6); L.gift(37,8); L.gift(47,4);
+   L.enemy(15,9); L.enemy(45,4);
+   L.spike(36,37,11);
+   L.check(32,11); L.check(55,11);
+   L.sign(51,11,'Apsvaigs – šok ant galvos!');
+   L.boss(73,11,56); L.ice(80); L.exit(88,11);
+ }},
 ];
 
 function makeLevel(def){
@@ -105,6 +116,8 @@ function makeLevel(def){
     spring(x,y){lv.springs.push({x:x*T+4,y:(y+1)*T-14,w:32,h:14,t:0})},
     check(x,y){lv.checks.push({x:x*T+20,y:(y+1)*T,on:false})},
     exit(x,y){lv.exit={x:x*T+20,y:(y+1)*T}},
+    boss(x,y,ax){lv.boss=makeBoss(x*T+20,(y+1)*T,ax*T); for(let i=0;i<3;i++)lv.gifts.push({x:0,y:0,got:false,hid:true,c:lv.gifts.length%4})},
+    ice(x){for(let y=0;y<12;y++)g[y][x]='I'},
     sign(x,y,t){lv.signs.push({x:x*T+20,y:(y+1)*T,t})},
   };
   def.build(L); return lv;
@@ -134,6 +147,12 @@ const sfx={
   stomp:()=>beep(200,.12,'square',.07,90),
   spring:()=>beep(300,.3,'triangle',.08,1200),
   check:()=>{[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.12,'triangle',.07),i*80))},
+  roar:()=>beep(130,.7,'sawtooth',.07,55),
+  toss:()=>beep(520,.14,'triangle',.06,260),
+  jumpBig:()=>beep(140,.3,'square',.05,330),
+  slam:()=>{beep(110,.4,'sawtooth',.09,38);beep(70,.3,'square',.06,35)},
+  clang:()=>beep(1500,.12,'square',.04,900),
+  bossHit:()=>{beep(260,.2,'square',.07,90);setTimeout(()=>beep(700,.15,'triangle',.08,1100),90)},
   locked:()=>beep(160,.2,'square',.05),
   level:()=>{[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.18,'triangle',.08),i*110))},
 };
@@ -146,12 +165,12 @@ const flakes=Array.from({length:140},()=>({x:Math.random()*VW,y:Math.random()*VH
 function loadLevel(i){
   li=i; lv=makeLevel(LEVELS[i]);
   p={x:lv.start.x,y:lv.start.y,w:26,h:36,vx:0,vy:0,on:false,face:1,coyote:0,buf:0,inv:0,anim:0,jumping:false,hurt:0,dist:0};
-  lv.respawn={...lv.start}; cam=0; banner=2.2;
+  lv.respawn={...lv.start}; cam=0; banner=2.2; shake=0; camSoft=0;
 }
 function solid(tx,ty){
   if(tx<0||tx>=lv.W) return true;
   if(ty<0||ty>=H) return false;
-  const c=lv.grid[ty][tx]; return c==='#'||c==='=';
+  const c=lv.grid[ty][tx]; return c!=='.';
 }
 function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
 
@@ -172,7 +191,7 @@ function die(){
   if(p.inv>0) return;
   falls++; sfx.hurt();
   p.x=lv.respawn.x; p.y=lv.respawn.y; p.vx=0; p.vy=0; p.inv=1.2; p.hurt=.6;
-  flash=.35; say('Oi! Bandyk dar kartą!');
+  flash=.35; say('Oi! Bandyk dar kartą!'); bossReset();
 }
 let flash=0;
 function say(t){msg=t;msgT=1.8}
@@ -203,6 +222,7 @@ function update(dt){
   p.anim+=Math.abs(p.vx)*dt*.05; p.dist+=Math.abs(p.vx)*dt; if(p.hurt>0) p.hurt-=dt;
   if(p.inv>0) p.inv-=dt;
   if(p.y>H*T+60) die();
+  updateBoss(dt); if(shake>0) shake-=dt;
 
   // spyruoklės
   for(const s of lv.springs){ if(s.t>0)s.t-=dt;
@@ -226,7 +246,7 @@ function update(dt){
     }
   }
   // dovanos
-  for(const g of lv.gifts){ if(!g.got&&hit(p,{x:g.x-15,y:g.y-15,w:30,h:30})){g.got=true;giftBurst(g);sfx.gift()} }
+  for(const g of lv.gifts){ if(!g.got&&!g.hid&&hit(p,{x:g.x-15,y:g.y-15,w:30,h:30})){g.got=true;giftBurst(g);sfx.gift()} }
   // patikros taškai
   for(const c of lv.checks){ if(!c.on&&Math.abs(p.x+p.w/2-c.x)<24&&p.y+p.h>c.y-80){c.on=true;lv.respawn={x:c.x-13,y:c.y-36};sfx.check();say('Patikros taškas!')} }
   // eglutė
@@ -236,7 +256,11 @@ function update(dt){
     if(left===0){state='levelDone';levelDoneT=1.8;sfx.level()}
     else if(msgT<=0){say('Dar trūksta dovanų: '+left);sfx.locked()}
   }
-  cam=Math.max(0,Math.min(lv.W*T-VW, p.x+p.w/2-VW*0.42));
+  // kamera: boso kovoje stovi ties arena, prieš ir po kovos – seka elfą
+  const b=lv.boss, fight=b&&b.active, goal=fight?b.ax:Math.max(0,Math.min(lv.W*T-VW, p.x+p.w/2-VW*0.42));
+  if(fight) cam+=(goal-cam)*Math.min(1,dt*5);
+  else if(camSoft>0){ cam+=(goal-cam)*Math.min(1,dt*(5+(1.2-camSoft)*25)); camSoft-=dt }
+  else cam=goal;
 }
 
 function finish(){
@@ -318,6 +342,7 @@ function drawTiles(){
     const px=x*T-cam, py=y*T, top=!(y>0&&lv.grid[y-1][x]!=='.');
     const L=tileAt(x-1,y)===c, R=tileAt(x+1,y)===c;
     if(c==='#') dirtTile(px,py,x,y,top,L,R);
+    else if(c==='I') drawIce(px,py,x,y);
     else plankTile(px,py,x,L,R);
   }
 }
@@ -451,7 +476,7 @@ function sparkle(x,y,r){ // keturkampė žvaigždutė
   ctx.beginPath(); ctx.moveTo(x,y-r); ctx.lineTo(x+r*.28,y-r*.28); ctx.lineTo(x+r,y); ctx.lineTo(x+r*.28,y+r*.28);
   ctx.lineTo(x,y+r); ctx.lineTo(x-r*.28,y+r*.28); ctx.lineTo(x-r,y); ctx.lineTo(x-r*.28,y-r*.28); ctx.fill();
 }
-function drawGifts(){ for(const g of lv.gifts){ if(g.got)continue; const x=g.x-cam; if(x<-40||x>VW+40)continue;
+function drawGifts(){ for(const g of lv.gifts){ if(g.got||g.hid)continue; const x=g.x-cam; if(x<-40||x>VW+40)continue;
   const y=g.y+Math.sin(clock*3+g.x)*4, pulse=.5+.5*Math.sin(clock*4+g.x);
   const gl=ctx.createRadialGradient(x,y,4,x,y,28); gl.addColorStop(0,'rgba(255,230,140,'+(.35+.2*pulse)+')'); gl.addColorStop(1,'rgba(255,230,140,0)');
   ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(x,y,28,0,7); ctx.fill();
@@ -685,11 +710,163 @@ function drawHUD(){
 function drawSnow(){ctx.fillStyle='#ffffffd0'; for(const f of flakes){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill()}}
 
 function draw(){
+  const sh=shake>0?Math.sin(clock*70)*shake*16:0;
+  ctx.save(); ctx.translate(0,sh);
   drawBg();
-  if(lv){ drawTiles(); drawSigns(); drawSpikes(); drawSprings(); drawChecks(); drawExit(); drawGifts(); drawEnemies(); if(state!=='menu') drawPlayer(); drawFx(); }
-  drawSnow();
-  if(lv&&state!=='menu') drawHUD();
+  if(lv){ drawTiles(); drawSigns(); drawSpikes(); drawSprings(); drawChecks(); drawExit(); drawGifts(); drawEnemies(); drawBoss(); if(state!=='menu') drawPlayer(); drawFx(); }
+  drawSnow(); ctx.restore();
+  if(lv&&state!=='menu'){ drawHUD(); drawBossHUD(); }
   if(flash>0){ctx.fillStyle='rgba(215,38,61,'+(flash*1.2)+')'; ctx.fillRect(0,0,VW,VH)}
+}
+
+// ---------- Bosas: ledinis trolis Niurzga ----------
+// Eiga: eina -> mėto gniūžtes -> pašoka ir trenkia į žemę (ledo bangos) -> apsvaigsta.
+// Pažeidžiamas tik apsvaigęs (šalmas nukritęs). Po kiekvieno smūgio greitesnis. Reikia 3 smūgių.
+// Žuvus bosas grįžta į vietą, bet padaryti smūgiai lieka – kad žaidimą spėtų įveikti ir silpnesni.
+const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const BOSS_HP=3;
+let shake=0, camSoft=0;
+function makeBoss(x,y,ax){ return {x,y,home:x,ground:y,ax,bx:ax+VW,w:60,h:80,hp:BOSS_HP,loss:0,st:'sleep',t:0,vx:0,vy:0,face:-1,
+  active:false,dead:false,safe:0,left:0,jumps:0,walk:0,balls:[],waves:[]} }
+function bossReset(){ const b=lv.boss; if(!b||b.dead||b.st==='dying') return;
+  if(b.active) b.loss++;
+  Object.assign(b,{x:b.home,y:b.ground,vx:0,vy:0,st:'sleep',t:0,active:false,safe:0,balls:[],waves:[],face:-1}); }
+function bossSet(b,st,t){ b.st=st; b.t=t }
+function updateBoss(dt){
+  const b=lv.boss; if(!b) return;
+  // kas tris pralaimėjimus kova truputį palengvėja
+  const px=p.x+p.w/2, done=BOSS_HP-b.hp, hits=Math.max(0,done-Math.floor(b.loss/3));
+  if(!b.active&&!b.dead&&px>b.ax+50){ b.active=true; camSoft=0; bossSet(b,'intro',1.3); sfx.roar(); say('Niurzga pavogė dovanas! Atsiimk jas!'); }
+  if(!b.active) return;
+  if(p.x<b.ax+4){p.x=b.ax+4; if(p.vx<0)p.vx=0}
+  b.t-=dt; if(b.safe>0) b.safe-=dt;
+  if(b.st!=='jump'&&b.st!=='dizzy'&&b.st!=='hurt'&&b.st!=='dying') b.face=px<b.x?-1:1;
+  if(b.st==='intro'){ if(b.t<=0) bossSet(b,'walk',.9) }
+  else if(b.st==='walk'){
+    const d=px-b.x; if(Math.abs(d)>70){ const v=(85+35*hits)*Math.sign(d); b.x+=v*dt; b.walk+=Math.abs(v)*dt }
+    if(b.t<=0){ b.left=Math.min(3,2+hits); bossSet(b,'aim',.5) }
+  }
+  else if(b.st==='aim'){ // pakelta ranka įspėja apie metimą
+    if(b.t<=0){
+      const sx=b.x+b.face*26, sy=b.y-82, t=1, G=900;
+      b.balls.push({x:sx,y:sy,vx:Math.max(-420,Math.min(420,(px-sx)/t)),vy:(p.y+18-sy-.5*G*t*t)/t,r:12,a:0}); sfx.toss();
+      if(--b.left>0) bossSet(b,'aim',.62-.08*hits); else { b.jumps=hits>=2?2:1; bossSet(b,'crouch',.6) }
+    }
+  }
+  else if(b.st==='crouch'){ if(b.t<=0){ b.vy=-980; const air=2*980/GRAV; b.vx=Math.max(-340,Math.min(340,(px-b.x)/air)); b.st='jump'; sfx.jumpBig() } }
+  else if(b.st==='jump'){
+    b.vy+=GRAV*dt; b.y+=b.vy*dt; b.x+=b.vx*dt;
+    if(b.y>=b.ground){ b.y=b.ground; b.vx=b.vy=0; if(!CALM) shake=.35; sfx.slam();
+      for(const d of [-1,1]) b.waves.push({x:b.x+d*34,d,v:240+30*hits,t:0});
+      if(--b.jumps>0) bossSet(b,'crouch',.75); else { bossSet(b,'dizzy',2.4-.3*hits); if(done===0) say('Apsvaigo! Šok jam ant galvos!') } }
+  }
+  else if(b.st==='dizzy'){ if(b.t<=0) bossSet(b,'walk',.7) }
+  else if(b.st==='hurt'){ if(b.t<=0) bossSet(b,'walk',.5) }
+  else if(b.st==='dying'){ if(b.t<=0) bossDefeated(b); return }
+  b.x=Math.max(b.ax+46,Math.min(b.bx-46,b.x));
+  // susidūrimas su elfu
+  const box={x:b.x-b.w/2,y:b.y-b.h,w:b.w,h:b.h};
+  if(b.safe<=0&&b.st!=='hurt'&&b.st!=='intro'&&hit(p,box)){
+    const above=p.vy>0&&p.y+p.h-box.y<26;
+    if(b.st==='dizzy'){ if(above){ b.hp--; b.safe=.4; p.vy=-640; p.jumping=false; burst(b.x,box.y,16); sfx.bossHit();
+      b.balls=[]; b.waves=[];
+      if(b.hp<=0) bossSet(b,'dying',1.5); else { bossSet(b,'hurt',1.1); say('Pataikei! Liko smūgių: '+b.hp) } } }
+    else if(above){ b.safe=.35; p.vy=-560; p.jumping=false; sfx.clang(); say('Šalmas per kietas! Palauk, kol apsvaigs') }
+    else { die(); return }
+  }
+  // gniūžtės
+  for(const q of b.balls){ q.vy+=900*dt; q.x+=q.vx*dt; q.y+=q.vy*dt; q.a+=dt*8;
+    if(q.y>b.ground-8){q.gone=true; burst(q.x,b.ground-8,6,'#ffffff')}
+    else if(hit(p,{x:q.x-9,y:q.y-9,w:18,h:18})){ if(p.inv<=0){die();return} } }
+  b.balls=b.balls.filter(q=>!q.gone);
+  // ledo bangos
+  for(const w of b.waves){ w.t+=dt; w.x+=w.d*w.v*dt;
+    if(w.t>.12&&p.inv<=0&&hit(p,{x:w.x-11,y:b.ground-24,w:22,h:24})){die();return} }
+  b.waves=b.waves.filter(w=>w.x>b.ax-20&&w.x<b.bx+20);
+}
+function burst(x,y,n,col){ for(let i=0;i<n;i++){const a=i/n*Math.PI*2, v=80+Math.random()*140;
+  lv.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-70,t:0,life:.4+Math.random()*.4,col:col||(i%2?'#ffd23f':'#bfe9ff'),r:3+Math.random()*3})} }
+function bossDefeated(b){
+  b.dead=true; b.active=false; camSoft=1.2;
+  for(let y=0;y<H;y++) for(let x=0;x<lv.W;x++) if(lv.grid[y][x]==='I'){ lv.grid[y][x]='.'; if(y>4) burst(x*T+20,y*T+20,6,'#bfe9ff') }
+  lv.gifts.filter(g=>g.hid).forEach((g,i)=>{ g.hid=false; g.x=Math.max(b.ax+60,Math.min(b.bx-60,b.x+(i-1)*56)); g.y=b.ground-20; burst(g.x,g.y,8) });
+  lv.respawn={x:Math.max(b.ax+60,Math.min(b.bx-90,b.x)),y:b.ground-36};
+  sfx.level(); say('Niurzga pabėgo! Pasiimk dovanas!');
+}
+function drawIce(px,py,x,y){ // ledo užtvara: ištirpsta nugalėjus bosą
+  ctx.fillStyle='#8fcdf0'; ctx.fillRect(px+3,py,T-6,T); ctx.fillStyle='#c9ecff'; ctx.fillRect(px+6,py,7,T);
+  ctx.fillStyle='#69a9d6'; ctx.fillRect(px+T-10,py,7,T);
+  ctx.strokeStyle='#ffffffb0'; ctx.lineWidth=2; line(px+16,py+6+rnd(y,1)*12,px+26,py+18+rnd(y,2)*12);
+  ctx.strokeStyle=OUTL; ctx.lineWidth=2.5; line(px+3,py,px+3,py+T); line(px+T-3,py,px+T-3,py+T);
+}
+function drawBoss(){
+  const b=lv.boss; if(!b||b.dead) return;
+  // ledo bangos ir gniūžtės
+  ctx.lineJoin='round'; ctx.lineWidth=2.5;
+  for(const w of b.waves){ const x=w.x-cam, k=Math.min(1,w.t/.12), y=b.ground;
+    for(const [dx,h] of [[-9*w.d,18],[6*w.d,30]]){ ctx.beginPath(); ctx.moveTo(x+dx-9,y); ctx.lineTo(x+dx+w.d*5,y-h*k); ctx.lineTo(x+dx+9,y); ctx.closePath();
+      ctx.fillStyle='#bfe9ff'; ctx.fill(); ctx.strokeStyle=OUTL; ctx.stroke() } }
+  for(const q of b.balls){ ctx.save(); ctx.translate(q.x-cam,q.y); ctx.rotate(q.a);
+    giftPart(()=>{ctx.beginPath();ctx.arc(0,0,q.r,0,7)},'#f6fbff',()=>{ctx.fillStyle='#b9d3ea';ctx.beginPath();ctx.arc(5,5,9,0,7);ctx.fill()}); ctx.restore() }
+  const x=b.x-cam; if(x<-120||x>VW+120) return;
+  const dizzy=b.st==='dizzy', hurt=b.st==='hurt'||b.st==='dying', bare=dizzy||hurt;
+  let sx=1, sy=1, rot=0, al=1;
+  if(b.st==='crouch'){sy=.82;sx=1.12} else if(b.st==='jump'){sy=1.08;sx=.95}
+  else if(dizzy) rot=Math.sin(clock*5)*.07;
+  else if(b.st==='hurt'){sy=.75+.1*Math.sin(clock*25);sx=1.15}
+  else if(b.st==='dying'){al=Math.min(1,b.t);rot=(1.5-b.t)*1.1;sy=.9}
+  else sy=1+Math.sin(clock*3)*.015;
+  const step=b.st==='walk'?Math.sin(b.walk*.12)*5:0, aim=b.st==='aim';
+  // nukritęs šalmas šalia
+  if(dizzy||b.st==='hurt'){ ctx.save(); ctx.translate(x-b.face*56,b.ground-4); ctx.rotate(-b.face*.35); helmet(); ctx.restore() }
+  ctx.save(); ctx.globalAlpha=al; ctx.translate(x,b.y); ctx.rotate(rot); ctx.scale(b.face*sx,sy);
+  ctx.lineWidth=2.8; ctx.strokeStyle=OUTL;
+  const body=b.st==='hurt'&&Math.floor(clock*14)%2?'#b9b4f0':'#7a78cc';
+  // batai
+  for(const [bx,d] of [[-17,step],[15,-step]]) giftPart(()=>rr(bx-13,-13-Math.max(0,d),27,13,6),'#5a4a7a',()=>{ctx.fillStyle='#f2ede2';ctx.fillRect(bx-13,-14-Math.max(0,d),27,5)});
+  // tolimoji ranka
+  giftPart(()=>{ctx.beginPath();ctx.ellipse(-29,-34,9,16,.35,0,7)},'#5f5db0',()=>{});
+  // kūnas – kriaušės formos
+  const torso=()=>{ctx.beginPath();ctx.moveTo(-17,-72);ctx.bezierCurveTo(-28,-58,-40,-30,-30,-12);ctx.quadraticCurveTo(0,-3,30,-12);ctx.bezierCurveTo(40,-30,28,-58,19,-72);ctx.quadraticCurveTo(0,-88,-17,-72);ctx.closePath()};
+  giftPart(torso,body,()=>{ ctx.fillStyle='#5f5db0';ctx.beginPath();ctx.ellipse(-28,-34,15,40,.1,0,7);ctx.fill();
+    ctx.fillStyle='#c9c8f2';ctx.beginPath();ctx.ellipse(8,-22,19,16,0,0,7);ctx.fill();
+    ctx.fillStyle='#8f8ddb';for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(-18+i*4,-28-i*7,2.2,0,7);ctx.fill()} });
+  // šalikas
+  giftPart(()=>rr(-25,-47,52,10,5),'#f08a24',()=>{ctx.fillStyle='#ffd08a';for(let i=0;i<5;i++)ctx.fillRect(-20+i*11,-47,4,10)});
+  giftPart(()=>rr(-21,-41,10,21,3),'#f08a24',()=>{ctx.fillStyle='#ffd08a';ctx.fillRect(-21,-28,10,4)});
+  // veidas
+  ctx.lineWidth=2.2;
+  if(bare){ ctx.lineCap='round'; for(const ex of [1,15]){line(ex-4,-68,ex+4,-60);line(ex+4,-68,ex-4,-60)} }
+  else for(const ex of [1,15]){ ctx.fillStyle='#fff8d8';ctx.beginPath();ctx.ellipse(ex,-64,5.5,6,0,0,7);ctx.fill();ctx.stroke();ctx.fillStyle=OUTL;ctx.beginPath();ctx.arc(ex+2,-63,2.4,0,7);ctx.fill() }
+  ctx.lineWidth=5.5; ctx.lineCap='round'; ctx.strokeStyle='#f2f7ff';
+  if(bare){line(-5,-74,5,-75);line(12,-75,21,-73)} else {line(-5,-75,6,-69);line(12,-69,22,-75)}
+  ctx.strokeStyle=OUTL; ctx.lineWidth=2.4;
+  giftPart(()=>{ctx.beginPath();ctx.ellipse(11,-55,7.5,5.5,0,0,7)},'#e88ab0',()=>{ctx.fillStyle='#ffc2d8';ctx.fillRect(6,-60,4,3)});
+  if(bare||b.st==='intro'){ctx.fillStyle='#4a1f3a';ctx.beginPath();ctx.ellipse(9,-46,7,4,0,0,7);ctx.fill();ctx.stroke()} else {ctx.beginPath();ctx.moveTo(-2,-46);ctx.quadraticCurveTo(9,-52,21,-46);ctx.stroke()}
+  for(const tx of [1,17]){ctx.fillStyle='#fffbe8';ctx.beginPath();ctx.moveTo(tx-3,-46);ctx.lineTo(tx,-55);ctx.lineTo(tx+3,-46);ctx.closePath();ctx.fill();ctx.stroke()}
+  if(!bare){ctx.save();ctx.translate(1,-74);helmet();ctx.restore()}
+  // artimoji ranka: metant pakelta su gniūžte
+  ctx.lineWidth=2.8;
+  if(aim||b.st==='intro'){ giftPart(()=>{ctx.beginPath();ctx.ellipse(31,-60,9,18,.35,0,7)},body,()=>{}); if(aim) giftPart(()=>{ctx.beginPath();ctx.arc(36,-84,12,0,7)},'#f6fbff',()=>{ctx.fillStyle='#b9d3ea';ctx.beginPath();ctx.arc(41,-79,9,0,7);ctx.fill()}) }
+  else giftPart(()=>{ctx.beginPath();ctx.ellipse(31,-32,9,17,-.35,0,7)},body,()=>{});
+  ctx.restore();
+  if(dizzy){ // žvaigždutės aplink galvą ir rodyklė „šok čia“
+    for(let i=0;i<4;i++){const a=clock*4+i*Math.PI/2;ctx.fillStyle='#ffd23f';sparkle(x+Math.cos(a)*32,b.y-92+Math.sin(a)*8,6)}
+    const ay=b.y-126+Math.sin(clock*8)*5; ctx.beginPath();ctx.moveTo(x-6,ay-18);ctx.lineTo(x+6,ay-18);ctx.lineTo(x+6,ay-4);ctx.lineTo(x+14,ay-4);ctx.lineTo(x,ay+11);ctx.lineTo(x-14,ay-4);ctx.lineTo(x-6,ay-4);ctx.closePath();
+    ctx.fillStyle='#ffd23f';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=OUTL;ctx.stroke() }
+}
+function helmet(){ // ledo kristalų šalmas, pagrindas ties y=0
+  ctx.lineWidth=2.5; ctx.strokeStyle=OUTL;
+  for(const [dx,h,l] of [[-15,17,-6],[15,17,6],[0,27,0]]){ctx.beginPath();ctx.moveTo(dx-8,-6);ctx.lineTo(dx+l,-6-h);ctx.lineTo(dx+8,-6);ctx.closePath();ctx.fillStyle='#9adcf8';ctx.fill();ctx.stroke();
+    ctx.fillStyle='#e8f9ff';ctx.beginPath();ctx.moveTo(dx-4,-7);ctx.lineTo(dx+l-1,-h);ctx.lineTo(dx,-7);ctx.fill()}
+  giftPart(()=>rr(-25,-10,50,11,4),'#4f9fd0',()=>{ctx.fillStyle='#a9e2fa';ctx.fillRect(-25,-10,50,3)});
+}
+function drawBossHUD(){
+  const b=lv.boss; if(!b||!b.active) return;
+  ctx.fillStyle='#071528dd'; rr(VW/2-150,VH-50,300,38,12); ctx.fill();
+  ctx.font='800 18px Nunito,sans-serif'; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillStyle='#fff'; ctx.fillText('Niurzga',VW/2-132,VH-30);
+  for(let i=0;i<BOSS_HP;i++){ rr(VW/2-40+i*58,VH-40,50,18,6); ctx.fillStyle=i<b.hp?'#e0303f':'#ffffff22'; ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle='#ffffff80'; ctx.stroke() }
+  ctx.textBaseline='alphabetic';
 }
 
 let last=performance.now(), accT=0;
