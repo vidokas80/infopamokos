@@ -723,14 +723,31 @@ function draw(){
 // Eiga: eina -> mėto gniūžtes -> pašoka ir trenkia į žemę (ledo bangos) -> apsvaigsta.
 // Pažeidžiamas tik apsvaigęs (šalmas nukritęs). Po kiekvieno smūgio greitesnis. Reikia 3 smūgių.
 // Žuvus bosas grįžta į vietą, bet padaryti smūgiai lieka – kad žaidimą spėtų įveikti ir silpnesni.
+// niurzga.webp – 13 kadrų (ChatGPT piešiniai, scripts/boso-kadrai.py): ėjimas 0–3, užsimojimas 4, metimas 5,
+// pritūpimas 6, šuolis 7, apsvaigęs 8–9, smūgis 10, nugalėtas 11, šalmas 12. Neįsikėlus – piešiama kodu.
+const NIU={img:new Image(),ok:false,cw:225,ch:213,ax:116,ay:211,S:.5};
+NIU.img.onload=()=>{NIU.ok=true}; NIU.img.src='niurzga.webp';
+function bossFrame(b){
+  if(b.st==='aim') return b.thrown>0?5:4;
+  if(b.st==='crouch') return b.thrown>0?5:6;
+  if(b.st==='jump'||b.st==='intro') return 7;
+  if(b.st==='dizzy') return 8+Math.floor(clock*3)%2;
+  if(b.st==='hurt') return 10;
+  if(b.st==='dying') return b.t>1.2?10:11;
+  return b.st==='walk'?Math.floor(b.walk/15)%4:1;
+}
+function bossSprite(k,x,y,f,rot=0){
+  ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.scale(f*NIU.S,NIU.S); ctx.imageSmoothingQuality='high';
+  ctx.drawImage(NIU.img,k*NIU.cw,0,NIU.cw,NIU.ch,-NIU.ax,-NIU.ay,NIU.cw,NIU.ch); ctx.restore();
+}
 const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const BOSS_HP=3;
 let shake=0, camSoft=0;
-function makeBoss(x,y,ax){ return {x,y,home:x,ground:y,ax,bx:ax+VW,w:60,h:80,hp:BOSS_HP,loss:0,st:'sleep',t:0,vx:0,vy:0,face:-1,
+function makeBoss(x,y,ax){ return {x,y,home:x,ground:y,ax,bx:ax+VW,w:64,h:86,thrown:0,hp:BOSS_HP,loss:0,st:'sleep',t:0,vx:0,vy:0,face:-1,
   active:false,dead:false,safe:0,left:0,jumps:0,walk:0,balls:[],waves:[]} }
 function bossReset(){ const b=lv.boss; if(!b||b.dead||b.st==='dying') return;
   if(b.active) b.loss++;
-  Object.assign(b,{x:b.home,y:b.ground,vx:0,vy:0,st:'sleep',t:0,active:false,safe:0,balls:[],waves:[],face:-1}); }
+  Object.assign(b,{x:b.home,y:b.ground,vx:0,vy:0,st:'sleep',t:0,active:false,safe:0,thrown:0,balls:[],waves:[],face:-1}); }
 function bossSet(b,st,t){ b.st=st; b.t=t }
 function updateBoss(dt){
   const b=lv.boss; if(!b) return;
@@ -739,7 +756,7 @@ function updateBoss(dt){
   if(!b.active&&!b.dead&&px>b.ax+50){ b.active=true; camSoft=0; bossSet(b,'intro',1.3); sfx.roar(); say('Niurzga pavogė dovanas! Atsiimk jas!'); }
   if(!b.active) return;
   if(p.x<b.ax+4){p.x=b.ax+4; if(p.vx<0)p.vx=0}
-  b.t-=dt; if(b.safe>0) b.safe-=dt;
+  b.t-=dt; if(b.safe>0) b.safe-=dt; if(b.thrown>0) b.thrown-=dt;
   if(b.st!=='jump'&&b.st!=='dizzy'&&b.st!=='hurt'&&b.st!=='dying') b.face=px<b.x?-1:1;
   if(b.st==='intro'){ if(b.t<=0) bossSet(b,'walk',.9) }
   else if(b.st==='walk'){
@@ -749,7 +766,7 @@ function updateBoss(dt){
   else if(b.st==='aim'){ // pakelta ranka įspėja apie metimą
     if(b.t<=0){
       const sx=b.x+b.face*26, sy=b.y-82, t=1, G=900;
-      b.balls.push({x:sx,y:sy,vx:Math.max(-420,Math.min(420,(px-sx)/t)),vy:(p.y+18-sy-.5*G*t*t)/t,r:12,a:0}); sfx.toss();
+      b.balls.push({x:sx,y:sy,vx:Math.max(-420,Math.min(420,(px-sx)/t)),vy:(p.y+18-sy-.5*G*t*t)/t,r:12,a:0}); b.thrown=.22; sfx.toss();
       if(--b.left>0) bossSet(b,'aim',.62-.08*hits); else { b.jumps=hits>=2?2:1; bossSet(b,'crouch',.6) }
     }
   }
@@ -817,6 +834,12 @@ function drawBoss(){
   else if(b.st==='dying'){al=Math.min(1,b.t);rot=(1.5-b.t)*1.1;sy=.9}
   else sy=1+Math.sin(clock*3)*.015;
   const step=b.st==='walk'?Math.sin(b.walk*.12)*5:0, aim=b.st==='aim';
+  if(NIU.ok){
+    if(dizzy||b.st==='hurt') bossSprite(12,x-b.face*72,b.ground+2,b.face,-b.face*.2);
+    const hop=b.st==='intro'?Math.abs(Math.sin(clock*9))*14:0;
+    ctx.globalAlpha=b.st==='dying'?Math.min(1,b.t*2.5):1;
+    bossSprite(bossFrame(b),x,b.y+2-hop,b.face); ctx.globalAlpha=1;
+  } else {
   // nukritęs šalmas šalia
   if(dizzy||b.st==='hurt'){ ctx.save(); ctx.translate(x-b.face*56,b.ground-4); ctx.rotate(-b.face*.35); helmet(); ctx.restore() }
   ctx.save(); ctx.globalAlpha=al; ctx.translate(x,b.y); ctx.rotate(rot); ctx.scale(b.face*sx,sy);
@@ -850,9 +873,10 @@ function drawBoss(){
   if(aim||b.st==='intro'){ giftPart(()=>{ctx.beginPath();ctx.ellipse(31,-60,9,18,.35,0,7)},body,()=>{}); if(aim) giftPart(()=>{ctx.beginPath();ctx.arc(36,-84,12,0,7)},'#f6fbff',()=>{ctx.fillStyle='#b9d3ea';ctx.beginPath();ctx.arc(41,-79,9,0,7);ctx.fill()}) }
   else giftPart(()=>{ctx.beginPath();ctx.ellipse(31,-32,9,17,-.35,0,7)},body,()=>{});
   ctx.restore();
+  }
   if(dizzy){ // žvaigždutės aplink galvą ir rodyklė „šok čia“
-    for(let i=0;i<4;i++){const a=clock*4+i*Math.PI/2;ctx.fillStyle='#ffd23f';sparkle(x+Math.cos(a)*32,b.y-92+Math.sin(a)*8,6)}
-    const ay=b.y-126+Math.sin(clock*8)*5; ctx.beginPath();ctx.moveTo(x-6,ay-18);ctx.lineTo(x+6,ay-18);ctx.lineTo(x+6,ay-4);ctx.lineTo(x+14,ay-4);ctx.lineTo(x,ay+11);ctx.lineTo(x-14,ay-4);ctx.lineTo(x-6,ay-4);ctx.closePath();
+    for(let i=0;i<4;i++){const a=clock*4+i*Math.PI/2;ctx.fillStyle='#ffd23f';sparkle(x+Math.cos(a)*32,b.y-106+Math.sin(a)*8,6)}
+    const ay=b.y-138+Math.sin(clock*8)*5; ctx.beginPath();ctx.moveTo(x-6,ay-18);ctx.lineTo(x+6,ay-18);ctx.lineTo(x+6,ay-4);ctx.lineTo(x+14,ay-4);ctx.lineTo(x,ay+11);ctx.lineTo(x-14,ay-4);ctx.lineTo(x-6,ay-4);ctx.closePath();
     ctx.fillStyle='#ffd23f';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=OUTL;ctx.stroke() }
 }
 function helmet(){ // ledo kristalų šalmas, pagrindas ties y=0
